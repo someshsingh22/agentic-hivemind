@@ -1,4 +1,4 @@
-"""python -m ssh {decompose,dedup,test} ENV.yaml: define features & tests -> dedup -> (annotate elsewhere) -> SSH."""
+"""python -m ssh {categorize,decompose,dedup,test}: plan features and evaluate hypotheses."""
 
 import json
 import random
@@ -25,6 +25,15 @@ def write(path, obj):
     Path(path).write_text(json.dumps(obj, indent=2))
 
 
+def categorize(hypotheses, csv, overview, n=5, config="config.yaml", out=None):
+    """Plan features only, using a dataset config's overview; no extraction or tests."""
+    from .categorize import run
+
+    load_dotenv()
+    cfg = yaml.safe_load(Path(config).read_text())
+    return run(hypotheses, csv, overview, cfg, n, out)
+
+
 def decompose(env, config="config.yaml"):
     """pi agent decomposes each hypothesis into features + a test -> OUT/decomposed.json."""
     from .decompose import decompose_all
@@ -37,7 +46,7 @@ def decompose(env, config="config.yaml"):
 
 
 def dedup(env, config="config.yaml"):
-    """Merge equivalent features -> OUT/plan.json (feature registry + frozen tests)."""
+    """Deduplicate similar features -> OUT/plan.json (feature registry + frozen tests)."""
     from .dedup import dedup, summary
 
     cfg, env, out = setup(env, config)
@@ -56,4 +65,4 @@ def test(env, csv, config="config.yaml"):
     return {"tested": int(results.p.notna().sum()), "ssh": int(results.ssh.sum()), "total": len(results)}
 
 
-fire.Fire({"decompose": decompose, "dedup": dedup, "test": test})
+fire.Fire({"categorize": categorize, "decompose": decompose, "dedup": dedup, "test": test})

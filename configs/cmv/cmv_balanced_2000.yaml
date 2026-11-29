@@ -1,0 +1,182 @@
+# Evaluation config: cmv_balanced_2000
+# Dataset fields and split paths for supplied-hypothesis evaluation.
+# Keep task, annotation, and Analyst settings separate when launching evaluations.
+# Task configuration for the balanced final CMV 2k sample.
+task_name: "cmv_balanced_2000"
+task_type: "text"
+task_description: |
+  Discover generalizable, testable associations between observable properties of Reddit
+  r/ChangeMyView discussions and whether the original poster changes their view. Each hypothesis
+  must identify one clearly detectable condition, compare rows with and without that condition,
+  and make a directional prediction about view change. Treat the result as an association, not a
+  proven causal effect.
+analyst_task_description: ""
+
+agents:
+  data_analyst:
+    model: "claude-sonnet-5-5"
+    model_type: "anthropic-foundry"
+
+data_column_name:
+  - post_created_utc
+  - title
+  - argument
+  - OC_comments
+  - conversation
+  - log_length
+  - post_score
+target_column_name: "delta"
+
+data:
+  data_dir: "data"
+  train_csv_path: "cmv_random_balanced_2000_train.csv"
+  test_csv_path: "cmv_random_balanced_2000_test.csv"
+  valid_labels: [0, 1]
+  csv_save_path: "logs/"
+  columns:
+    - post_created_utc
+    - title
+    - argument
+    - OC_comments
+    - conversation
+    - log_length
+    - post_score
+    - delta
+  dataset_description: |
+    The source corpus contains 2,000 Reddit r/ChangeMyView discussion records: 1,000
+    changed outcomes and 1,000 unchanged outcomes. These are FULL-CORPUS counts,
+    not the size or label distribution of the active training split. The supplied
+    predictor CSV and its overview describe the actual training rows; compute
+    references only from those rows. Each row is one sampled post-and-comment
+    discussion instance, not an independent observation for every comment in its list.
+
+    Predictor fields available to a hypothesis:
+      - post_created_utc: Unix timestamp for the original post. It does not contain the
+        comment time, so response delay cannot be calculated.
+      - title: the original poster's post heading or claim statement, not the argument body.
+      - argument: the original poster's explanation of their view. Use this field when
+        the hypothesis specifically names the argument body; include title only when
+        the measurement's stated scope includes the heading or overall initial post.
+      - OC_comments: a JSON-encoded list of available counter-argument comments written
+        by OTHER users, not the original poster. Parse the list before counting words,
+        comments or semantic instances. Define whether a row-level measurement means
+        any comment, all comments, an average, or a count; never leave this implicit.
+        Hypotheses about the OP's own language must use title and/or argument instead.
+        List position does not establish comment rank, importance or chronology.
+        For properties that must coexist in a counter-argument, judge each comment
+        jointly before aggregating: separate comments cannot satisfy one comment's conjunction.
+        No separate per-comment outcome labels are supplied; delta belongs to the row.
+      - conversation: formatted discussion text containing the available interaction.
+        It overlaps with OC_comments and may include later replies and explicit view-change
+        announcements. Do not use it for properties of the OP's initial argument or as
+        extra independent evidence. Use argument plus OC_comments for initial-claim versus
+        counter-argument comparisons. If a hypothesis genuinely requires interaction,
+        define speaker/turn selection and exclude outcome announcements; if the required
+        temporal scope cannot be identified, record that limitation rather than infer it.
+      - log_length: a supplied log-transformed length measure. Its construction,
+        source text and log base are undocumented. When explicitly named by a hypothesis,
+        use the supplied numeric value and disclose this limitation; do not equate it
+        with argument word count, reconstruct its log base or substitute another length.
+      - post_score: the original post's observed Reddit score at collection, not a
+        counter-argument score, number of voters or initial endorsement. The time of
+        score measurement relative to the discussion outcome is not supplied;
+        post_created_utc is posting time, not score-measurement time.
+
+    Outcome field:
+      - delta: 1 means the original poster changed their view; 0 means they did not.
+        This is the prediction target and must never be used as an explanatory condition.
+
+    post_id and comment_id are identifiers only and must never be used as predictors.
+    No measured personality scores, Big Five questionnaire responses, or author
+    demographics are supplied. Conscientiousness or agreeableness inferred from
+    writing is a linguistic proxy, not an observed personality trait. The list
+    length of OC_comments counts comments, not necessarily distinct commenters.
+    Title and argument can also contain quoted text or marked edits. Measurements of
+    the OP's own wording or experience must distinguish the OP's assertions from
+    attributed quotations and exclude explicitly marked post-discussion updates.
+    For evidence/citation measurements, an external source quoted or cited by the OP
+    can count when the OP uses it as support; a quotation presented only as background
+    or for rebuttal is not automatically adopted support. This does not make the
+    source's wording or experiences the OP's own. Apply the same distinction to
+    other users' contributions in OC_comments.
+    Quotation marks alone do not establish another speaker, and an edit marker alone
+    does not establish when an edit occurred. Preserve attribution and state uncertain
+    initial-text scope rather than claiming a cleaning rule reconstructs the original snapshot.
+    For the named 'I' versus inclusive 'we' usage contrast, use binary presence of
+    each subject pronoun, including its contractions, on the same OP text scope.
+    Do not expand only 'we' to us/our/ourselves or pair its presence with an 'I' rate.
+    Interpret inclusive 'we' linguistically: its referent includes the speaker and
+    addressee/reader. Group size does not determine inclusivity: neither a household
+    nor society is automatically inclusive or exclusive. Use context to establish
+    the referent and disclose uncertain interpretation rather than substituting
+    a large-group/general-collective proxy.
+    The raw fields are not guaranteed to be pre-outcome snapshots. A high predictive
+    score on this dataset must not be described as causal validity or prospective
+    prediction without checking collection timing and hypothesis-generation provenance.
+
+environment:
+  max_iterations: 3
+  runs: 30
+  feature_data_description: |
+    Measure the supplied hypotheses about observable ChangeMyView discussion fields.
+    Do not discover, rewrite, or refine hypotheses, or perform statistical tests.
+    The target is withheld. Use title/argument for the original poster's initial
+    language and OC_comments for OTHER users' counter-arguments. Use tagged joint
+    inputs when a measurement requires comparing those speakers' claims. Do not equate
+    absence of one named construct with presence of its comparator (e.g. no empirical
+    evidence does not automatically mean rhetorical appeal); define the comparison.
+    Do not use IDs, delta-award language, flair, inferred demographics, comment
+    score, comment time, ranking, or response delay as predictors. post_score is
+    an observed original-post score, not initial endorsement or a commenter score.
+    Preserve the meaning of each supplied hypothesis and document any proxy or
+    genuinely unavailable measurement explicitly.
+  data_description: |
+    Generate broad, novel hypotheses about what makes an original poster more or less likely to
+    change their view. Explore content, linguistic, structural, metadata, and interaction-level
+    signals in the available discussion fields. State a clear, directional prediction about view
+    change using human-readable descriptions of the relevant text or metadata.
+
+    Use only the fields documented for this balanced dataset. Do not use post_id, comment_id, delta,
+    delta-award language, author or commenter flair, author demographics, comment score, comment
+    creation time, or response delay. The original-post score is an observed post-level value, not
+    initial endorsement or a counter-argument score. The dataset has available counter-argument
+    comments but no top-comment or comment-ranking field.
+
+    Write hypotheses in research language, never raw implementation names. For example, say
+    "observed original-post score" rather than post_score and "precomputed log-transformed discussion
+    length" rather than log_length. Use the same rule for every other dataset field.
+
+evaluation:
+  prompt:
+    task_description: |
+      You are evaluating a hypothesis about view change in a Reddit Change My View discussion. The hypothesis is:
+      {hypothesis}
+
+      {evaluation_criteria}
+    evaluation_criteria: |
+      Based solely on the observable row and the hypothesis, determine whether the hypothesis applies and predict
+      whether the original poster's view changed. Use the labels "changed" and "unchanged" only.
+
+      Set is_applicable=true only when the row contains the specific observable condition named by the hypothesis.
+      Set is_applicable=false when that condition is absent. Even when false, provide your best label prediction.
+
+      Return JSON with exactly:
+      {
+          "is_applicable": true or false,
+          "final_answer": "changed" or "unchanged",
+          "explanation": "Brief explanation"
+      }
+
+  metrics:
+    baseline_accuracy: 0.5
+
+aggregation_config:
+  max_samples_per_class: 100
+  hypothesis_file: "data/hypotheses.json"
+  prompt_config:
+    task_description: >
+      Analyze observable features of Change My View discussions and predict whether the original poster's view changes.
+    hypothesis_selection_criteria: >
+      Select hypotheses that make explicit, testable predictions about changed versus unchanged outcomes.
+    prediction_criteria: >
+      Use only the selected hypotheses and observable row content to predict changed or unchanged.

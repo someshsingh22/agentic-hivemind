@@ -20,6 +20,12 @@
           "definition": {
             "type": "string"
           },
+          "source_columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "kind": {
             "type": "string",
             "enum": [
@@ -35,6 +41,7 @@
           "name",
           "dtype",
           "definition",
+          "source_columns",
           "kind",
           "spec"
         ],

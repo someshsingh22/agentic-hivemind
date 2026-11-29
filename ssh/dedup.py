@@ -1,4 +1,4 @@
-"""Merge equivalent features across hypotheses so each measurement is annotated once."""
+"""Deduplicate similar features across hypotheses so each measurement is annotated once."""
 
 import re
 from collections import Counter
@@ -9,15 +9,17 @@ from scipy.spatial.distance import squareform
 
 from .models import embed
 
-FIELDS = ("name", "dtype", "definition", "kind", "spec")
+FIELDS = ("name", "dtype", "definition", "source_columns", "kind", "spec")
 
 
-def cluster(vectors, hypothesis, dtype, threshold):
-    """Complete linkage on cosine distance; features of one hypothesis or of different dtypes never merge."""
+def cluster(vectors, hypothesis, dtype, source_columns, threshold):
+    """Complete linkage gated by distinct hypothesis, matching dtype, and matching original source sets."""
     if len(vectors) == 1:
         return np.ones(1, int)
+    sources = np.empty(len(source_columns), dtype=object)
+    sources[:] = [frozenset(columns) for columns in source_columns]
     distance = 1 - vectors @ vectors.T
-    distance[(hypothesis[:, None] == hypothesis) | (dtype[:, None] != dtype)] = 2
+    distance[(hypothesis[:, None] == hypothesis) | (dtype[:, None] != dtype) | (sources[:, None] != sources)] = 2
     np.fill_diagonal(distance, 0)
     return fcluster(linkage(squareform(distance.clip(0), checks=False), "complete"), threshold, "distance")
 
@@ -28,9 +30,10 @@ def rename(text, mapping):
 
 def dedup(decomposed, env, cfg):
     raw = [(d["id"], f) for d in decomposed for f in d["features"]]
+    sources = [f["source_columns"] for _, f in raw]
     vectors = embed([f"{f['name']}: {f['definition']}" for _, f in raw], cfg["embedding"])
     owners, dtypes = np.array([i for i, _ in raw]), np.array([f["dtype"] for _, f in raw])
-    labels = cluster(vectors, owners, dtypes, cfg["dedup"]["threshold"])
+    labels = cluster(vectors, owners, dtypes, sources, cfg["dedup"]["threshold"])
 
     canon, taken, mappings = {}, Counter(), {d["id"]: {} for d in decomposed}
     for (i, f), label in zip(raw, labels):

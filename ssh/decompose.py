@@ -18,6 +18,8 @@ so make each feature atomic and generic enough to be reused (e.g. "op_concedes_w
 - dtype: binary (0/1) or numeric. Express categories as binary indicators.
 - definition: one short canonical line "<text scope or column>: <exact quantity>", no boilerplate,
   e.g. "OP argument body: count of first-person singular pronouns". Used to match features across hypotheses.
+- source_columns: exact original CSV column names used by the measurement. For derived features,
+  list the union of the underlying original columns, not intermediate feature names.
 - kind: "code" if computable deterministically from raw columns (counts, lengths, regex, thresholds,
   existing numeric columns), else "prompt" (needs an LLM/human annotator to read text).
 - spec: for code, a precise pandas/python expression or recipe over raw columns or other features;
