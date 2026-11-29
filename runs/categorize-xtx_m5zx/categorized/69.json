@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "any_oc_comment_cites_specific_localized_example",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment in OC_comments (written by users other than the OP) cites a specific, localized example; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of comments (other users' counter-arguments only; do not use conversation, title, or argument). Judge each comment separately. A comment qualifies if it supports its counter-argument by citing at least one specific, localized example: a concrete named or clearly identifiable instance (particular person, event, place, case, study, product, time-bound episode, or a specific personal anecdote) rather than a general category, abstract principle, hypothetical, or broad generalization. Generic phrases like 'for example, many people' or 'some countries' without an identifiable particular instance do not qualify. Example present only in text quoted from the OP does not count. Output 1 if any comment qualifies, 0 if none qualify or the list is empty. Do not infer from comment order or outcome."
+    }
+  ]
+}

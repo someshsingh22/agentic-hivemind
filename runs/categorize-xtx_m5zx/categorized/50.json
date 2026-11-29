@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "oc_names_specific_external_program_or_location",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in the parsed OC_comments list (other users' counter-arguments) references a specific, named external program or location; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment. Mark a comment as positive if it uses a specific, proper-named external program (e.g., a named government/social/educational/software program, initiative, or service such as 'Medicaid', 'Head Start', 'Python') or a specific named location (e.g., a named country, city, state, institution site such as 'Sweden', 'Chicago') as part of its counter-argument (example, evidence, or comparison). Generic references ('some countries', 'a program', 'a city') do not count. Names appearing only in a quote of the OP do not count. Output 1 if any comment is positive, else 0. Empty/missing list -> 0."
+    },
+    {
+      "name": "oc_only_abstract_logical_refutation",
+      "dtype": "binary",
+      "definition": "1 if the counter-arguments in OC_comments rely only on abstract logical refutation with no specific named external program or location; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Output 1 only if (a) no comment names a specific external program or location (as defined: proper-named, specific) AND (b) the comments' counter-arguments consist of abstract reasoning/logical refutation (e.g., pointing out logical flaws, definitions, hypotheticals, general principles) as the main content. Output 0 if any comment names a specific program or location, or if the comments are not primarily abstract logical refutation (e.g., purely anecdotal, joking, or off-topic). Empty list -> 0. Do not infer from absence alone; judge (b) positively."
+    }
+  ]
+}

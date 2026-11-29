@@ -1,0 +1,28 @@
+{
+  "features": [
+    {
+      "name": "distinct_factual_premises_challenged_count",
+      "dtype": "numeric",
+      "definition": "Number of distinct factual premises in the OP's argument (title+argument text) that are challenged by at least one counter-argument comment in OC_comments, counted across all comments for the row.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of comments by other users). Read argument (and title for context) and identify the OP's factual premises (empirically checkable claims asserted by the OP; exclude values, opinions, and quoted text not adopted by the OP; ignore marked post-discussion edits). Then read all comments and count the number of DISTINCT factual premises that are explicitly challenged (disputed, contradicted, or shown to be incorrect/unsupported) by at least one comment. A premise challenged by several comments counts once; challenges to value judgments, reasoning/logic, or definitions do not count. Output a non-negative integer (0 if none). Do not use conversation or delta."
+    },
+    {
+      "name": "multiple_factual_premises_challenged",
+      "dtype": "binary",
+      "definition": "1 if the counter-arguments challenge two or more distinct factual premises of the OP's argument, else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "df['multiple_factual_premises_challenged'] = (df['distinct_factual_premises_challenged_count'] >= 2).astype(int)"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "single_counterargument",
+      "dtype": "binary",
+      "definition": "1 if OC_comments parses to a list with exactly one counter-argument comment, else 0. The 'highly-rated' qualifier cannot be measured because no comment score or rating is supplied; this is a comment-count proxy only.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "import json; lst=json.loads(OC_comments) if pd.notna(OC_comments) else []; keep non-empty strings only; feature = int(len(lst)==1). Limitation: list length counts comments, not distinct commenters, and says nothing about ratings or quality."
+    },
+    {
+      "name": "op_attribution_reply_count",
+      "dtype": "numeric",
+      "definition": "Number of OP turns in the conversation that attribute a point, claim, or wording to another user's comment (e.g. 'as you said', 'you point out that', 'your point about X'). Explicit view-change or delta announcements and credit-giving for the change itself are excluded.",
+      "source_columns": [
+        "conversation"
+      ],
+      "kind": "prompt",
+      "spec": "Read the conversation text. Identify turns written by the original poster (OP) only, not by other users. Count OP turns that explicitly attribute an idea, argument, fact, or quote to a commenter, by referencing what that commenter said or argued. Do not count: turns that only announce a changed view, thank the commenter, or award a delta; turns that only quote the commenter without engaging; or turns by other users. Count each qualifying OP turn once, however many attributions it contains. Output a non-negative integer. If OP turns cannot be identified, output 0 and treat the row as uncertain. Turn boundaries and speaker labels come from the conversation formatting."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "op_argument_direct_nonviolence_plea",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument body (the argument column only) contains a direct plea for non-violence (explicit request/appeal that people or parties refrain from violence), else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument column (not title, OC_comments, or conversation). Output 1 if the OP, in their own voice, explicitly and directly urges, asks, or appeals for non-violence (e.g., 'please don't use violence', 'violence is never the answer, people should stop'), addressed to people/groups/readers in general or specific parties. Output 0 if the argument merely discusses violence, describes it, argues about whether it is justified without making an appeal, or mentions non-violence only in quotes attributed to others and not adopted by the OP. Ignore marked post-discussion edits/updates (e.g., 'EDIT:'), noting initial-text scope is uncertain. Quotation marks alone do not establish another speaker; judge whether the OP adopts the plea. Output exactly 0 or 1; if the argument is empty, output 0."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "features": [
+    {
+      "name": "has_validating_then_rebuttal_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (written by other users) both explicitly validates the OP's emotional experience and does so before presenting a logical rebuttal within the same comment; else 0.",
+      "source_columns": [
+        "OC_comments",
+        "argument",
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment jointly (use title and argument only as context for what the OP's emotional experience is). A comment qualifies only if BOTH hold: (a) it explicitly acknowledges/validates the OP's feelings or emotional experience (e.g. 'I understand why you feel frustrated', 'that sounds painful'); generic politeness, thanks, or agreement with the OP's claims without reference to emotion does not count; (b) the validation appears earlier in the comment than its logical rebuttal/counter-argument to the OP's view, and the comment contains such a rebuttal. Comments with validation only after the rebuttal, with no rebuttal, or with only rebuttal do not qualify. Do not use list position as chronology across comments. Output 1 if any comment qualifies, else 0 (also 0 if the list is empty or unparseable)."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "any_counter_comment_cites_concrete_example",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's comment in OC_comments explicitly references a specific, concrete example or real-world instance; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment separately (do not use title, argument, or conversation). A comment qualifies if it explicitly names or describes a specific, concrete example or real-world instance (e.g., a named person, event, study, case, product, place, or a particular situation with identifiable details) used to support or illustrate its point. Generic hypotheticals, vague abstractions ('many people', 'for example things like that'), and general principles do not qualify. Output 1 if at least one comment qualifies, 0 if none do or the list is empty/unparseable."
+    }
+  ]
+}

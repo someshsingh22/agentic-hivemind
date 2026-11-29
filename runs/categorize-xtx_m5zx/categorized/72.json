@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "oc_has_concrete_example",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in the parsed OC_comments list (other users' counter-arguments) contains a concrete real-world example; 0 otherwise.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment. A comment counts as containing a concrete real-world example if it cites a specific, real-world instance, case, event, named entity, statistic tied to a real situation, or personal/anecdotal experience used to illustrate or support its point (e.g. a specific country's policy, a historical event, a named study case, 'when I worked at X'). Purely abstract reasoning, generic hypotheticals, definitions, or logical argument without a specific real instance does not count. Purely hypothetical made-up scenarios do not count. Output 1 if any comment qualifies, else 0. If the list is empty or unparseable, output 0. Do not use the conversation field or any delta/view-change statements."
+    }
+  ]
+}

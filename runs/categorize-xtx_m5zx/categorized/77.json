@@ -1,0 +1,28 @@
+{
+  "features": [
+    {
+      "name": "challenges_op_assumptions",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment in OC_comments explicitly challenges an underlying assumption/premise of the OP's view (as stated in title and argument), else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of comments by other users). Read title and argument as the OP's view and its premises. For each comment, judge whether it explicitly questions, rejects, or undermines an underlying assumption or premise the OP relies on (e.g., 'you're assuming X', disputing a value/definition/framing/background premise), as opposed to only disputing facts or the conclusion. Output 1 if any comment does so explicitly; 0 if none do (including when comments only dispute factual claims/conclusions, or no comments). Implicit disagreement without identifying the premise being challenged does not count. Do not use delta or any outcome announcements."
+    },
+    {
+      "name": "challenges_only_factual_conclusions",
+      "dtype": "binary",
+      "definition": "1 if counter-arguments challenge the OP's factual claims or conclusion but no comment explicitly challenges an underlying assumption, else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Using title and argument for the OP's view, judge each comment: does it dispute factual claims or the conclusion (counter-evidence, counterexamples, logic about the conclusion)? Output 1 if at least one comment does so AND no comment explicitly challenges an underlying assumption/premise (per challenges_op_assumptions rubric); otherwise 0 (including when no comments challenge facts/conclusions at all). Do not use delta or outcome announcements."
+    }
+  ]
+}

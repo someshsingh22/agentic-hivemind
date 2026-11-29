@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "has_multi_turn_reply_interaction",
+      "dtype": "binary",
+      "definition": "1 if the conversation text contains a back-and-forth exchange, i.e. a speaker's turn followed by another speaker's turn and then a later turn by the first speaker (A-B-A pattern); else 0.",
+      "source_columns": [
+        "conversation"
+      ],
+      "kind": "code",
+      "spec": "import re. For each row, parse conversation (fill NaN with ''): speakers = re.findall(r'(?:^|\\n\\n)\\[([^\\[\\]\\n]+)\\]: ', conv). Consecutive turns by the same speaker are kept as separate turns. Set feature=1 if there exist indices i<j<k with speakers[i]==speakers[k] and speakers[j]!=speakers[i]; else 0. Equivalent: collapse consecutive duplicate speakers, then 1 if any speaker appears at two non-adjacent positions in the collapsed list. Rows with no parsed turns get 0. Do not use delta or any view-change announcement text. Limitation: the OP's identity is not labelled in the conversation text, so the feature captures any multi-party reply exchange, not necessarily OP participation; bracketed text inside comment bodies may occasionally mis-split turns."
+    }
+  ]
+}

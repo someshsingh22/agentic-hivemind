@@ -1,0 +1,37 @@
+{
+  "features": [
+    {
+      "name": "op_invites_critique",
+      "dtype": "binary",
+      "definition": "1 if the OP's title or argument explicitly invites critique, challenge, or counter-arguments to their view (asserted by the OP, not quoted from others).",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument (OP's own text). Ignore explicitly marked post-discussion edits/updates and attributed quotations. Output 1 if the OP explicitly asks readers to challenge, critique, correct, or change their view or says they are open to being persuaded (e.g., 'CMV', 'convince me otherwise', 'tell me where I'm wrong'); note that bare subreddit-mandated boilerplate such as a lone 'CMV:' title prefix does not count unless accompanied by an explicit invitation. Otherwise 0."
+    },
+    {
+      "name": "op_tentative_language_level",
+      "dtype": "binary",
+      "definition": "1 if the OP's title and argument predominantly frame their claims tentatively (hedged, uncertain, open to revision) rather than as absolute declarations.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument (OP's own assertions only; exclude quotations attributed to others and marked edits/updates). Judge the dominant stance of the OP's main claims. Output 1 if the main claims are expressed tentatively (e.g., 'I think', 'maybe', 'it seems', 'I might be wrong', hedged modals, acknowledged uncertainty). Output 0 otherwise."
+    },
+    {
+      "name": "op_absolute_declaration_level",
+      "dtype": "binary",
+      "definition": "1 if the OP's title and argument predominantly state their main claims as absolute, definitive declarations (no hedging, categorical/universal framing).",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument (OP's own assertions only; exclude quotations attributed to others and marked edits/updates). Output 1 if the main claims are stated categorically and definitively (e.g., 'always', 'never', 'obviously', 'there is no way', unqualified facts) with no meaningful hedging or openness to revision. Output 0 otherwise. A post can be 0 on both this and op_tentative_language_level (mixed/neutral)."
+    }
+  ]
+}

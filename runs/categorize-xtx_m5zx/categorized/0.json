@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "argument_has_explicit_comparison_to_scientific_or_historical_norm",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument body (not title, not OC_comments) explicitly compares the OP's subject, claim, or situation to an established scientific norm/standard/finding or an established historical norm/precedent/historical case; else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' text. Ignore the title, OC_comments, and conversation. Exclude text in explicitly marked post-discussion edits/updates (e.g., 'EDIT:', 'Update:'). Output 1 if the OP, in their own assertions, makes an explicit comparison (analogy, contrast, or measuring against) between the topic and (a) an established scientific norm, standard, consensus or finding (e.g., 'unlike what physics/biology/studies establish', 'by scientific standards'), or (b) an established historical norm, precedent, or historical case (e.g., 'like in Ancient Rome', 'compared to historical practice'). The comparison must be explicit, not merely a passing mention of science or history without comparing. Quoted material counts only if the OP adopts it as their own comparison. Otherwise output 0. Output only 0 or 1."
+    }
+  ]
+}

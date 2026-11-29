@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "has_named_real_world_analogy_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) contains a named, real-world analogy (specific historical, scientific or real-case example used as an analogy/illustration against the OP's view); else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment separately. A comment qualifies if it draws on a specific, named real-world case (e.g., a named historical event/person, named scientific finding/experiment, named country/company/law) used as an analogy or parallel to support its rebuttal. Generic hypotheticals, unnamed 'imagine someone...' analogies, abstract logical arguments, and mere passing mentions of names not used as analogy do not count. Output 1 if any comment qualifies, else 0. If the list is empty or unparseable, output 0."
+    },
+    {
+      "name": "has_abstract_logical_rebuttal_only",
+      "dtype": "binary",
+      "definition": "1 if the OC_comments contain at least one abstract logical rebuttal (reasoning from principles, definitions, or logic without named real-world examples) and no comment contains a named real-world analogy; else 0. This is the comparator group.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment judge: (a) does it contain a named real-world analogy (as defined: specific named historical/scientific/real-case example used as analogy)? (b) is its rebuttal primarily abstract logical argument (principles, definitions, logical structure, hypotheticals, generic reasoning) without named real-world examples? Output 1 if at least one comment is (b) and no comment is (a); otherwise 0. Rows with no parseable comments get 0. Judged independently from the other feature's output, using the same definition of named analogy."
+    }
+  ]
+}

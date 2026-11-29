@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "multiple_oc_comments",
+      "dtype": "binary",
+      "definition": "1 if the OC_comments list for the row contains two or more comments, 0 if it contains exactly one comment.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "import json; lst=json.loads(row['OC_comments']); n=len(lst); feature = 1 if n>=2 else 0 (n==1 ->0). Count list entries after dropping empty/whitespace-only strings. Rows with zero comments after parsing are set to missing (NaN). List length counts comments, not necessarily distinct commenters; 'distinct comments' is operationalized as separate list entries."
+    }
+  ]
+}

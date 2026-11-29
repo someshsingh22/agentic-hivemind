@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "oc_primary_style_concrete_anecdote",
+      "dtype": "binary",
+      "definition": "Per row, whether the OC_comments (other users' counter-arguments) predominantly rely on concrete personal anecdotes (1) versus abstract reasoning (0).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment. For each comment classify its dominant counter-argument mode: 'anecdote' = it mainly relies on a concrete, specific personal experience of the commenter (first-person account of particular events, people, or situations they lived through) as its support; 'abstract' = it mainly relies on abstract reasoning, general principles, logic, or general facts without a specific personal account. Mixed comments: choose the mode carrying the main support. Ignore quotes of the OP and attributed quotes of others; only the commenter's own experiences count. Row output: 1 if the number of 'anecdote' comments is strictly greater than the number of 'abstract' comments; otherwise 0 (ties and empty lists = 0, meaning abstract-or-no-anecdote-majority). Do not use delta or the conversation field."
+    }
+  ]
+}

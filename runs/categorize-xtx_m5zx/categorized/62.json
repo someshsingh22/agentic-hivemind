@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "op_direct_personal_anecdote",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument text contains at least one direct personal anecdote: an account, asserted by the OP, of a specific experience that happened to the OP personally (first-person).",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' field (not title, OC_comments, or conversation). Output 1 if the OP, in their own voice, recounts at least one specific personal experience or event they themselves lived through (e.g., 'when I worked at X, my boss...', 'I once got sick and...'), serving as an anecdote. Output 0 otherwise. Do NOT count: generic opinions or hypotheticals, general statements about habits without a specific episode, experiences of other people (friends/family stories reported second-hand), quoted or attributed text from external sources, or explicitly marked post-discussion edits/updates (e.g., 'EDIT:', 'Update:'). Quotation marks alone do not mean another speaker; judge by context. If ambiguous, output 0. Output only 0 or 1."
+    }
+  ]
+}

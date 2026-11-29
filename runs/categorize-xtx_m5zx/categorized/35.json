@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "op_acknowledges_counterargument_or_limitation",
+      "dtype": "binary",
+      "definition": "1 if the OP's initial argument text (argument column body) explicitly acknowledges a counter-argument, opposing view, weakness, or limitation of the OP's own position; else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, OC_comments, or conversation). Output 1 if the OP, in their own voice, explicitly acknowledges a possible counter-argument, opposing perspective, exception, weakness, or limitation of their own view (e.g., 'I realize the other side says X', 'one weakness of my view is...', 'I may be wrong because...', 'admittedly...'). Must be explicit and about the OP's position; generic hedges like 'IMO' or 'I think' alone do not count; opposing views merely described as held by others without engagement with the OP's own view's validity do not count unless presented as a counter-argument to the OP's position. Quoted text attributed to others counts only if the OP uses it to acknowledge a counter-argument. Ignore marked post-discussion edits/updates (e.g., 'EDIT:', 'Update:', delta announcements) and text after them. Output 0 if no such acknowledgment. If uncertain, output 0."
+    }
+  ]
+}

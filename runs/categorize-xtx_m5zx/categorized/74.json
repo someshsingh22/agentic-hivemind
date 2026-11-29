@@ -1,0 +1,26 @@
+{
+  "features": [
+    {
+      "name": "has_concrete_anecdote_consequence_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) jointly gives a concrete personal anecdote AND uses it to illustrate real-world consequences of the OP's claim; else 0.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list). Read each comment together with the OP's title/argument context only to identify the claim (title may be added as context; here only argument supplied). Judge each comment jointly: it qualifies only if (a) the commenter recounts a specific first-hand or concrete personal experience/anecdote (specific person, event, situation; not generic hypotheticals or statistics), AND (b) that anecdote is used to illustrate real-world consequences (outcomes/effects) of the OP's claim or position. Abstract theoretical, logical, definitional or hypothetical argument without a concrete personal anecdote does not qualify. Do not use delta-award language or view-change announcements. Output 1 if any comment qualifies, else 0. Comments from OP are excluded."
+    },
+    {
+      "name": "has_abstract_theoretical_rebuttal_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments rebuts the OP's claim through abstract/theoretical reasoning without relying on concrete personal anecdotes; else 0.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. For each comment judge: does it rebut the OP's claim using abstract, theoretical, principled or general logical reasoning (e.g., definitions, general principles, hypotheticals, conceptual distinctions) and contain no concrete personal anecdote? Output 1 if any comment meets this, else 0. This is judged independently of the anecdote feature; both may be 1 for a row."
+    }
+  ]
+}

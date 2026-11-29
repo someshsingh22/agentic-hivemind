@@ -1,0 +1,28 @@
+{
+  "features": [
+    {
+      "name": "ack_then_narrow_caveat_comment_present",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) first explicitly acknowledges validity of the OP's view/point and then introduces a narrower, specific caveat, within the same comment.",
+      "source_columns": [
+        "OC_comments",
+        "argument",
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment jointly, with the OP's title and argument as context. For each comment, decide whether it BOTH (a) explicitly acknowledges that the OP's view or a part of it is valid/reasonable/correct (e.g. 'you're right that...', 'I agree that X is true') BEFORE (b) raising a narrower, specific caveat, exception or qualification targeting a particular aspect, rather than rejecting the whole view. Both must occur in the same comment, acknowledgment first. Generic politeness ('good post') or acknowledgment of effort does not count. Output 1 if any comment satisfies this, else 0. Do not use the conversation field or any view-change announcements."
+    },
+    {
+      "name": "immediate_blanket_contradiction_comment_present",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments opens by directly contradicting the OP's view as a whole, with no prior acknowledgment of validity.",
+      "source_columns": [
+        "OC_comments",
+        "argument",
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, with OP title and argument as context, judge whether it begins by contradicting or rejecting the OP's overall view in broad terms (e.g. 'No, this is simply wrong', 'Your view is flawed') without first explicitly acknowledging any validity in the OP's view, and without framing the objection as a narrow caveat. Output 1 if any comment meets this, else 0. Do not use conversation or outcome announcements."
+    }
+  ]
+}

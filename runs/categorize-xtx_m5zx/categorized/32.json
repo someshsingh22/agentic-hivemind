@@ -1,0 +1,16 @@
+{
+  "features": [
+    {
+      "name": "counter_arg_redrafts_op_view_before_refutation",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) first restates/rewrites the OP's viewpoint from the argument/title in a more nuanced or refined form and then proceeds to refute it; else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, read it jointly with the OP's title and argument. Mark the comment 1 only if ALL hold in that same comment: (a) it restates or paraphrases the OP's position (not merely quoting it verbatim or ignoring it); (b) the restatement reframes it from a more nuanced, refined, qualified, or steelmanned perspective (e.g., distinguishing sub-cases, adding qualifiers, a charitable stronger version) rather than a plain repetition; (c) after the redrafted version, the comment goes on to argue against/refute it (the refutation follows the redraft). Comments that only disagree directly, only paraphrase neutrally without nuance, or agree do not count. Do not use the conversation column or any delta-award/view-change announcements. Row value = 1 if any comment qualifies, else 0 (empty list = 0). Output only 0 or 1."
+    }
+  ]
+}

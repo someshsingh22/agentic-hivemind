@@ -1,0 +1,16 @@
+{
+  "features": [
+    {
+      "name": "oc_acknowledges_op_premise_before_divergence",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in the parsed OC_comments list (other users' comments) explicitly acknowledges the validity of the OP's initial premise (from argument, with title as context) and then introduces disagreement or a divergent point later in that same comment; else 0.",
+      "source_columns": [
+        "argument",
+        "title",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read title and argument only as the OP's initial premise (ignore explicit edit/update markers; do not use conversation). For each comment, judge jointly whether (a) it explicitly concedes, agrees with, or validates some premise/claim/point the OP made (e.g. 'you're right that...', 'I agree that X is a fair point') AND (b) AFTER that acknowledgement it introduces a divergent, qualifying, or opposing point (e.g. 'but', 'however', 'where I differ'). Both conditions must occur in the same comment, with acknowledgement preceding divergence. Generic politeness, mere restating of the OP's view without validating it, or agreement with only a non-premise aside does not count. Divergence without acknowledgement does not count. Output 1 if any comment meets both conditions, else 0. Empty list -> 0. Uncertain cases -> 0."
+    }
+  ]
+}

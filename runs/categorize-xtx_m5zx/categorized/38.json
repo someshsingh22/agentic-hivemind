@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "title_has_emotional_or_personal_identifier",
+      "dtype": "binary",
+      "definition": "1 if the post title (not the argument body) contains an explicit emotional expression or an explicit personal identifier of the OP; else 0.",
+      "source_columns": [
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the title. Output 1 if the title explicitly contains either (a) an emotional term or statement of feeling (e.g., 'I hate', 'I'm afraid', 'angry', 'frustrated', 'love', 'disgusted', 'I feel') or (b) an explicit personal identifier about the OP: first-person self-reference or self-description (e.g., 'I', 'my', 'as a [identity/role/age/gender/religion/occupation]', 'I'm a ...', references to the OP's own experience, family or life). Count only OP's own assertions in the title, not attributed quotations of others. Output 0 if the title is purely impersonal and non-emotional (e.g., 'Public transit should be free'). Judge explicit wording only; do not infer implicit emotion. Output only 0 or 1."
+    }
+  ]
+}

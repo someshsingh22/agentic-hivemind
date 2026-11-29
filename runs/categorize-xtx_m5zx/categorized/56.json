@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "has_familiar_analogy_counterargument",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in the parsed OC_comments list (other users' counter-arguments) uses an analogy to a familiar scenario to make its point; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment (not title, argument, or conversation). A comment qualifies if it explicitly compares the OP's issue to a different, everyday or commonly understood scenario/situation (e.g., 'it's like when you...', 'imagine a restaurant that...', 'that's the same as...') and uses that comparison to support its counter-argument. Do not count mere examples of the same topic, literal instances of the OP's own case, hypotheticals that are not comparisons to another domain, or quoted OP text. Output 1 if any comment qualifies, else 0. If the list is empty, output 0."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "features": [
+    {
+      "name": "has_substantive_counterargument",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) is a substantive counterargument to the OP's view, i.e., offers reasoning, evidence, or a challenge that engages the OP's claim; else 0.",
+      "source_columns": [
+        "OC_comments",
+        "argument",
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. Read the OP's title and argument for the view, then judge each comment separately. A comment is a substantive counterargument if it disagrees with or challenges the OP's view or reasoning and supports this with reasons, evidence, examples, or logical critique (not merely a bare assertion of disagreement or an insult). Output 1 if any comment qualifies, else 0. Do not use conversation or delta."
+    },
+    {
+      "name": "only_supportive_comments",
+      "dtype": "binary",
+      "definition": "1 if every comment in OC_comments is supportive of/agreeing with the OP's view and none challenges it substantively; else 0.",
+      "source_columns": [
+        "OC_comments",
+        "argument",
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. Judge each comment relative to the OP's title/argument. Classify a comment as supportive if it agrees with, endorses, or reinforces the OP's view without arguing against it. Output 1 if the list is nonempty and all comments are supportive (none disagree, challenge, or offer a counterargument); otherwise 0. Rows with an empty list get 0. Do not use conversation or delta."
+    }
+  ]
+}

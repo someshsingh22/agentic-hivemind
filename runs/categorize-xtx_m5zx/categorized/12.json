@@ -1,0 +1,16 @@
+{
+  "features": [
+    {
+      "name": "quotes_and_refutes_op_factual_claim",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (written by other users) both explicitly quotes or directly restates a specific factual claim from the OP's title/argument and refutes it; else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read title and argument as the OP's initial post. Judge each comment jointly: (a) it explicitly quotes (quotation marks, block quote '>' or a close verbatim/near-verbatim citation) a specific factual claim made by the OP (an empirical, checkable assertion; not an opinion, value judgment, or the overall view), AND (b) it argues that this quoted claim is false, inaccurate, or unsupported, giving a counter-fact, correction or rebuttal. Both must occur in the same comment and the quoted claim must come from the OP's post. Quoting only to agree, quoting non-factual opinions, or general rebuttal without quoting a specific OP claim does not count. Do not use conversation or delta. Output 1 if any comment qualifies, else 0; if the list is empty, 0."
+    }
+  ]
+}

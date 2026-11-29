@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "op_acknowledges_alternative_perspectives",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text explicitly acknowledges that alternative perspectives/views/positions exist (e.g., others may disagree, counter-views, other side has a point); 0 otherwise.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' field (OP's own text, not title, not OC_comments). Exclude text clearly marked as post-discussion edits/updates (e.g., 'EDIT:', 'Update:'). Output 1 if the OP, in their own voice (not merely a quoted other's view presented only for rebuttal without acknowledgment of its legitimacy), explicitly recognizes that other reasonable viewpoints, perspectives, or positions exist or may exist (e.g., 'I know others see this differently', 'some people argue X', 'I can see the other side', 'there may be other views'). Output 0 if no such explicit acknowledgment exists. Mere hedging ('I think', 'maybe') without referencing other perspectives does not count. Output only 0 or 1."
+    },
+    {
+      "name": "op_argument_singularly_deterministic",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument presents its position as the single, only possible conclusion with no allowance for alternatives; 0 otherwise.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' field, excluding marked edits/updates. Output 1 if the OP frames their view as the sole, inevitable, or objectively only valid conclusion (e.g., 'there is no other way to see this', 'objectively', 'it must be', 'anyone who disagrees is wrong') and does not explicitly acknowledge alternative perspectives. Output 0 otherwise (including when alternatives are acknowledged or the framing is merely a personal opinion without absolutist claim). Output only 0 or 1."
+    }
+  ]
+}

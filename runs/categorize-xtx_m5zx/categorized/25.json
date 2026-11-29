@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "op_argument_has_personal_anecdote",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument body contains a personal anecdote or first-person experiential narrative asserted by the OP as their own experience.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' field (not title, OC_comments, or conversation). Output 1 if the OP, in their own voice, recounts a personal anecdote or first-person experiential narrative (specific events, situations, or experiences that happened to the OP or that the OP personally lived/witnessed, e.g. 'when I was in college, my roommate...'). Output 0 if there is none: only abstract claims, hypotheticals, general statements, opinions, or experiences attributed to others/quoted sources. Do not count quoted text from other speakers as the OP's own experience, and ignore explicitly marked post-discussion edits/updates (e.g. 'EDIT:'). A bare opinion with 'I think/I believe' is not an anecdote. If ambiguous, output 0 unless a concrete personal experience is clearly described."
+    }
+  ]
+}

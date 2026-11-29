@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "cm_quantifies_systemic_material_harm_third_parties",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER-user comment in OC_comments explicitly quantifies systemic material harms to third parties (people other than the OP and the commenter), else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list). Judge each comment separately, reading only its text. Mark a comment positive only if it jointly satisfies all of: (a) it describes a systemic/structural material harm (e.g. economic loss, health or mortality, poverty, unemployment, incarceration, resource deprivation produced by institutions, policies, or widespread practices) (b) the harm falls on third parties, not just the OP or commenter, and (c) the harm is explicitly quantified with numbers, rates, magnitudes, or counts (e.g. '40,000 deaths per year', '15% higher poverty'). Vague harm claims without quantification, purely moral/abstract harms, and purely personal anecdotes are negative. Output 1 if any comment is positive, else 0."
+    },
+    {
+      "name": "cm_asserts_propositional_falsity_without_harm_quantification",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER-user comment primarily asserts that the OP's claim or premise is factually/logically false without quantifying systemic third-party harms, else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Judge each comment separately. Positive if it argues that the OP's proposition, premise, or reasoning is false, incorrect, or logically flawed (e.g. factual correction, logical contradiction, definitional dispute) and does NOT explicitly quantify systemic material harms to third parties. Output 1 if any comment is positive, else 0. This is a comparator measured independently; it is not the complement of the harm-quantification feature."
+    }
+  ]
+}

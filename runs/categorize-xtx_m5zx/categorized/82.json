@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "oc_uses_specific_concrete_example",
+      "dtype": "binary",
+      "definition": "Whether at least one counter-argument comment in OC_comments (written by other users) employs a specific, concrete illustrative example to support its point.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of comments. Read each comment (ignore title, argument, conversation, delta). A comment qualifies if it uses a specific, concrete illustrative example: a particular named or clearly particularized case, instance, scenario, person, event, number-laden situation, or personal anecdote offered to illustrate or support its argument. Generic abstractions, vague hypotheticals ('some people', 'for example things like that' without details), and pure assertions or opinions do not qualify. Quoted material from the OP does not count. Output 1 if at least one comment qualifies; 0 if none qualify or the list is empty."
+    }
+  ]
+}

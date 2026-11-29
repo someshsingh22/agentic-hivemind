@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "second_person_address_comment_present",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) uses second-person direct address to the OP/reader, else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment. Second-person direct address = the commenter addresses the OP/reader directly with you/your/you're/yourself (or imperatives directed at the OP) as the OP's own argument/position/behavior, not generic 'you' meaning 'one/people in general' and not 'you' inside quoted third-party text. Output 1 if any comment contains such direct address, else 0. Empty/unparseable list -> 0. Do not use conversation or delta."
+    },
+    {
+      "name": "third_person_analysis_dominant",
+      "dtype": "binary",
+      "definition": "1 if the counter-arguments in OC_comments predominantly rely on impersonal third-person analysis (discussing the issue, people, or the OP's view in third person) rather than direct address to the OP, else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Judge the set of comments overall: 1 if most of the argumentative content analyzes the topic, groups, or 'the view/the OP/this position' in third person with no or only incidental second-person direct address to the OP; 0 if it is mainly directly addressed to the OP (you/your) or if mixed with direct address predominating. Empty/unparseable list -> 0. Do not use conversation or delta."
+    }
+  ]
+}

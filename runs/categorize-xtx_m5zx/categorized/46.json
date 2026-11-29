@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "argument_has_first_person_singular",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text contains at least one explicit first-person singular subject/possessive/object pronoun (I, I'm, I've, I'll, I'd, me, my, mine, myself); else 0. Scope: argument only (not title, OC_comments, conversation).",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "code",
+      "spec": "import re; pat=re.compile(r\"\\b(?:I|I'm|I've|I'll|I'd|me|my|mine|myself)\\b\"); handle curly apostrophes by replacing ’ with '. Case-sensitive for 'I' (match uppercase I only); case-insensitive for me/my/mine/myself. Value = 1 if pat.search(str(argument)) else 0; missing argument -> 0. Limitation: quoted text and marked edits are not removed; counts any occurrence in the argument."
+    }
+  ]
+}

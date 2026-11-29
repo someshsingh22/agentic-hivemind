@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "well_reasoned_counterargument_present",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) is well-reasoned, else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment separately. A comment is well-reasoned if it directly addresses the OP's claim and gives a coherent, relevant chain of reasoning or evidence that supports its counter-position. Mere assertion, insult, off-topic text or a bare question is not well-reasoned. Output 1 if any comment is well-reasoned, otherwise 0. Empty or missing list gives 0. List position implies no rank."
+    },
+    {
+      "name": "op_logical_concession_count",
+      "dtype": "numeric",
+      "definition": "Count of the OP's logical concession statements in OP-authored turns of the conversation. It excludes explicit view-change announcements and delta language.",
+      "source_columns": [
+        "conversation"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the turns in conversation written by the original poster. Do not read other users' turns. Count distinct OP statements that concede a logical point to the counterargument. Examples: acknowledging a valid premise, a flaw or gap in the OP's own reasoning, an unconsidered case, or that the other side's argument is sound, while the OP is still engaging with the reasoning. Do not count polite thanks, restating the OP's own view, quoted text from others, or explicit announcements that the OP's view has changed (e.g. 'my view is changed', '!delta', 'Δ'). Output a non-negative integer. If no OP turns can be identified, output 0."
+    }
+  ]
+}

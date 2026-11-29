@@ -1,0 +1,26 @@
+{
+  "features": [
+    {
+      "name": "oc_identifies_internal_contradiction",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) argues that the OP's own stated premises (in title/argument) are logically contradictory or inconsistent with each other; else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read title+argument as the OP's premises (ignore marked post-discussion edits/updates). Judge each comment separately: does it point out a logical contradiction/inconsistency between or within the OP's own stated premises or claims (not merely disagreeing with them, or citing outside facts)? Output 1 if any comment does, else 0. Do not use delta or any later replies."
+    },
+    {
+      "name": "oc_cites_external_evidence",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) cites external evidence (studies, statistics, data, named sources, documented facts/examples from outside the post) as support against the OP's view; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Judge each comment: does it use external evidence (research, statistics, data, links/named sources, verifiable factual reports) as support for its counter-argument? Personal opinion, pure reasoning, or pointing out OP's internal inconsistency alone does not count. Quoted material counts only if the commenter uses it as support. Output 1 if any comment does, else 0."
+    }
+  ]
+}

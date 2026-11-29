@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "op_personal_experience_narrative",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text contains an explicit personal experience narrative (OP recounts a specific event or experience from their own life, as OP's own assertion); else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' field (not title, OC_comments, or conversation). Output 1 if the OP, in their own voice, recounts at least one concrete personal experience: a specific event, episode, or sequence of events that happened to the OP (or that the OP directly participated in or witnessed), described with narrative content (what happened, e.g. past-tense account). Output 0 if the argument contains only abstract claims, general opinions, hypotheticals, generic habits without a described episode, or experiences of others/quoted sources attributed to other people. Do not count text in quotations attributed to others or external sources as the OP's own experience. Ignore explicitly marked post-discussion edits/updates (e.g. 'EDIT:', 'Update:') and anything after them. If uncertain whether the experience is the OP's own, output 0. Output exactly 0 or 1."
+    }
+  ]
+}

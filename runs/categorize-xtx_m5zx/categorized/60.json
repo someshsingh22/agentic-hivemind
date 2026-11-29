@@ -1,0 +1,15 @@
+{
+  "features": [
+    {
+      "name": "oc_acknowledge_then_counterexample",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment in OC_comments, judged jointly within that single comment, explicitly acknowledges the validity of a specific component of the OP's argument and then presents a counter-example; else 0.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list (comments by other users). For each comment, read it together with the OP's argument (argument field; title for context only). A comment qualifies only if BOTH hold within the same comment: (a) it explicitly concedes that a specific, identifiable component (a particular claim, premise, or point) of the OP's argument is valid/correct/reasonable (e.g. 'you're right that X', 'X is a fair point'); generic politeness or vague agreement does not count; and (b) AFTER that acknowledgment it presents a concrete counter-example (specific case, instance, or scenario) against the OP's view or that component. Acknowledgment and counter-example in separate comments do not count. Do not use the conversation field or any delta announcements. Output 1 if any comment qualifies, else 0. If OC_comments is empty or unparseable output 0."
+    }
+  ]
+}

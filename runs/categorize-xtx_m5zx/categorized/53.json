@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "op_argument_hedging_dominant",
+      "dtype": "binary",
+      "definition": "Binary: the OP's argument body (not title, not OC_comments) predominantly uses hedging/qualifying language rather than absolute declarative statements.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' text, excluding quoted text attributed to others and explicitly marked post-discussion edits/updates. Hedging/qualifying language: modal/epistemic softeners (maybe, perhaps, might, I think, it seems, probably), qualifiers limiting scope (generally, in most cases, usually, to some extent), and acknowledgements of uncertainty or exceptions about the OP's own claims. Absolute declarative language: unqualified categorical assertions (always, never, obviously, everyone, definitely, simply stated as fact without qualification). Output 1 if the OP's claims are predominantly hedged/qualified than absolute; output 0 if predominantly absolute declarative, or if balanced/neither is clearly dominant. Judge assertions by the OP's own voice."
+    },
+    {
+      "name": "op_argument_absolute_dominant",
+      "dtype": "binary",
+      "definition": "Binary: the OP's argument body predominantly uses absolute declarative statements rather than hedging/qualifying language (the stated comparator).",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' text, excluding quotes attributed to others and marked post-discussion edits. Output 1 if the OP's own claims are predominantly absolute, unqualified declarative statements (always, never, obviously, categorical assertions without softening or exceptions) rather than hedged; output 0 if hedging dominates or the text is balanced/neither dominant. Do not infer this simply from absence of hedge words; require evidence of categorical assertion."
+    }
+  ]
+}

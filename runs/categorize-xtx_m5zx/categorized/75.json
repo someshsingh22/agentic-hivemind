@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "oc_cites_specific_real_world_example",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment in OC_comments (written by other users) cites a specific real-world example in support of its argument; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment separately. A comment qualifies if it uses a specific, concrete, real-world example as support: a named or clearly identifiable person, event, case, study, country, company, historical episode, or a concrete real situation (including a specific personal anecdote with concrete details). Does not qualify: purely hypothetical scenarios, generic claims ('many people do this'), abstract reasoning, or examples mentioned only in passing and not used as support. Output 1 if any comment qualifies, else 0. Empty or unparsable list -> 0. Do not use the conversation column or delta."
+    }
+  ]
+}

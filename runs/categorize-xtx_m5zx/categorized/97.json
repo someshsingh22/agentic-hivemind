@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "has_specific_empirical_evidence_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in the parsed OC_comments list (other users' counterarguments) contains specific empirical evidence offered as support; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment separately. A comment qualifies if it offers specific empirical evidence in support of its counterargument: concrete data/statistics, named studies or research findings, cited sources, documented historical or factual cases with checkable particulars (e.g., named events, figures, dates). Does NOT count: vague appeals ('studies show' with no specifics, 'everyone knows'), pure logic/reasoning, opinion, hypotheticals, personal anecdote without verifiable specifics, or quoted OP text. Output 1 if any comment qualifies, else 0. If the list is empty or unparseable, output 0. Do not use conversation or delta."
+    }
+  ]
+}

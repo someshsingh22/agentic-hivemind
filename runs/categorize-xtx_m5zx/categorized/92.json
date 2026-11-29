@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "has_concrete_external_analogy_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in the parsed OC_comments list (other users' counter-arguments) introduces a concrete, external factual analogy; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment separately. A comment qualifies if it draws an analogy or comparison to a specific, concrete real-world case outside the OP's own scenario (e.g. a named historical event, a particular real situation, a real-world statistic-backed parallel, a specific example from another domain) and uses it to argue against the OP. Purely abstract reasoning, hypotheticals without real-world grounding, generic 'imagine if' scenarios, and the OP's own examples do not count. Do not count mere quotation of the OP. Output 1 if any comment qualifies, otherwise 0. If the list is empty or unparseable, output 0."
+    },
+    {
+      "name": "has_solely_abstract_refutation",
+      "dtype": "binary",
+      "definition": "1 if the counter-arguments in OC_comments rely solely on abstract logical refutation, with no concrete external factual analogy in any comment; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list and read all comments. Output 1 only if the comments contain argumentation that refutes the OP through abstract logical reasoning (principles, definitions, logical structure, inconsistency, conceptual distinctions) AND no comment introduces a concrete external factual analogy (a specific real-world case or example from outside the OP's scenario used as a parallel). Output 0 if any comment contains such an analogy, or if the comments contain no abstract logical refutation (e.g. empty list, off-topic, purely emotional or personal comments). Do not infer this merely as the complement of the analogy feature."
+    }
+  ]
+}

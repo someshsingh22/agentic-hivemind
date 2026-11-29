@@ -1,0 +1,15 @@
+{
+  "features": [
+    {
+      "name": "oc_quotes_op_argument",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in the parsed OC_comments list directly quotes text from the OP's argument body (title excluded); 0 otherwise.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of other users' comments). Read each comment alongside the OP's argument (not title, not conversation). A comment counts as a direct quote if it reproduces a verbatim or near-verbatim span of the OP's argument text and presents it as the OP's words (e.g., in quotation marks or markdown blockquote '>' lines) in order to respond to it. Do not count quotes of the title only, quotes of external sources, generic paraphrases, or coincidental short common phrases (fewer than ~4 words). Output 1 if any comment qualifies, else 0. If OC_comments is empty or unparsable, output 0."
+    }
+  ]
+}
