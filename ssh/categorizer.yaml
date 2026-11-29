@@ -32,9 +32,14 @@ prompt: |
      stating which content to read, what counts, and the exact output values.
 
   === MEASUREMENT RULES ===
-  - Preserve the hypothesis's qualifiers; do not invent additional features or controls.
+  - Preserve the hypothesis's qualifiers and requested measurement. Do not add alternative counts,
+    proportions, or scores unless needed to express the claim or compute a required feature.
+    Include the stated comparator; its presence is not implied by absence of the focal feature.
   - Do not use outcome or identifier columns as predictors.
-  - A calculation over a semantic feature is code; the underlying semantic measurement is prompt.
+  - Classify the complete spec, not just its final output. A code recipe must contain only deterministic
+    operations over raw columns or defined features; it must not ask code to make semantic judgments.
+    When a required calculation uses semantic measurements, define those inputs as prompt features
+    and the calculation as code. Do not bundle both responsibilities into one prompt spec.
   - List original input columns in source_columns. For a feature derived from other features,
     use the union of their original input columns, not the intermediate feature names.
 
