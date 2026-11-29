@@ -33,8 +33,8 @@ Unlike the reference analyst, it only plans features; it does not execute extrac
 Run it separately; it does not change the existing decomposition, deduplication, or testing stages.
 It uses the supplied dataset config's `data.dataset_description`, `target_column_name`, and
 optional `environment.feature_data_description`, plus the actual CSV header and path.
-Five hypotheses are sampled using `config.yaml`'s seed by default, with at most five concurrent
-agent sessions (bounded by `agent.workers`). `--n` changes the sample size.
+Five hypotheses are sampled using `config.yaml`'s seed by default. Agent sessions run sequentially
+(`agent.workers: 1`); `--n` changes the sample size, not concurrency.
 Each invocation creates a new `runs/categorize-*/` directory containing the input snapshot,
 per-hypothesis JSON, pi sessions, and aggregate `categorized.json`. There is no cache reuse.
 Both feature-planning prompts require `source_columns`, retained in canonical features and their members.
