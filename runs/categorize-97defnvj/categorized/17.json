@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "cc_quantifies_systemic_material_harm_to_third_parties",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) explicitly quantifies systemic material harms to third parties (not the OP); else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Judge each comment separately; all conditions must hold jointly in the same comment. Output 1 if any comment (a) describes a systemic/structural harm (policy, institution, market, or system-wide effects, not a single isolated incident), (b) the harm is material (economic, health, physical, housing, livelihood, mortality, etc.), (c) the harm falls on third parties (groups or people other than the OP and commenter), and (d) the harm is explicitly quantified with numbers, rates, amounts, percentages, counts or statistics (e.g., '40,000 deaths per year', '12% lower wages'). Vague claims of harm without figures do not count. Quotations of external sources count only if the commenter uses them as support for their own argument. Otherwise 0. Output only 0 or 1."
+    },
+    {
+      "name": "cc_asserts_propositional_falsity",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments primarily argues that a proposition of the OP is false, incorrect, or logically/factually flawed (as the comparator to harm quantification).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Output 1 if any comment's main argumentative move is to assert that the OP's claim or premise is false, factually wrong, or logically invalid (e.g., 'that is not true', 'your premise is incorrect'), without relying on quantified harm to third parties. Judge this independently from harm quantification; do not infer it from absence of harm quantification. Otherwise 0. Output only 0 or 1."
+    }
+  ]
+}

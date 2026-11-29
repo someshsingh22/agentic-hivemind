@@ -1,0 +1,36 @@
+{
+  "features": [
+    {
+      "name": "n_comments_challenging_distinct_factual_premises",
+      "dtype": "numeric",
+      "definition": "Count of OC_comments that, each judged individually against the OP argument, challenge two or more distinct factual premises stated in the OP's argument.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of other users' comments). Read the OP's argument (body only; ignore title and explicitly marked post-discussion edits/updates). Identify the factual (empirically checkable, not value/normative or logical-structure) premises the OP asserts as their own (not attributed quotes used only as background). For EACH comment separately, count how many distinct such factual premises it explicitly disputes, contradicts, or questions with counter-evidence or reasoning. Two challenges to the same premise count once. Output per row: the number of comments for which that count is >=2 (integer >=0). Comments cannot combine to satisfy the criterion; judge each comment alone. If OC_comments is empty, output 0."
+    },
+    {
+      "name": "n_oc_comments",
+      "dtype": "numeric",
+      "definition": "Number of comments in the OC_comments list for the row (denominator to express how frequent such comments are).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "import json; lst=json.loads(row['OC_comments']) ; n=len(lst) if isinstance(lst,list) else 0."
+    },
+    {
+      "name": "share_comments_challenging_multiple_factual_premises",
+      "dtype": "numeric",
+      "definition": "Proportion of OC_comments that challenge two or more distinct factual premises of the argument (frequency of such counter-arguments).",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "share = n_comments_challenging_distinct_factual_premises / n_oc_comments; if n_oc_comments==0 set to 0."
+    }
+  ]
+}

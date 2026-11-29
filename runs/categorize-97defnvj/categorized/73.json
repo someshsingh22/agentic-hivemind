@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "op_argument_explicit_conditional_outcome_language",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument body (argument column only) contains explicit conditional language that links an outcome/consequence to a specific antecedent condition, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' text (not title, comments, or conversation). Exclude text in quotations attributed to others and explicitly marked post-discussion edits/updates (e.g., 'EDIT:', 'Update:'); if scope is uncertain, judge only the clearly initial text. Output 1 if the OP, in their own assertions, uses an explicit conditional construction (e.g., 'if X, then Y', 'when/whenever X, Y', 'unless X, Y', 'provided that', 'as long as', 'in case', 'otherwise Y', 'only if', counterfactual 'would have if') in which a specific antecedent condition (a concrete situation, action or state, not a vague generic) is tied to a stated outcome or consequence. Count only conditionals that state both antecedent and outcome. Do not count mere hedging, rhetorical questions, conditionals about the reader's reply ('if you disagree...'), or the word 'if' used as 'whether' (e.g., 'I wonder if'). Otherwise output 0. Output only 0 or 1."
+    }
+  ]
+}

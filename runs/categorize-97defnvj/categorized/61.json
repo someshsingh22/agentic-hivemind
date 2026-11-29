@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "counter_second_person_address",
+      "dtype": "binary",
+      "definition": "Whether any OC_comments comment (by other users) uses second-person direct address toward the OP/reader as its dominant analytic stance.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as JSON list. Read each comment. Output 1 if at least one comment directly addresses the OP/reader with second-person forms (you, your, you're, yours, yourself) referring to the OP/addressee (not generic 'you' meaning people in general, and not inside quotes of the OP's own text being restated without addressing). Otherwise 0. Only judge the comments' text, not OP text."
+    },
+    {
+      "name": "counter_third_person_analysis",
+      "dtype": "binary",
+      "definition": "Whether the counter-arguments frame their reasoning as third-person analysis (about the topic, people, groups, or 'they/it/one') without addressing the OP directly.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as JSON list. Output 1 if at least one comment argues mainly through third-person analysis of the issue, people, or groups (they, people, it, one, he/she, named entities) AND contains no second-person direct address to the OP in that same comment. Otherwise 0. Judge each comment jointly for both conditions before aggregating with any-comment rule."
+    }
+  ]
+}

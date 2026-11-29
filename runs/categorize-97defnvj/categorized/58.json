@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "any_counterargument_cites_concrete_example",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) explicitly references a specific, concrete example or real-world instance; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment separately. A comment qualifies if it explicitly names or describes a specific, concrete example or real-world instance (a particular named person, event, place, company, study, case, product, or a specific personal anecdote with identifiable particulars) used to support or illustrate its point. Generic hypotheticals, abstract categories, vague phrases like 'for example, some people' without particulars, and mere mentions of general topics do not qualify. Do not use the OP's text or the conversation field. Output 1 if any comment qualifies; 0 if none qualifies or the list is empty."
+    },
+    {
+      "name": "concrete_example_comment_count",
+      "dtype": "numeric",
+      "definition": "Number of comments in OC_comments that explicitly reference a specific, concrete example or real-world instance.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment apply the same criterion: it explicitly names or describes a specific, concrete example or real-world instance (named person, event, place, organization, study, case, or specific anecdote with identifiable particulars) used as support or illustration; generic hypotheticals and vague references do not count. Output the integer count of qualifying comments (0 if the list is empty). Do not use the OP's text or conversation."
+    }
+  ]
+}

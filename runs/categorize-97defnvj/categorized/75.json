@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "oc_has_specific_real_world_example",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment in OC_comments (written by other users, not OP) cites a specific real-world example in support of its argument; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment separately. A comment qualifies if it cites a concrete, specific real-world instance used as support: a named or clearly identifiable person, event, case, place, organization, study, historical episode, product, or a specific concrete real occurrence (e.g., 'In 2008 Iceland jailed bankers', 'Sweden's 2015 policy'). Does not qualify: generic hypotheticals, vague generalities ('many people', 'some countries'), invented thought experiments, or abstract reasoning without an identifiable real instance. Personal anecdotes count only if they describe a specific real event concretely. Output 1 if any comment qualifies, else 0. Empty list or no qualifying comment -> 0. Do not use delta or view-change announcements."
+    }
+  ]
+}

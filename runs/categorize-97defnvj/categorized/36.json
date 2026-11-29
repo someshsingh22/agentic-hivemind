@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "has_named_real_world_analogy_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) draws an analogy to a specific, named real-world case (e.g., a named historical event, person, scientific example or study) used to support its rebuttal; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment (not the OP's text). Mark a comment as positive only if it uses an analogy or example from a specific, named real-world case (named historical event, named person/institution, named scientific experiment/phenomenon, named country/company case) AND uses it as a parallel or support for its counter-argument to the OP's view. Generic hypotheticals, unnamed examples ('imagine a farmer'), and purely abstract logical reasoning do not count; a name mentioned in passing without being used as analogy/example does not count. Output 1 if any comment is positive, 0 otherwise (also 0 if list empty or unparseable)."
+    },
+    {
+      "name": "has_abstract_logical_rebuttal_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments is a rebuttal that argues by abstract logical/conceptual reasoning without relying on any named real-world analogy or example; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment judge: does it rebut the OP's view mainly through abstract logical or conceptual reasoning (premises, definitions, inconsistencies, implications) and contain NO named real-world analogy/example used as support? Output 1 if any comment meets this, else 0 (also 0 if list empty or unparseable). This is judged independently from has_named_real_world_analogy_comment; a row can be 1 on both if different comments qualify."
+    }
+  ]
+}

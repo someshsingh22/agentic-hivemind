@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "validity_then_narrow_caveat_comment_present",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment in OC_comments (by other users) first explicitly acknowledges validity of the OP's view/point and then introduces a narrower, specific caveat or exception.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Judge each comment individually and jointly on both conditions: (a) near the start, before the main disagreement, it explicitly acknowledges that the OP's view or a part of it is valid/reasonable/correct (e.g., 'you have a good point', 'I agree that X is true'); mere politeness or thanks does not count; (b) after that, it introduces a specific, bounded caveat, exception, or qualification (a particular case, condition, or sub-claim) rather than rejecting the whole view. Both must hold in the same comment, in that order. Output 1 if any comment qualifies, else 0. Do not use conversation or delta-award/view-change announcements."
+    },
+    {
+      "name": "immediate_blanket_contradiction_comment_present",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment in OC_comments opens directly with a broad, wholesale contradiction of the OP's view without first acknowledging any validity.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, judge whether it begins by contradicting or rejecting the OP's view in general/sweeping terms (e.g., 'No, this is completely wrong', 'Your view is flawed because...') with no prior explicit acknowledgment of validity, and not as a narrow specific caveat. Output 1 if any comment qualifies, else 0. Do not use conversation or outcome announcements."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "features": [
+    {
+      "name": "has_concrete_external_analogy_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) introduces a concrete, external factual analogy; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment separately. A comment qualifies if it argues by drawing on a concrete, real-world external case, example, or analogy from outside the OP's own scenario (e.g., a specific historical event, named real-world case, real-world statistic, or a factual comparison to another real domain) and uses it to support or illustrate its counter-argument. Purely abstract reasoning, hypotheticals without real-world factual grounding, and mere restatement of the OP's own examples do not qualify. Quoted material only counts if the commenter uses it as support. Output 1 if any comment qualifies, else 0. If the list is empty or unparseable, output 0."
+    },
+    {
+      "name": "has_abstract_logical_refutation_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments refutes the OP using abstract logical reasoning (definitions, logical consistency, inference critique, principles).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Output 1 if any comment contains a counter-argument that rests on abstract logical reasoning such as pointing out contradictions, fallacies, definitional problems, or invalid inferences, or appeals to general principles. Judge independently of whether concrete analogies are present. Output 0 otherwise or if the list is empty."
+    },
+    {
+      "name": "relies_solely_on_abstract_refutation",
+      "dtype": "binary",
+      "definition": "1 if the discussion's counter-arguments contain abstract logical refutation and no concrete external factual analogy in any comment (the comparator group).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "relies_solely_on_abstract_refutation = int(has_abstract_logical_refutation_comment == 1 and has_concrete_external_analogy_comment == 0)."
+    }
+  ]
+}

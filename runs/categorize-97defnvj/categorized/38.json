@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "title_has_emotional_or_personal_identifier",
+      "dtype": "binary",
+      "definition": "1 if the post title (title column only) contains an explicit emotional expression or explicit personal identifier (self-descriptor), else 0.",
+      "source_columns": [
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the title. Output 1 if the title explicitly contains (a) an emotional term or expression of feeling by the poster (e.g., 'I hate', 'I'm afraid', 'frustrated', 'makes me angry', 'I love') or (b) an explicit personal identifier of the poster, such as a self-descriptor of identity/experience/status (e.g., 'As a woman', 'I'm a veteran', 'as a parent', 'my experience', first-person personal reference describing the poster). Generic first-person opinion framing alone ('CMV: I think X should be banned') does not count; the emotion or personal identity must be explicit. Emotion words about the topic not expressing feeling (e.g., 'hateful policy') do not count unless they convey the poster's own emotion. Otherwise output 0. Do not use argument, comments, or delta."
+    }
+  ]
+}

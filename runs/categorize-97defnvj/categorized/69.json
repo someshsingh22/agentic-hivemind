@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "any_counterarg_cites_specific_local_example",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) cites a specific, localized example (a concrete named instance, case, event, person, place, or situation) as support; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment written by other users (not the OP). For each comment decide whether it cites a specific, localized example used to support or illustrate its counter-argument: a concrete, identifiable instance (e.g. a particular event, case, named person/organization/place, specific study-case, or a concrete particular situation with identifying detail) rather than a general category, abstract principle, hypothetical generalization, or vague 'some people' statement. Examples used only as quotes of the OP do not count. Output 1 if any comment qualifies, else 0. If the list is empty, output 0."
+    },
+    {
+      "name": "count_counterargs_with_specific_local_example",
+      "dtype": "numeric",
+      "definition": "Number of comments in OC_comments that each cite at least one specific, localized example.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment (written by other users), judge using the same criterion: it cites a specific, localized example (concrete identifiable instance such as a named event, case, person, place, or particular situation) in support of its counter-argument, not a general category, abstract principle, or generic hypothetical. Output the integer count of comments meeting the criterion (0 if none or list empty)."
+    }
+  ]
+}

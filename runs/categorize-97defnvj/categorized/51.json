@@ -1,0 +1,16 @@
+{
+  "features": [
+    {
+      "name": "oc_quotes_and_refutes_op_phrase",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) both explicitly quotes a specific phrase from the OP's post (title/argument) and refutes/disputes that quoted phrase within the same comment; else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, read it together with title and argument. Judge jointly within a single comment: (a) the comment explicitly quotes (quotation marks, blockquote '>' or clearly verbatim repetition) a specific word or phrase actually appearing in the OP's title or argument, and (b) that same comment argues against, disputes, or counters the quoted phrase (not merely agreeing, restating, or quoting as neutral background). Quotations of other sources or paraphrases without verbatim OP text do not count. Quote and refutation in separate comments do not count. Output 1 if any comment satisfies both, else 0 (also 0 for empty list). Do not use conversation or delta."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "conversation_turn_count",
+      "dtype": "numeric",
+      "definition": "Number of speaker-labelled turns in the conversation text.",
+      "source_columns": [
+        "conversation"
+      ],
+      "kind": "code",
+      "spec": "import re; turns = re.findall(r'(?m)^\\[([^\\]\\n]+)\\]:', conversation or ''); value = len(turns). Missing/empty conversation -> 0. Turn markers are line-initial '[username]:'."
+    },
+    {
+      "name": "has_multi_turn_reply_interaction",
+      "dtype": "binary",
+      "definition": "1 if the conversation text shows a back-and-forth exchange, i.e. some speaker's turn is followed by another speaker's turn and later that first speaker speaks again (A...B...A); else 0.",
+      "source_columns": [
+        "conversation"
+      ],
+      "kind": "code",
+      "spec": "Extract ordered speaker list with re.findall(r'(?m)^\\[([^\\]\\n]+)\\]:', conversation or ''). Collapse nothing. Return 1 if there exist indices i<j<k with speakers[i]==speakers[k] and speakers[j]!=speakers[i]; else 0. Empty/missing -> 0. Does not use delta or any view-change announcement text. Limitation: reply-to structure is not given, so alternation of speakers is used as proxy for multi-turn replies."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "counter_concrete_verifiable_example_present",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) contains a concrete, locally verifiable example; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment separately. A comment qualifies if it offers a specific, concrete example (named/particular case, event, place, person, numbers, or situation) that the reader could check or observe locally/directly (e.g., checkable in one's own surroundings, a specific identifiable instance, or a specific verifiable fact), used to support the comment's argument. Purely abstract principles, generic claims, hypotheticals with no particular instance, or unverifiable vague anecdotes do not qualify. Output 1 if any comment qualifies, else 0. Empty list -> 0. Do not use delta or conversation."
+    },
+    {
+      "name": "counter_abstract_principle_only",
+      "dtype": "binary",
+      "definition": "1 if OC_comments contain at least one comment relying on abstract principles/general reasoning AND no comment contains a concrete, locally verifiable example; else 0 (comparator).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as JSON list. Judge each comment: does its argument rest on abstract principles, general theory, or generalized claims (no specific concrete example)? Output 1 if at least one comment is abstract-principle-based and no comment includes a concrete, locally verifiable example (per the rubric: specific, checkable instance used as support). Output 0 otherwise, including empty list or when any comment has a concrete verifiable example."
+    }
+  ]
+}

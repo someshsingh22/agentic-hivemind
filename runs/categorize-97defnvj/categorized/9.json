@@ -1,0 +1,37 @@
+{
+  "features": [
+    {
+      "name": "op_explicitly_invites_critique",
+      "dtype": "binary",
+      "definition": "1 if the OP's title or argument explicitly invites critique, challenge, counterarguments or being convinced; else 0.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument (OP's own wording only; ignore quoted text from others and marked edits/updates such as 'EDIT:'/'Update:' sections). Output 1 if the OP explicitly asks readers to challenge, critique, rebut, poke holes in, or change their view (e.g. 'CMV', 'convince me otherwise', 'tell me where I'm wrong', 'I'm open to being persuaded'). Output 0 otherwise. A bare 'CMV' title tag alone with no further invitation counts as 0 only if no other invitation is present; judge text as written. Do not infer from absence of other features."
+    },
+    {
+      "name": "op_tentative_language_present",
+      "dtype": "binary",
+      "definition": "1 if the OP's title/argument frames its own claims tentatively (hedging, uncertainty, openness to being wrong); else 0.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument (OP's own assertions only; exclude quoted others' text and marked post-discussion edits). Output 1 if the OP's main claims are framed with hedges or epistemic uncertainty (e.g. 'I think', 'maybe', 'seems', 'I could be wrong', 'not sure', 'perhaps', 'it may be') in a way that softens the central view. Output 0 if hedging is absent or incidental to the central claim. Do not equate 0 with absolute language."
+    },
+    {
+      "name": "op_absolute_definitive_language_present",
+      "dtype": "binary",
+      "definition": "1 if the OP's title/argument states its central view in absolute, definitive terms; else 0.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument (OP's own assertions only; exclude quoted others' text and marked post-discussion edits). Output 1 if the central view is stated as certain, categorical or absolute (e.g. 'always', 'never', 'obviously', 'undeniably', 'there is no way', 'everyone must', 'X is simply wrong') without softening. Output 0 otherwise. Judge independently of the tentative-language feature; both may be 1 or 0."
+    }
+  ]
+}

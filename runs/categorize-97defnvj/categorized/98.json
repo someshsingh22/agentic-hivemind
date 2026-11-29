@@ -1,0 +1,49 @@
+{
+  "features": [
+    {
+      "name": "has_well_reasoned_counterargument",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) is a well-reasoned counterargument to the OP's argument, else 0.",
+      "source_columns": [
+        "OC_comments",
+        "argument",
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read title+argument for the OP's claim. Judge each comment separately: 1 if it directly engages the OP's stated claim/reasoning, gives explicit reasoning or evidence (not just assertion, insult, or off-topic), and is logically coherent. Output 1 if ANY comment qualifies, else 0 (also 0 for empty list). Do not use delta, thanks, or view-change announcements as evidence of quality."
+    },
+    {
+      "name": "op_logical_concession_count",
+      "dtype": "numeric",
+      "definition": "Count of logical concession statements made by the OP in OP reply turns within the conversation, excluding view-change/delta announcements.",
+      "source_columns": [
+        "conversation",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read conversation (format '[username]: text'). The OP's username is not supplied; identify OP turns as replies by the participant who authored the original argument text (use argument for style/context and replies addressing commenters as the OP's own posts); if OP turns cannot be identified with reasonable confidence, output 0 and treat as unidentified. Count statements in OP turns where the OP logically concedes a point to a counterargument (e.g., acknowledges a counterpoint is valid, admits a flaw/gap/exception in own reasoning, grants a premise) as a reasoned acknowledgment. Exclude: explicit announcements of changed view or delta awards, polite thanks, mere restatements, and quoted text from others. Output a non-negative integer."
+    },
+    {
+      "name": "op_reply_turn_count",
+      "dtype": "numeric",
+      "definition": "Number of conversation turns judged to be written by the OP (replies), used as the frequency denominator.",
+      "source_columns": [
+        "conversation",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Using the same OP-turn identification as op_logical_concession_count, output the integer number of OP reply turns in conversation (0 if none or unidentifiable)."
+    },
+    {
+      "name": "op_concession_frequency",
+      "dtype": "numeric",
+      "definition": "Logical concessions per OP reply turn.",
+      "source_columns": [
+        "conversation",
+        "argument"
+      ],
+      "kind": "code",
+      "spec": "df['op_logical_concession_count']/df['op_reply_turn_count'] where op_reply_turn_count>0; otherwise 0."
+    }
+  ]
+}

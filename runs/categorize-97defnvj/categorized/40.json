@@ -1,0 +1,44 @@
+{
+  "features": [
+    {
+      "name": "oc_comment_count",
+      "dtype": "numeric",
+      "definition": "Number of counter-argument comments in OC_comments (comments, not distinct commenters).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "import json; lst=json.loads(OC_comments) if pd.notna(OC_comments) else []; value=len(lst). Missing/unparseable -> 0."
+    },
+    {
+      "name": "is_single_counterargument",
+      "dtype": "binary",
+      "definition": "1 if the row's OC_comments contains exactly one counter-argument comment, else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "Parse OC_comments as JSON list; value = 1 if len(list)==1 else 0."
+    },
+    {
+      "name": "op_attribution_reply_count",
+      "dtype": "numeric",
+      "definition": "Count of OP turns in the conversation that are attribution replies (OP crediting/acknowledging/attributing a point, idea or change to a specific commenter or their comment), excluding delta-award/view-change announcement boilerplate where identifiable.",
+      "source_columns": [
+        "conversation"
+      ],
+      "kind": "prompt",
+      "spec": "Read the conversation. Identify turns written by the original poster (OP) only, not other users. Count OP turns that explicitly attribute something to another user's comment (e.g. 'as X pointed out', 'your point about ...made me reconsider', thanking and crediting a specific argument). Do not count turns that only announce a view change with a delta symbol or '!delta' without attributing a specific point, and do not count generic thanks. Output a non-negative integer. If OP turns cannot be identified, output 0."
+    },
+    {
+      "name": "highly_rated_counterargument_availability",
+      "dtype": "binary",
+      "definition": "Whether comment ratings (needed for 'highly-rated') are available: no comment score field is supplied, so this is a documented limitation flag.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "Constant 0: no per-comment score/rating exists in the supplied columns, so 'highly-rated' cannot be measured; do not proxy with post_score, list position, or delta."
+    }
+  ]
+}

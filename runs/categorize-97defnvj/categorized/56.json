@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "any_oc_comment_uses_familiar_analogy",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) uses an analogy to a familiar, everyday scenario; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment (not the OP's text, not conversation). A comment qualifies if it explicitly compares the OP's issue to a different, familiar/everyday scenario (e.g. 'it's like ...', 'imagine if you ...', 'that's the same as someone who ...') to argue its point, mapping the structure of the familiar scenario onto the issue. Do not count mere examples of the same issue, literal evidence, hypotheticals directly about the issue itself, or figurative idioms without a mapped scenario. Output 1 if any comment qualifies, else 0 (also 0 if list empty)."
+    }
+  ]
+}

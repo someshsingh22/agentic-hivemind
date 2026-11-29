@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "op_argument_has_personal_experience_narrative",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument body contains an explicit personal experience narrative told by the OP about their own life; else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' field (not title, OC_comments, or conversation). Output 1 if the OP's own assertions include an explicit first-person narrative of a specific personal experience or event (something that happened to or was done by the OP, e.g., 'When I worked at X, my boss...', 'I grew up in...and then...'), told as a account of events or lived experience. Output 0 if there is only abstract opinion, hypotheticals, general statements, experiences of others, or quoted/cited external text not adopted as the OP's own experience. Ignore passages explicitly marked as post-discussion edits/updates (e.g., 'EDIT:', 'Update:') and do not count them. A bare mention like 'I believe' or 'I think' is not a narrative. Output exactly 0 or 1."
+    }
+  ]
+}

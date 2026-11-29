@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "log_length_supplied",
+      "dtype": "numeric",
+      "definition": "Supplied precomputed log-transformed length value from the log_length column, used as-is (construction, source text and log base undocumented).",
+      "source_columns": [
+        "log_length"
+      ],
+      "kind": "code",
+      "spec": "df['log_length_supplied'] = pd.to_numeric(df['log_length'], errors='coerce'). Use the supplied value unchanged; do not reconstruct, rescale, or substitute word counts. Missing values remain NaN. Limitation: construction and source text of log_length are undocumented."
+    }
+  ]
+}

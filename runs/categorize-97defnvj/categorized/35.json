@@ -1,0 +1,15 @@
+{
+  "features": [
+    {
+      "name": "op_acknowledges_counterargument_or_limitation",
+      "dtype": "binary",
+      "definition": "Whether the OP's own initial argument (title and argument body) explicitly acknowledges a counter-argument, opposing view, or limitation/weakness of their own position.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument (OP's own text only). Output 1 if the OP, in their own voice, explicitly acknowledges at least one counter-argument, opposing consideration, exception, or limitation/weakness of their view (e.g., 'I know some would argue...', 'admittedly my view may not hold when...', 'a possible objection is...'). Output 0 otherwise. Do not count: merely stating the OP's position; rhetorical questions with no acknowledgement; generic invitations like 'change my view'; counter-arguments by others quoted only for rebuttal without conceding anything; text in marked post-discussion edits/updates (e.g., 'EDIT:', 'Update:'), which must be ignored. Quotation marks alone do not establish another speaker. Acknowledgement must be explicit, not inferred. Output only 0 or 1."
+    }
+  ]
+}

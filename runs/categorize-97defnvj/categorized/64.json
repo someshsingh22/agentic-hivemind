@@ -1,0 +1,26 @@
+{
+  "features": [
+    {
+      "name": "op_acknowledges_alternative_perspectives",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text explicitly acknowledges that alternative perspectives/views/counterpoints exist, asserted by the OP in their own voice; else 0.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument (OP's own words). Exclude explicitly marked post-discussion edits/updates and text attributed to other people. Output 1 if the OP explicitly states or concedes that other reasonable viewpoints, opposing positions, or counter-considerations exist (e.g., 'I know others see this differently', 'I can see the other side', 'some people argue X'), used as the OP's acknowledgment rather than merely quoting a view to attack. Output 0 otherwise. Merely stating own view, or hedging without referencing other perspectives, is 0. Output only 0 or 1."
+    },
+    {
+      "name": "op_presents_view_as_singularly_deterministic",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument presents its position as the only possible/necessarily correct conclusion, with no allowance for alternative perspectives; else 0.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument (OP's own words), excluding marked edits/updates and attributed quotations. Output 1 if the OP frames the view as the sole, inevitable, or unquestionable conclusion (e.g., 'there is no other way to see this', 'objectively the only answer', 'it must be'), dismissing alternatives. Output 0 if the OP merely states an opinion, hedges, or acknowledges alternatives. This is judged independently of the acknowledgment feature; absence of acknowledgment does not by itself imply 1. Output only 0 or 1."
+    }
+  ]
+}

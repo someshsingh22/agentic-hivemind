@@ -1,0 +1,28 @@
+{
+  "features": [
+    {
+      "name": "quote_and_refute_factual_claim_comment_count",
+      "dtype": "numeric",
+      "definition": "Number of other-user comments in OC_comments that explicitly quote or directly reproduce a specific factual claim from the OP's title/argument and also refute it.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, read it together with the OP's title and argument. Mark the comment 1 only if BOTH hold jointly in the same comment: (a) it explicitly quotes (verbatim or near-verbatim, e.g., blockquote '>' or quotation marks) or clearly restates a specific FACTUAL claim (an empirically checkable assertion about the world, not an opinion or value judgment) that appears in the OP's title/argument; and (b) it refutes, disputes, or contradicts that specific claim (e.g., with counter-evidence or correction). Quoting only opinions/values, quoting without refuting, or refuting generic points without quoting a specific OP claim gives 0. Output the integer count of comments marked 1 (0 if the list is empty)."
+    },
+    {
+      "name": "has_quote_and_refute_factual_claim",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment in OC_comments explicitly quotes and refutes a specific factual claim from the OP's post, else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "df['has_quote_and_refute_factual_claim'] = (df['quote_and_refute_factual_claim_comment_count'] >= 1).astype(int)"
+    }
+  ]
+}

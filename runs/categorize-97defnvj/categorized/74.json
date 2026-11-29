@@ -1,0 +1,28 @@
+{
+  "features": [
+    {
+      "name": "oc_has_personal_anecdote_of_claim_consequences",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) contains a concrete personal anecdote (commenter's own or someone they know specifically) illustrating real-world consequences relevant to the OP's claim; else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as JSON list. Read title and argument only to know the OP's claim. For each comment, judge jointly: (a) it narrates a concrete, specific personal experience or first-hand case (the commenter's or someone they directly know), not hypotheticals, generic examples, or cited statistics; AND (b) the anecdote illustrates real-world consequences (outcomes/effects) bearing on the OP's claim. Output 1 if any comment satisfies both (a) and (b), else 0. Ignore delta-award or view-change language. If list empty, 0."
+    },
+    {
+      "name": "oc_is_abstract_theoretical_rebuttal",
+      "dtype": "binary",
+      "definition": "1 if the counter-arguments in OC_comments rely predominantly on abstract/theoretical reasoning (principles, logic, general argument) without concrete personal anecdotes; else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as JSON list. Read title and argument for context of the claim. Judge the set of comments overall: output 1 if the rebuttals are mainly abstract, conceptual, or theoretical argumentation (general principles, logical analysis, definitions, hypothetical reasoning) and no comment contains a concrete personal anecdote; output 0 otherwise (including when anecdotes are present or when comments are mainly something else such as statistics-only or purely clarifying questions, which should also be 0). If list empty, 0."
+    }
+  ]
+}

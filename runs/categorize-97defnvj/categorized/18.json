@@ -1,0 +1,26 @@
+{
+  "features": [
+    {
+      "name": "has_internal_contradiction_counterarg",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) argues that the OP's own stated premises in argument (and title) are logically contradictory or inconsistent with each other; else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list). Read title+argument as the OP's initial position, and each comment separately. Output 1 if at least one comment explicitly points out a logical contradiction/inconsistency between or among the OP's own stated premises or claims (internal inconsistency, self-defeating reasoning), judged per comment. Pointing out merely that the OP is wrong based on outside facts, or disagreeing without showing an internal inconsistency, does not count. Do not use any text announcing view change or delta. Otherwise 0."
+    },
+    {
+      "name": "has_external_evidence_counterarg",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments cites external evidence (statistics, studies, data, named sources, documented facts/examples) as support against the OP's view; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list). Judge each comment: counts as 1 if it uses evidence from outside the OP's post as support for its counter-argument, such as empirical studies, statistics, data, links to or named sources, or verifiable factual references. Bare opinion, hypotheticals, or purely logical arguments from the OP's own premises do not count. Output 1 if any comment qualifies, else 0. Do not use any text announcing view change or delta."
+    }
+  ]
+}

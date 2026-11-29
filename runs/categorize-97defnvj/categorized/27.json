@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "anecdote_comment_present",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) relies on a concrete personal anecdote (the commenter's own specific lived experience/event) as a main part of its counter-argument, else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment separately (ignore the OP's text and conversation). Mark a comment as anecdotal if the commenter describes a specific personal experience or event they (or someone they directly know) lived through (e.g., 'When I worked as a nurse, I saw...') and uses it to argue against the OP. Generic hypotheticals, general statistics, or purely abstract logic do not count; quoted text from others is not the commenter's anecdote. Output 1 if any comment is anecdotal, 0 otherwise (0 if the list is empty)."
+    },
+    {
+      "name": "abstract_reasoning_comment_present",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) argues mainly through abstract/general reasoning (principles, logic, definitions, general claims) rather than concrete personal anecdote, else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment separately. Mark a comment as abstract-reasoning if its main counter-argument is built on general principles, logical argument, definitions, or general claims, without relying on a specific personal anecdote of the commenter. Output 1 if any comment qualifies, 0 otherwise (0 if list is empty). Judged independently from anecdote_comment_present; a row may be 1 on both."
+    }
+  ]
+}

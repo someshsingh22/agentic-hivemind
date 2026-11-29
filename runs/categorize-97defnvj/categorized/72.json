@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "oc_has_concrete_real_world_example",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment in OC_comments (other users) contains a concrete real-world example; 0 otherwise.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment separately. A comment qualifies if it offers at least one concrete real-world example as support: a specific named or identifiable real case, event, person, institution, statistic tied to a real instance, or a specific described real-life situation or personal anecdote (not a hypothetical, generic 'imagine if', or general principle). Purely abstract logical reasoning, definitions, hypotheticals or general claims do not count. Do not use any outcome announcement. Output 1 if any comment qualifies, else 0. If the list is empty or unparseable, output 0."
+    },
+    {
+      "name": "oc_only_abstract_logic",
+      "dtype": "binary",
+      "definition": "1 if the counter-arguments rely solely on abstract logic, i.e. no comment contains a concrete real-world example (comparator condition); 0 if any comment does.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list; require at least one non-empty comment, else output 0. Read each comment. Output 1 only if every comment argues through abstract reasoning (principles, definitions, hypotheticals, general logic) and none contains a concrete real-world example (specific real case, event, named entity instance, or described real-life situation/anecdote). Output 0 if any comment contains such an example or if the list is empty."
+    }
+  ]
+}

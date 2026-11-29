@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "op_argument_direct_nonviolence_plea",
+      "dtype": "binary",
+      "definition": "Whether the original poster's argument text (argument column only) contains a direct plea for non-violence (explicit request/urging that people refrain from violence, e.g., calling for peaceful means or asking others not to use violence).",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' field (OP's initial explanation; ignore title, OC_comments, conversation). Output 1 if the OP, in their own voice, explicitly and directly urges, requests, or appeals for non-violence (e.g., 'violence is never the answer, people should resolve this peacefully', 'please don't resort to violence'). Output 0 otherwise. Do not count: mere discussion of violence as a topic, descriptive statements about violence, arguments in favor of or neutral about violence, quotations from others that the OP does not adopt as their own plea, or text in clearly marked post-discussion edits/updates (e.g., 'EDIT:', 'Update:'). Implicit or vague sentiments without a direct appeal count as 0. If the argument is empty, output 0."
+    }
+  ]
+}

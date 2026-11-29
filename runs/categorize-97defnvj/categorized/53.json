@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "op_argument_uses_hedging",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument body contains hedging or qualifying language in the OP's own assertions, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' field (not title, not OC_comments). Ignore quoted text attributed to others and explicitly marked edits/updates (e.g., 'EDIT:', 'Update:'). Output 1 if the OP's own assertions contain hedging or qualifying language that softens or limits a claim (e.g., modal/epistemic hedges like 'might', 'perhaps', 'I think/seem', 'probably', 'in some cases', 'generally', 'to some extent', 'arguably', 'it seems'). Output 0 otherwise. Judge by function in context, not mere keyword presence (e.g., 'might' in a hypothetical unrelated to the claim doesn't count)."
+    },
+    {
+      "name": "op_argument_uses_absolute_declaratives",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument body contains absolute, unqualified declarative statements of their view, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' field. Ignore quotations attributed to others and marked edits/updates. Output 1 if the OP's own central or supporting claims are stated categorically without qualification (e.g., 'always', 'never', 'everyone', 'obviously', 'undoubtedly', 'X is Y' flat assertions of the view). Output 0 if no such absolute assertions are present. Judge semantically; this is rated independently of the hedging feature, so both can be 1 or both 0."
+    }
+  ]
+}

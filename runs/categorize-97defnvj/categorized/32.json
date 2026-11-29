@@ -1,0 +1,16 @@
+{
+  "features": [
+    {
+      "name": "any_counterarg_redrafts_op_view_nuanced",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) restates/rewrites the OP's viewpoint (from argument/title) in a more nuanced reformulation before going on to refute it; else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read title+argument as the OP's initial view (ignore marked post-discussion edits/updates). For EACH comment, judge jointly: (a) the comment explicitly restates or reframes the OP's position in its own words, and the restatement is more nuanced (adds qualifications, distinctions, charitable reinterpretation, or a refined version of the view) than the OP's original wording, AND (b) this redrafting comes before, and is followed by, a rebuttal/refutation/challenge of the view. Mere verbatim quoting, simple summary without added nuance, or refutation without a restatement does not count. Do not use conversation or delta. Output 1 if any comment satisfies both (a) and (b) together, else 0. If OC_comments is empty, output 0."
+    }
+  ]
+}

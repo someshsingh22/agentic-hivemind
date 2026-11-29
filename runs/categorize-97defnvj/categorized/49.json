@@ -1,0 +1,28 @@
+{
+  "features": [
+    {
+      "name": "oc_has_acknowledge_then_discrepancy",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) explicitly acknowledges a valid point in the OP's view (as stated in title/argument) and then introduces a disagreement, discrepancy or counterpoint; else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment alongside the OP's title and argument. For each comment, judge jointly: (a) it explicitly acknowledges, concedes or validates a legitimate point/premise/underlying concern of the OP (e.g. 'you're right that X', 'I see why you think...', 'fair point about...'), AND (b) after that acknowledgement it introduces a discrepancy, counterexample, or disagreement with the OP's view. Both must be in the same comment and acknowledgement must precede the counterpoint. Generic politeness, greetings, or restating the OP's view without calling it valid do not count. Acknowledgement of the OP's feelings or experience alone does not count unless it affirms a valid point. Output 1 if any comment meets the conjunction, else 0. Empty list -> 0."
+    },
+    {
+      "name": "oc_has_pure_refutation",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments disputes the OP's view without any explicit acknowledgement of a valid point in the OP's position; else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, judge whether it argues against, rebuts or challenges the OP's view AND contains no explicit acknowledgement, concession or validation of any valid point of the OP anywhere in the comment. Output 1 if any comment satisfies this, else 0. Empty list or no disputing comment -> 0. This is judged independently of the acknowledge-then-discrepancy feature (both may be 1 in one row)."
+    }
+  ]
+}

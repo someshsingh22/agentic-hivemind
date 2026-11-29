@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "argument_has_first_person_singular",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text contains at least one explicit first-person singular subject/possessive pronoun (I, I'm, I've, I'd, I'll, me, my, mine, myself), else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "code",
+      "spec": "Python: text = str(row['argument']) (NaN -> '' ). Lowercase and normalize curly apostrophes to '. Regex (word-bounded) r\"\\b(i|i'm|i've|i'd|i'll|me|my|mine|myself)\\b\"; return 1 if re.search finds any match, else 0. Uses argument only, not title, OC_comments, or conversation. No stripping of quotes or edit markers (limitation: quoted text and post-discussion edits may be included)."
+    }
+  ]
+}
