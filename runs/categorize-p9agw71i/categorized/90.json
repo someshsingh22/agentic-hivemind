@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "has_specific_empirical_counterargument",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) cites a specific empirical example as support against the OP's view; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment separately (do not use conversation or the OP's text). A comment qualifies if, within the same comment, it is a counter-argument to the OP's view AND it cites a specific, concrete empirical example as support: a named/identifiable case, event, study, statistic, dataset, historical instance, or concrete real-world observation with particulars (who/what/where/when/numbers). Generic assertions, hypotheticals, vague appeals ('studies show', 'many people'), opinions, or purely logical/moral arguments do not count. Examples cited only as background and not used to support the counter-argument do not count. Ignore any view-change announcements or delta language. Output 1 if any comment qualifies, 0 if none qualify or the list is empty/unparseable."
+    }
+  ]
+}

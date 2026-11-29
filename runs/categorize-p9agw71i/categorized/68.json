@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "counter_argument_lexical_density",
+      "dtype": "numeric",
+      "definition": "Mean across parsed OC_comments of per-comment lexical density (content words / total word tokens); other users' comments only.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "Parse OC_comments with json.loads (empty list or parse failure -> NaN). For each comment: lowercase, tokenize with regex [a-z']+ ; skip comments with 0 tokens. Content words = tokens not in the NLTK English stopword list (a fixed function-word list; nltk.corpus.stopwords.words('english')). Per-comment density = content_tokens / total_tokens. Row value = unweighted mean of per-comment densities across non-empty comments; NaN if none. Do not use conversation or delta."
+    }
+  ]
+}

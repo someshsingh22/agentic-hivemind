@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "has_counterarg_with_specific_real_world_example",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in the parsed OC_comments list (other users' counter-arguments) cites a specific real-world example as support; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment (not the OP's text, not the conversation field). A comment qualifies if it uses a specific, concrete, real-world example (a named or identifiable real event, person, organization, country, study, case, product, or a concretely described real instance) as support for its counter-argument. Generic hypotheticals, vague generalities ('many people', 'some countries'), and purely abstract reasoning do not count. Mere mention of a name without using it as an example supporting the argument does not count. Output 1 if any comment qualifies, else 0. If the list is empty or unparseable, output 0."
+    },
+    {
+      "name": "count_counterargs_with_specific_real_world_example",
+      "dtype": "numeric",
+      "definition": "Number of comments in parsed OC_comments that cite a specific real-world example as support.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, judge independently using the rule: it cites a specific, concrete, real-world example (named or identifiable real event, person, organization, place, study, case, or concretely described real instance) used as support for its counter-argument; hypotheticals and vague generalities do not count. Output the integer count of qualifying comments; 0 if the list is empty or unparseable."
+    }
+  ]
+}

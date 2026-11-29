@@ -1,0 +1,26 @@
+{
+  "features": [
+    {
+      "name": "has_acknowledge_then_discrepancy_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) explicitly acknowledges a valid point of the OP's view and then introduces a disagreement/discrepancy; else 0.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list). Read each comment jointly with the OP's argument (for context only). A comment qualifies if BOTH: (a) it explicitly concedes, validates or credits a specific valid point/underlying concern in the OP's view (e.g. 'you're right that X', 'fair point about X'), BEFORE (b) it introduces a discrepancy, counterpoint or objection. Mere politeness, greetings, or restating the OP's view without crediting its validity do not count; the acknowledgment must precede the objection. Do not use conversation or any view-change announcements. Output 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "has_pure_refutation_comment_only",
+      "dtype": "binary",
+      "definition": "1 if the row has at least one non-empty counter-argument comment, and none of the comments acknowledge any valid point of the OP before objecting (all are refutations without acknowledgment); else 0.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. For each comment, judge whether it disagrees with/refutes the OP's view without explicitly acknowledging any valid point of the OP (pure refutation). Output 1 if there is at least one comment and every comment is a pure refutation (no comment explicitly acknowledges a valid point before the objection); output 0 otherwise (including if any comment acknowledges a valid point, or if no comments). Ignore conversation and outcome announcements."
+    }
+  ]
+}

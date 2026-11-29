@@ -1,0 +1,26 @@
+{
+  "features": [
+    {
+      "name": "acknowledges_alternative_perspectives",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument (title and argument text, excluding marked post-discussion edits/updates) explicitly acknowledges that alternative perspectives or opposing views exist, asserted by the OP.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument (OP's own voice). Ignore text after explicit edit/update markers (e.g., 'EDIT', 'Update') and ignore quoted text attributed to others unless the OP adopts it. Output 1 if the OP explicitly states that other reasonable views, counterpositions, or perspectives exist or may be valid (e.g., 'I know others see this differently', 'some people argue X', 'I can see the other side', 'reasonable people disagree'). Output 0 otherwise, including when the OP merely states own opinion, or only rhetorically dismisses opposing views without acknowledging their existence as legitimate alternatives. Mere invitation to 'change my view' does not alone count. Output only 0 or 1."
+    },
+    {
+      "name": "presents_argument_as_singularly_deterministic",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument (title and argument, excluding marked edits) presents its position as the only possible or necessarily correct view, with no allowance for alternatives.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument (OP's voice), ignoring marked post-discussion edits/updates and attributed quotations. Output 1 if the OP frames the conclusion as the sole possible/necessary answer, absolute or inevitable, and denies or does not allow that other perspectives could be valid (e.g., 'there is no other way', 'it is objectively the only logical conclusion', 'no one can reasonably disagree'). Output 0 if the OP hedges, allows alternatives, or merely states an opinion without singular/deterministic framing. Judge independently of whether alternatives are acknowledged. Output only 0 or 1."
+    }
+  ]
+}

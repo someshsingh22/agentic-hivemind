@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "op_direct_personal_anecdote",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text contains at least one direct personal anecdote, i.e. the OP's own first-hand experience or specific event from their life, asserted by the OP; else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' field (not title, OC_comments, or conversation). Output 1 if the OP describes at least one specific, first-hand personal experience or episode involving themselves (e.g. 'when I was in college my roommate...', 'I once worked at...'), asserted as the OP's own. Output 0 if the argument has only abstract claims, general opinions, hypotheticals, statistics, or experiences of others/third parties without the OP's involvement. Do not count text quoted from other people or external sources as the OP's own anecdote unless the OP clearly adopts it as their own experience. Ignore explicitly marked post-discussion edits/updates (e.g. 'EDIT:', 'Update:') and their content. Generic statements of identity or stance without an event (e.g. 'I am a conservative') do not count. Output exactly 0 or 1."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "op_explicit_conditional_outcome_language",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument (argument column only) contains explicit conditional language that links an outcome/consequence to a specific antecedent condition, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' text (not title, OC_comments, or conversation). Exclude quoted text attributed to others and explicitly marked post-discussion edits/updates (e.g., 'EDIT:'); if initial-text scope is uncertain, judge only the clearly original portion. Output 1 if the OP asserts at least one explicit conditional statement (e.g., 'if X, then Y', 'unless X, Y', 'provided that X, Y will', 'when X happens, Y results', 'as long as', 'only if') in which a specific antecedent condition is stated and an outcome/consequence is tied to it. Output 0 if there are no such statements: vague hedges ('maybe', 'might'), purely rhetorical or questioning 'if', or conditionals with no identifiable outcome or specific antecedent do not count. Output only 0 or 1."
+    }
+  ]
+}

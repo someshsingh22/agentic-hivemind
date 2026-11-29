@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "op_discloses_personal_emotional_vulnerability",
+      "dtype": "binary",
+      "definition": "Whether the original poster's argument text contains a disclosure of the OP's own personal emotional vulnerability (e.g., admitting fear, shame, sadness, anxiety, insecurity, hurt, or struggle regarding their own life or feelings).",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' field (OP's body text; ignore title, OC_comments, conversation). Exclude explicitly marked post-discussion edits/updates (e.g., 'EDIT:', 'Update:') and exclude quoted text attributed to other people or sources. Output 1 if the OP, in their own voice, asserts that they personally experience or have experienced a vulnerable emotional state (e.g., fear, shame, loneliness, depression, anxiety, grief, insecurity, feeling hurt or helpless) and openly shares it as a personal feeling or experience, not merely an abstract opinion about emotions or a third party's feelings. Output 0 otherwise, including when emotions are mentioned only generically, as hypotheticals, as anger/outrage without vulnerability, or about others. If uncertain, output 0."
+    }
+  ]
+}

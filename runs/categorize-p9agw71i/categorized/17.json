@@ -1,0 +1,25 @@
+{
+  "features": [
+    {
+      "name": "cc_quantifies_systemic_material_harm_third_parties",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment in OC_comments explicitly quantifies systemic material harms (e.g., economic, health, physical, resource harms arising from institutions/policies/structures) to third parties (people other than the OP and the commenter); else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment (other users only; ignore title, argument, conversation). For each comment judge: does it explicitly give numeric or measurable quantification (counts, percentages, dollar amounts, rates, magnitudes, e.g. '40,000 deaths per year', 'costs families $5k') of a systemic/structural material harm (economic, health, physical, resource) borne by third parties? Vague harm claims without quantities, harms only to the OP, purely moral/abstract harms, and quantities not about harm do not count. Output 1 if any comment meets all criteria jointly in the same comment, else 0. If OC_comments is empty, output 0."
+    },
+    {
+      "name": "cc_asserts_propositional_falsity",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment in OC_comments primarily argues that the OP's proposition/claim is factually or logically false/incorrect (rather than pointing to material harms); else 0.",
+      "source_columns": [
+        "OC_comments",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as JSON list; read argument for context of the OP's claim. For each comment judge whether it asserts that the OP's claim or a premise is false, mistaken, or logically invalid (e.g., 'that's simply not true', factual correction, pointing out contradiction) as its main thrust. Do not infer from absence of quantified harm. Output 1 if any comment does so, else 0. Empty list -> 0."
+    }
+  ]
+}

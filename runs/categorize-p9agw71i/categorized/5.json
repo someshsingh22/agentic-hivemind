@@ -1,0 +1,36 @@
+{
+  "features": [
+    {
+      "name": "n_comments_challenging_multiple_factual_premises",
+      "dtype": "numeric",
+      "definition": "Count of OTHER users' comments in OC_comments that each challenge two or more distinct factual premises stated in the OP's argument.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list). For each comment, read it jointly with the OP's argument (body only; ignore title and any marked post-discussion edits). Identify factual premises (empirical claims about the world asserted by the OP as support, not values/opinions). Decide how many DISTINCT factual premises of the OP this single comment explicitly challenges (disputes, contradicts, or questions the truth of, with reasoning or evidence). Comment counts as 1 if it challenges >=2 distinct premises, else 0. Challenges to values, logic only, or agreement do not count. Output for the row: the integer count of comments scoring 1 (0 if none or list empty). Do not combine premises across different comments."
+    },
+    {
+      "name": "n_oc_comments",
+      "dtype": "numeric",
+      "definition": "Number of comments in the parsed OC_comments list.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "import json; n = len(json.loads(OC_comments)) if valid JSON list else 0."
+    },
+    {
+      "name": "share_comments_challenging_multiple_factual_premises",
+      "dtype": "numeric",
+      "definition": "Proportion of OC_comments comments that challenge multiple distinct factual premises, operationalizing 'frequently'.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "= n_comments_challenging_multiple_factual_premises / n_oc_comments; NaN if n_oc_comments == 0."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "any_counterarg_uses_concrete_example",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) uses a specific, concrete illustrative example; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment separately. A comment qualifies if it presents a specific, concrete illustrative example to support its point: a particular named case, event, person, situation, scenario with specific details, or numeric instance (e.g., 'in 2008 Greece ...', 'my friend who ...'). Vague generalities, abstract claims, hypothetical statements with no specifics, and mere references to categories do not count. Do not count examples in text quoted from the OP. Output 1 if any comment qualifies; 0 otherwise (also 0 if the list is empty). Do not use delta or conversation."
+    },
+    {
+      "name": "n_counterargs_with_concrete_example",
+      "dtype": "numeric",
+      "definition": "Count of comments in OC_comments that each use a specific, concrete illustrative example.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, apply the same rubric: 1 if it contains a specific, concrete illustrative example (named case, event, person, detailed scenario, or specific numeric instance used to illustrate a point), else 0. Vague generalities, abstract claims, and unspecific hypotheticals do not count. Quoted OP text is excluded. Output the integer sum across comments (0 if empty list)."
+    }
+  ]
+}

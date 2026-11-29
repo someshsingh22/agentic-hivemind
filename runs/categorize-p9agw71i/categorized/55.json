@@ -1,0 +1,26 @@
+{
+  "features": [
+    {
+      "name": "has_emotion_validating_then_rebuttal_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in the parsed OC_comments list, judged jointly within that single comment, explicitly validates the OP's emotional experience and does so before presenting its logical rebuttal; else 0.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of comments by other users). For each comment, read it with the OP's argument as context for what the OP's emotional experience is. A comment qualifies only if BOTH hold in the same comment: (a) it explicitly acknowledges or validates the OP's feelings or emotional experience (e.g., 'I understand why you feel frustrated', 'that sounds painful', 'your anger is understandable'); generic politeness, praise, or agreement with the OP's opinion without reference to feelings does not count; and (b) it contains a logical rebuttal/counter-argument to the OP's view, and the validation appears textually earlier than the rebuttal (validation precedes the rebuttal begins). Comments with validation only after the rebuttal, or no rebuttal, do not qualify. Output 1 if any comment qualifies, else 0. Output 0 if the list is empty. Do not use conversation or delta."
+    },
+    {
+      "name": "count_emotion_validating_then_rebuttal_comments",
+      "dtype": "numeric",
+      "definition": "Number of comments in OC_comments that explicitly validate the OP's emotional experience before giving a logical rebuttal.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Apply the same per-comment criteria as has_emotion_validating_then_rebuttal_comment (explicit emotional validation of the OP, occurring before a logical rebuttal, both in the same comment). Output the integer count of qualifying comments across the parsed OC_comments list (0 if empty). Do not use conversation or delta."
+    }
+  ]
+}

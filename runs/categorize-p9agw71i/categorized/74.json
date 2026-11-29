@@ -1,0 +1,40 @@
+{
+  "features": [
+    {
+      "name": "has_personal_anecdote_consequence_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) gives a concrete first-hand personal anecdote illustrating real-world consequences of the OP's claim; else 0.",
+      "source_columns": [
+        "argument",
+        "title",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list). Read each comment jointly with the OP's title and argument (for the claim). For each comment decide whether it contains a concrete personal anecdote: the commenter (or someone they directly know) describes a specific lived event/experience, not hypothetical, generic, or cited from a source, that illustrates real-world consequences of the OP's claim (its effects or outcomes in practice). Output 1 if any comment qualifies, else 0. Do not use any outcome info; list position implies nothing."
+    },
+    {
+      "name": "has_abstract_theoretical_rebuttal_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments rebuts the OP's claim through abstract/theoretical reasoning (principles, logic, general arguments, hypotheticals) without relying on a concrete personal anecdote; else 0.",
+      "source_columns": [
+        "argument",
+        "title",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Read each comment with the OP's title and argument. A comment qualifies if its main rebuttal is abstract or theoretical (general principles, logical or conceptual argument, hypotheticals, generalized claims) and it does not rest on a concrete first-hand anecdote. Output 1 if any comment qualifies, else 0. Score independently of the anecdote feature; absence of anecdotes is not automatically abstract."
+    },
+    {
+      "name": "counter_argument_style_anecdotal_vs_abstract",
+      "dtype": "binary",
+      "definition": "Comparator category: 1 if the row has an anecdotal consequence comment and no abstract-theoretical-only rebuttal comment; 0 otherwise (abstract-only or mixed or neither).",
+      "source_columns": [
+        "argument",
+        "title",
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "Using the two prompt features: df['counter_argument_style_anecdotal_vs_abstract'] = ((df.has_personal_anecdote_consequence_comment==1) & (df.has_abstract_theoretical_rebuttal_comment==0)).astype(int). Compare to rows with abstract==1 and anecdote==0 as the comparator group when analyzing."
+    }
+  ]
+}

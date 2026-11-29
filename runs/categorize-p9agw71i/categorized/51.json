@@ -1,0 +1,28 @@
+{
+  "features": [
+    {
+      "name": "has_quote_and_refute_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) explicitly quotes a specific phrase from the OP's post (title/argument) and refutes it within the same comment; else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read title+argument as the OP's original text. For each comment, judge jointly: (a) it explicitly quotes (verbatim or near-verbatim, e.g., in quotation marks or blockquote '>') a specific phrase/sentence from the OP's title or argument, AND (b) it disputes, rebuts or argues against that quoted phrase (not merely agreeing with it, quoting it neutrally, or quoting something else such as a third-party source). Both conditions must hold in the same comment. Output 1 if any comment qualifies, else 0. If OC_comments is empty or unparseable output 0."
+    },
+    {
+      "name": "quote_refute_comment_count",
+      "dtype": "numeric",
+      "definition": "Number of comments in OC_comments that jointly quote a specific OP phrase and refute it.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment apply the same joint criterion: explicitly quotes a specific phrase from the OP's title/argument AND refutes that phrase in the same comment. Output the integer count of qualifying comments (0 if none or empty list). Counts comments, not distinct commenters."
+    }
+  ]
+}

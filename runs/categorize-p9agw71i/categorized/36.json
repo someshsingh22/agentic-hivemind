@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "has_named_realworld_analogy_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) draws an analogy or comparison to a specific, named real-world case (e.g., a named historical event/person or a named scientific example/study), else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment. Output 1 if ANY comment uses a named real-world analogy or example, meaning the comment explicitly compares or applies the OP's issue to a specific identifiable real case (named historical event, person, country, scientific experiment/finding, company, etc.) as a parallel to support its counter-argument. Generic hypotheticals, unnamed 'imagine someone...' analogies, abstract principles, and mere passing mentions of names not used as analogy/example are 0. Quoted material from the OP does not count. If the list is empty or unparseable output 0."
+    },
+    {
+      "name": "has_abstract_logical_rebuttal_only",
+      "dtype": "binary",
+      "definition": "1 if the counter-arguments in OC_comments make logical/abstract rebuttals and none contains a named real-world analogy (the comparator group), else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Output 1 only if (a) at least one comment offers a rebuttal based on abstract reasoning (logical argument, definitions, principles, hypotheticals, or unnamed generic examples) AND (b) NO comment contains a named real-world analogy/example (as defined: specific identifiable historical or scientific case used as parallel). Otherwise 0 (including when there is a named analogy, or no substantive rebuttal, or empty list). Do not infer this merely from absence of keywords; judge semantically."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "features": [
+    {
+      "name": "op_invites_critique",
+      "dtype": "binary",
+      "definition": "1 if the OP's title or argument explicitly invites critique, challenge, or counter-views (e.g., 'change my view', 'tell me why I'm wrong', 'poke holes'), else 0.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument (OP's own text only; ignore quoted text attributed to others and explicitly marked post-discussion edits/updates). Output 1 if the OP explicitly asks readers to critique, challenge, correct, or counter their view or says they are open to being persuaded; generic CMV boilerplate counts only if it is an actual invitation by the OP. Output 0 otherwise."
+    },
+    {
+      "name": "op_tentative_language",
+      "dtype": "binary",
+      "definition": "1 if the OP's title/argument predominantly frames its claims tentatively (hedged, uncertain, open to revision) rather than as absolute declarations.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument (OP assertions only; exclude quotations attributed to others and marked edits/updates). Judge the OP's stance toward their own main claims. Output 1 if tentative/hedged language (e.g., 'I think', 'maybe', 'I'm not sure', 'it seems', acknowledging uncertainty) characterizes the main claims; 0 otherwise. Do not infer tentativeness from absence of absolutes."
+    },
+    {
+      "name": "op_absolute_declarations",
+      "dtype": "binary",
+      "definition": "1 if the OP's title/argument predominantly states its main claims as absolute, definitive declarations (comparator).",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument (OP assertions only; exclude attributed quotations and marked edits/updates). Output 1 if the main claims are stated categorically/definitively without hedging (e.g., 'always', 'never', 'undeniably', 'X is simply Y', 'there is no way'), 0 otherwise. Judge independently of op_tentative_language; both may be 0 or mixed."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "features": [
+    {
+      "name": "anecdote_comment_present",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) relies on a concrete personal anecdote from the commenter's own specific experience as substantive argument; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment separately. A comment qualifies if it recounts a specific, concrete personal experience or event from the commenter's own life (particular situation, people, time or place details) and uses it to argue against the OP. Generic hypotheticals, 'people often...', statistics, cited sources, or others' stories do not count; passing 'I think' does not count. Output 1 if any comment qualifies, else 0. If the list is empty or unparseable output 0."
+    },
+    {
+      "name": "abstract_reasoning_comment_present",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments argues mainly through abstract/general reasoning (principles, logic, general claims, hypotheticals) without relying on a concrete personal anecdote; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Judge each comment separately. A comment qualifies if its main argumentative basis is abstract or general reasoning (principles, logical inference, general claims, definitions, hypothetical scenarios) AND it contains no concrete personal anecdote of the commenter. Output 1 if any comment qualifies, else 0. Empty/unparseable list gives 0."
+    },
+    {
+      "name": "counterargument_style_anecdotal_vs_abstract",
+      "dtype": "binary",
+      "definition": "Comparison indicator: 1 if the row's counter-arguments are anecdote-based (anecdote_comment_present=1 and abstract_reasoning_comment_present=0); 0 if abstract-only (anecdote=0 and abstract=1); mixed or neither rows are missing.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "Using features a=anecdote_comment_present and b=abstract_reasoning_comment_present: result = 1 if a==1 and b==0; 0 if a==0 and b==1; otherwise NaN (mixed or neither, excluded from the contrast)."
+    }
+  ]
+}

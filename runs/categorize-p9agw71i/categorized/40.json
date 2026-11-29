@@ -1,0 +1,34 @@
+{
+  "features": [
+    {
+      "name": "oc_comment_count",
+      "dtype": "numeric",
+      "definition": "Number of counter-argument comments by other users in the parsed OC_comments list.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "import json; lst=json.loads(OC_comments) if valid JSON else []; value=len(lst). Counts comments, not distinct commenters. Comment ratings/scores are not supplied, so 'highly-rated' cannot be measured; post_score must not be substituted."
+    },
+    {
+      "name": "single_counterargument",
+      "dtype": "binary",
+      "definition": "1 if the row has exactly one counter-argument comment in OC_comments, else 0 (the 'single' part of the hypothesis; the 'highly-rated' qualifier is unavailable).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "1 if len(json.loads(OC_comments))==1 else 0. Comparator: rows with 0 or >=2 comments get 0 (rows with 0 comments could be excluded downstream)."
+    },
+    {
+      "name": "op_attribution_reply_count",
+      "dtype": "numeric",
+      "definition": "Number of OP turns in the conversation text that explicitly attribute a point, argument, or idea to another commenter (e.g., 'as you said', 'your point about X', 'you raise...'), excluding view-change/delta announcements.",
+      "source_columns": [
+        "conversation"
+      ],
+      "kind": "prompt",
+      "spec": "Read the conversation text. Identify turns written by the original poster (OP) only; ignore other users' turns. Count OP turns that explicitly refer to or credit a specific point/claim made by another user (attribution of an idea to that commenter). Do NOT count turns whose only function is announcing a changed view, awarding a delta, thanking without reference to content, or delta-related text/symbols. Output a non-negative integer. If OP turns cannot be identified, output 0 and treat as uncertain. Note conversation may include later replies; limitation acknowledged."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "features": [
+    {
+      "name": "has_substantive_counterargument",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) is a substantive counterargument to the OP's view, else 0.",
+      "source_columns": [
+        "OC_comments",
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read title and argument for the OP's view. For each comment judge jointly: does it challenge the OP's view AND provide reasoning, evidence, or an alternative argument (not mere disagreement or insult)? Output 1 if any comment qualifies, else 0. Do not use delta or view-change announcements."
+    },
+    {
+      "name": "has_only_supportive_comments",
+      "dtype": "binary",
+      "definition": "1 if OC_comments is non-empty and every comment is supportive/agreeing with the OP's view and none challenges it, else 0.",
+      "source_columns": [
+        "OC_comments",
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read title and argument for the OP's view. Output 1 if the list is non-empty and every comment agrees with or supports the OP's view (no comment offers a counterargument, challenge, or disagreement); neutral questions count as non-supportive and non-challenging, so output 0 if any comment is not supportive. Otherwise 0. This is judged independently of has_substantive_counterargument; the comparator is not inferred from absence of counterarguments."
+    }
+  ]
+}

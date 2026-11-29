@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "has_scientific_historical_norm_comparison",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument body (title excluded) explicitly compares the OP's claim, case, or situation to an established scientific norm/standard/finding or an established historical norm/precedent; else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' text. Output 1 if the OP, in their own assertions, explicitly draws a comparison (analogy, contrast, benchmark, measured-against) between their claim/topic and an established scientific norm, standard, consensus, or finding, or an established historical norm, precedent, or period practice. Count when the OP uses the comparison as part of their reasoning. Do not count: mere passing mention of science/history without comparison, comparisons to personal experience or current events or non-established norms, quotations attributed to others that the OP does not adopt, and marked post-discussion edits/updates (EDIT/UPDATE sections). Output 0 otherwise. Output only 0 or 1."
+    }
+  ]
+}

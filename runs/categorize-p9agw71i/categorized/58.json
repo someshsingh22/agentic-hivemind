@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "has_concrete_example_counterargument",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in the parsed OC_comments list explicitly references a specific, concrete example or real-world instance; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list (other users' comments only; do not use conversation, argument, or delta). Judge each comment separately. A comment qualifies if it explicitly cites a specific, concrete example or real-world instance (a named person, event, case, study, product, place, historical episode, or a specific personal anecdote/situation) as support or illustration. Generic hypotheticals, abstract claims, general categories without a particular instance, and vague 'for example, people sometimes...' do not qualify. Output 1 if any comment qualifies, else 0 (also 0 if list is empty or unparseable)."
+    },
+    {
+      "name": "concrete_example_comment_count",
+      "dtype": "numeric",
+      "definition": "Number of comments in parsed OC_comments that explicitly reference a specific, concrete example or real-world instance.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment apply the same criterion as has_concrete_example_counterargument (specific named or particular real-world instance/anecdote; excludes generic or hypothetical examples). Output the integer count of qualifying comments (0 if empty list). List position implies no rank."
+    }
+  ]
+}

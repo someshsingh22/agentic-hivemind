@@ -1,0 +1,15 @@
+{
+  "features": [
+    {
+      "name": "concede_then_counterexample_comment_present",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) both explicitly acknowledges the validity of a specific component of the OP's argument and then presents a counter-example, in that order, within the same comment; else 0.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, read it together with the OP's argument (argument field only, for identifying components of the OP's claim). Judge each comment jointly: (a) the comment explicitly acknowledges that a specific, identifiable component (a particular claim, premise, or point) of the OP's argument is valid/correct/reasonable (e.g. 'you're right that X'); generic politeness, vague agreement, or agreement with the whole view does not count; (b) AFTER that acknowledgment, the same comment presents a counter-example (a concrete case, instance, or scenario that challenges the OP's view). Both conditions and the order must hold in the same single comment; separate comments cannot jointly satisfy it. Do not use conversation, delta announcements, or later OP replies. Output 1 if any comment qualifies, else 0 (0 also if list is empty)."
+    }
+  ]
+}

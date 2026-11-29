@@ -1,0 +1,46 @@
+{
+  "features": [
+    {
+      "name": "well_reasoned_counterargument_count",
+      "dtype": "numeric",
+      "definition": "Number of OTHER users' comments in OC_comments judged to be well-reasoned counterarguments to the OP's view.",
+      "source_columns": [
+        "argument",
+        "title",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, read it with title+argument as context. Mark 1 if it directly addresses the OP's claim with a clear, relevant, logically coherent argument supported by reasons, evidence or examples (not mere assertion, insult, joke, or off-topic); else 0. Output the integer sum across comments (0 if list empty). List position implies no rank."
+    },
+    {
+      "name": "op_reply_count",
+      "dtype": "numeric",
+      "definition": "Number of OP-authored reply turns in conversation (denominator for concession frequency).",
+      "source_columns": [
+        "conversation"
+      ],
+      "kind": "prompt",
+      "spec": "Read conversation; identify turns written by the original poster (not other commenters). Count them, excluding turns consisting solely of an explicit view-change/delta announcement. Output integer; 0 if none identifiable."
+    },
+    {
+      "name": "op_logical_concession_count",
+      "dtype": "numeric",
+      "definition": "Number of OP reply turns in conversation containing a logical concession statement.",
+      "source_columns": [
+        "conversation"
+      ],
+      "kind": "prompt",
+      "spec": "Read only OP-authored turns in conversation. A turn counts (1) if the OP, in their own voice, acknowledges that a counterargument's point, premise or reasoning is valid/correct, or admits a flaw, gap or exception in their own reasoning (e.g. 'good point, I hadn't considered that', 'you're right that X does not follow'). Do not count politeness only, quoted/attributed text, or explicit view-change/delta announcements ('!delta', 'my view has changed'). Output integer count of qualifying OP turns (0 if none or no OP turns)."
+    },
+    {
+      "name": "op_logical_concession_rate",
+      "dtype": "numeric",
+      "definition": "Logical concession frequency: concession turns per OP reply turn.",
+      "source_columns": [
+        "conversation"
+      ],
+      "kind": "code",
+      "spec": "df['op_logical_concession_rate'] = np.where(df.op_reply_count>0, df.op_logical_concession_count/df.op_reply_count, 0.0)"
+    }
+  ]
+}

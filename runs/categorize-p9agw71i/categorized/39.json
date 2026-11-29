@@ -1,0 +1,34 @@
+{
+  "features": [
+    {
+      "name": "conversation_turn_count",
+      "dtype": "numeric",
+      "definition": "Number of speaker-labelled turns in the conversation text.",
+      "source_columns": [
+        "conversation"
+      ],
+      "kind": "code",
+      "spec": "import re; turns = re.findall(r'(?m)^\\[([^\\]\\n]+)\\]: ', conversation) ; value = len(turns). Headers are only matched at line start so in-turn paragraph breaks and bracketed text mid-line are not counted. Missing/empty conversation -> 0."
+    },
+    {
+      "name": "conversation_distinct_speakers",
+      "dtype": "numeric",
+      "definition": "Number of distinct speaker labels among turns in the conversation text.",
+      "source_columns": [
+        "conversation"
+      ],
+      "kind": "code",
+      "spec": "Extract speaker labels with re.findall(r'(?m)^\\[([^\\]\\n]+)\\]: ', conversation); value = len(set(labels)). Empty -> 0."
+    },
+    {
+      "name": "has_multi_turn_reply_interaction",
+      "dtype": "binary",
+      "definition": "1 if the conversation text contains a back-and-forth exchange, i.e., a speaker label that reappears after a different speaker's turn (pattern A, B, A) so that replies chain beyond a single comment; else 0.",
+      "source_columns": [
+        "conversation"
+      ],
+      "kind": "code",
+      "spec": "labels = re.findall(r'(?m)^\\[([^\\]\\n]+)\\]: ', conversation). Set to 1 if there exist indices i<j<k with labels[i]==labels[k] and labels[j]!=labels[i] (equivalently: some speaker appears, then another speaker, then the first again); else 0. Do not use delta or any view-change announcements. Limitation: the OP's identity is not supplied and turn order/reply-tree structure is not given, so this is a proxy for multi-turn reply interaction based on speaker alternation in the formatted text."
+    }
+  ]
+}

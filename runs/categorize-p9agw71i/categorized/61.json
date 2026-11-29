@@ -1,0 +1,34 @@
+{
+  "features": [
+    {
+      "name": "second_person_direct_address_comment_share",
+      "dtype": "numeric",
+      "definition": "Share of parsed OC_comments (other users' counter-arguments) that use second-person direct address toward the OP, i.e. speak to the OP as 'you/your' rather than analyzing the issue in the third person.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, judge whether it uses second-person direct address aimed at the OP (e.g. 'you say', 'your view', 'you are assuming'). Output 1 if yes, 0 if no. Generic 'you' meaning 'one/people' and 'you' inside quotations of other text do not count. Quoting the OP and then addressing the OP does count. Row value = mean of per-comment 0/1 across all comments; if the list is empty, return missing."
+    },
+    {
+      "name": "third_person_analysis_comment_share",
+      "dtype": "numeric",
+      "definition": "Share of parsed OC_comments that argue by third-person analysis (discussing the issue, people, or the OP's position in the third person, without addressing the OP directly).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, output 1 if its argumentation is predominantly third-person analysis of the topic (about 'they', 'people', 'the policy', 'the view', etc.) and does NOT directly address the OP in the second person; else 0. Generic 'you' meaning 'one' does not count as direct address. Row value = mean over comments; empty list -> missing."
+    },
+    {
+      "name": "has_any_second_person_direct_address",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument in OC_comments uses second-person direct address toward the OP, else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "Using second_person_direct_address_comment_share: value = 1 if share > 0, 0 if share == 0, missing if share is missing."
+    }
+  ]
+}

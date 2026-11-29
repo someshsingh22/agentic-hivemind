@@ -1,0 +1,50 @@
+{
+  "features": [
+    {
+      "name": "oc_identifies_internal_contradiction",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) points out a logical contradiction or inconsistency among the OP's own stated premises in title/argument; else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list). Read OP's title+argument as context for what the OP's premises are. Judge each comment individually: does it argue that two or more of the OP's own stated claims/premises conflict with each other, or that the OP's view contradicts the OP's own premises (internal inconsistency)? Do NOT count disagreement with the premises using outside facts, or generic counterexamples. Output 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "oc_cites_external_evidence",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) cites external evidence (statistics, studies, data, named sources, documented facts or links) as support against the OP's view; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list). Judge each comment: does it use external evidence (studies, statistics, data, news/historical records, links to sources, citations) as support for its counter-argument? Personal anecdotes, pure logic, or unsupported assertions do not count. Quoted sources count only if used as support by the commenter. Output 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "contradiction_only_vs_evidence_only_group",
+      "dtype": "binary",
+      "definition": "1 if the discussion has internal-contradiction counter-arguments and no external-evidence counter-arguments; used as the contrast group against evidence-only discussions.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "df['contradiction_only'] = ((df.oc_identifies_internal_contradiction==1) & (df.oc_cites_external_evidence==0)).astype(int). Comparator (evidence without contradiction) is defined by the companion feature evidence_only_group."
+    },
+    {
+      "name": "evidence_only_group",
+      "dtype": "binary",
+      "definition": "1 if the discussion has external-evidence counter-arguments and no internal-contradiction counter-arguments (the comparator group).",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "df['evidence_only'] = ((df.oc_cites_external_evidence==1) & (df.oc_identifies_internal_contradiction==0)).astype(int)."
+    }
+  ]
+}

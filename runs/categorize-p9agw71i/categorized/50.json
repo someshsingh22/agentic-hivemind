@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "oc_names_specific_external_program_or_location",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment in OC_comments (written by other users) refers to a specific, named external program or named location; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment. Mark the row 1 if ANY comment explicitly names a specific external program (e.g., a named government/social/educational program, initiative, software program, named policy program like 'Medicaid', 'Head Start') or a specific named location (e.g., a named country, city, state, institution site like 'Sweden', 'Chicago') and uses it as part of its counter-argument (example, evidence, comparison). Generic references ('some countries', 'a program', 'my city') do not count. Mentions that appear only inside text quoted from the OP and not used by the commenter do not count. Output 1 or 0. If the list is empty or unparsable, output 0."
+    },
+    {
+      "name": "oc_only_abstract_logical_refutation",
+      "dtype": "binary",
+      "definition": "1 if the counter-arguments rely only on abstract logical refutation with no specific named external program or location; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read all comments. Output 1 if at least one comment is present, NO comment names a specific external program or location (per the named-reference definition: explicit proper-noun program/place used in the argument), and the counter-arguments argue through abstract reasoning, logic, definitions, or general principles (e.g., pointing out contradictions, fallacies, hypothetical reasoning). Output 0 if any comment names a specific program or location, or if the comments contain no logical argumentation at all (e.g., only jokes or questions), or the list is empty. This is judged separately from the named-reference feature; do not simply invert it."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "title_has_emotional_or_personal_identifier",
+      "dtype": "binary",
+      "definition": "Whether the title (OP's heading only) contains an explicit emotional expression or explicit personal identifier (self-descriptor of the OP such as age, gender, occupation, nationality, religion, political identity, or first-person personal experience).",
+      "source_columns": [
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the title. Output 1 if the title explicitly contains either (a) an emotional word/expression stating a feeling or affect (e.g., 'I hate', 'frustrated', 'scared', 'I love', 'annoyed'), or (b) an explicit personal identifier describing the OP themself (e.g., 'As a 30-year-old woman', 'as a Muslim', 'I am a nurse', 'my experience'). Count only when attributed to the OP/the post's author, not when describing third parties or merely quoting others. Emotion-laden words used only as topic descriptors about an issue (e.g., 'hate speech should be banned') do not count. Output 0 otherwise (neutral claim/impersonal titles). Output only 0 or 1."
+    }
+  ]
+}

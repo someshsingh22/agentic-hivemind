@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "op_argument_plea_for_nonviolence",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text (argument column only) contains a direct plea for non-violence, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' field (OP's own text; not title, OC_comments, or conversation). Output 1 if the OP, in their own voice, directly urges, appeals or pleads for non-violence (e.g., explicitly asks people/groups/governments to refrain from violence, to resolve things peacefully, or states that violence must not be used) as an explicit request or exhortation. Output 0 if the text merely discusses violence, describes violent events, argues about violence analytically without urging against it, or only quotes another source's plea that the OP does not adopt. Exclude text in explicitly marked post-discussion edits/updates (e.g., 'EDIT:', 'Update:'). Output 1 or 0 only; if the argument is empty, output 0."
+    }
+  ]
+}

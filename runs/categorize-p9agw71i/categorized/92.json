@@ -1,0 +1,34 @@
+{
+  "features": [
+    {
+      "name": "has_concrete_external_analogy_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) introduces a concrete, external factual analogy (a specific real-world case, example, or comparison from outside the OP's post used to argue by analogy); else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment (not the OP text, not conversation). A comment qualifies if it draws an analogy to a concrete, external, factual situation (named real event, real-world case, documented fact, or specific real-world scenario) to support its counter to the OP. Hypothetical purely abstract reasoning, generic logic, or mere restating of OP's own examples do not count. Output 1 if any comment qualifies, 0 otherwise (also 0 if list empty)."
+    },
+    {
+      "name": "has_abstract_logical_refutation_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments refutes the OP using abstract logical reasoning (e.g., pointing out inconsistencies, fallacies, definitional or inferential flaws) without concrete external examples; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as JSON list. For each comment judge whether its refutation is abstract logical argument (premise/inference/definition critique) with no concrete external factual analogy or example. Output 1 if any comment qualifies, else 0 (0 if empty)."
+    },
+    {
+      "name": "relies_solely_on_abstract_refutation",
+      "dtype": "binary",
+      "definition": "1 if the row has at least one comment with abstract logical refutation and no comment introducing a concrete external factual analogy (the comparator group); else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "df['relies_solely_on_abstract_refutation'] = ((df.has_abstract_logical_refutation_comment==1) & (df.has_concrete_external_analogy_comment==0)).astype(int)"
+    }
+  ]
+}

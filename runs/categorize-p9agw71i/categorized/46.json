@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "argument_has_first_person_singular_pronoun",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text (argument column only, not title) contains at least one explicit first-person singular subject/object/possessive pronoun (I, I'm, I've, I'll, I'd, me, my, mine, myself); else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "code",
+      "spec": "In pandas: text = argument.fillna('').astype(str). Apply case-insensitive regex with word boundaries: r\"\\b(i|i'm|i’m|i've|i’ve|i'll|i’ll|i'd|i’d|me|my|mine|myself)\\b\". Note lowercase 'i' matches only as standalone token (apostrophes variants included). Feature = 1 if re.search finds any match, else 0. No removal of quotes or edits (limitation: quoted text and post-discussion edits are not distinguished; tokens inside quotations may be counted)."
+    }
+  ]
+}

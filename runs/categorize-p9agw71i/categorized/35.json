@@ -1,0 +1,15 @@
+{
+  "features": [
+    {
+      "name": "op_acknowledges_counterargument_or_limitation",
+      "dtype": "binary",
+      "definition": "Whether the OP's initial argument text (title and argument) explicitly acknowledges a counter-argument, opposing view, or a limitation/weakness of the OP's own view, in the OP's own voice.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument only (not OC_comments, conversation). Output 1 if the OP, in their own voice, explicitly acknowledges at least one counter-argument, opposing perspective, exception, or limitation/weakness/uncertainty of their own view (e.g., 'I know some would argue...', 'a weakness of my view is...', 'admittedly this doesn't cover...'). Output 0 otherwise. Do not count: generic hedging without reference to a counter or limitation, rhetorical statements merely describing the opposing side without acknowledging it as a valid consideration, quoted text attributed to others and not adopted by the OP, and explicitly marked post-discussion edits/updates (e.g., 'EDIT:', 'Update:'), which are excluded. Ambiguous cases where initial-text scope is uncertain: judge only the text before any edit marker. Output only 0 or 1."
+    }
+  ]
+}

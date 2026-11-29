@@ -1,0 +1,26 @@
+{
+  "features": [
+    {
+      "name": "has_validity_then_narrow_caveat_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one parsed OC_comments comment (by another user) explicitly acknowledges validity of the OP's view/argument first and then introduces a narrower, specific caveat; else 0.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. Judge each comment jointly (conjunction must hold within one comment), reading argument for context on the OP's view. Comment scores 1 if BOTH: (a) it explicitly acknowledges that the OP's view or a part of it is valid/reasonable/correct (e.g., 'you're right that...', 'that's a fair point') BEFORE its main pushback, and (b) after that, it raises a narrower, specific caveat/exception/limit rather than rejecting the whole view. Mere politeness, or acknowledgement without a subsequent specific caveat, does not count. Output 1 if any comment scores 1, else 0 (0 also if the list is empty). Do not use conversation or delta."
+    },
+    {
+      "name": "has_immediate_blanket_contradiction_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one parsed OC_comments comment immediately contradicts the OP's view broadly without first acknowledging any validity; else 0.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. For each comment, read argument for context. Comment scores 1 if it opens directly with disagreement/rejection of the OP's view as a whole or in general terms (blanket contradiction, e.g., 'No, this is wrong', 'That's false because...') with no prior explicit acknowledgement of validity and not framed as a narrow caveat. Output 1 if any comment scores 1, else 0 (0 if list empty). Do not use conversation or delta."
+    }
+  ]
+}

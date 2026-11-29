@@ -1,0 +1,34 @@
+{
+  "features": [
+    {
+      "name": "has_concrete_verifiable_example_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's comment in OC_comments contains a concrete, locally verifiable example (specific, checkable instance such as a named case, specific event, number, place, or observable situation the OP could check themselves); else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. Read each comment separately. A comment qualifies if it offers at least one specific, concrete example (particular person, event, place, data point, or everyday situation) that the OP or reader could readily verify from their own surroundings or by a simple check. Generic hypotheticals, abstract principles, definitions, or general moral/logical claims do not count. Do not use delta or the OP's text. Output 1 if any comment qualifies, else 0 (0 also if list empty)."
+    },
+    {
+      "name": "has_abstract_principle_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's comment in OC_comments relies on abstract principles (general moral, logical, or theoretical principles) as its main support without concrete examples; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. Read each comment separately. A comment qualifies if its main support is an abstract principle, general theory, or generalized reasoning and it contains no specific concrete example. Concrete examples in the same comment disqualify it. Output 1 if any comment qualifies, else 0 (0 if list empty)."
+    },
+    {
+      "name": "concrete_example_comment_count",
+      "dtype": "numeric",
+      "definition": "Number of comments in OC_comments judged to contain a concrete, locally verifiable example.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. For each comment apply the rubric: contains a specific, concrete, locally verifiable example (not hypothetical or generic)? Count comments meeting it. Output a non-negative integer."
+    }
+  ]
+}

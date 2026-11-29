@@ -1,0 +1,16 @@
+{
+  "features": [
+    {
+      "name": "oc_comment_acknowledges_op_premise_then_diverges",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment in OC_comments explicitly acknowledges the validity of the OP's initial premise (from title/argument) and then introduces a divergence/disagreement in the same comment; else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of comments by other users). Read title and argument as the OP's initial premise/claim (ignore marked post-discussion edits/updates where identifiable; note uncertainty). For each comment, judge jointly: (a) it explicitly states that the OP's initial premise or main claim (or a clearly identifiable part of it) is valid, reasonable, correct or understandable (e.g. 'you're right that X', 'fair point that X'); generic politeness, or acknowledging only the OP's feelings/effort, does not count; AND (b) after that acknowledgment it introduces a divergence (objection, counterpoint, alternative view, 'but...'). Both must hold within the same comment; separate comments cannot satisfy the conjunction. Output 1 if any comment meets both, else 0. Do not use conversation or delta."
+    }
+  ]
+}

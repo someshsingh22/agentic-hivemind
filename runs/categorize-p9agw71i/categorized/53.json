@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "argument_hedging_dominant",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument body (not title, not OC_comments) predominantly uses hedging/qualifying language rather than absolute declarative statements, per annotator judgment of the OP's own assertions.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' text. Consider the OP's own assertions; ignore quoted text attributed to others and explicitly marked post-discussion edits/updates (e.g., 'EDIT:'). Hedging/qualifying language: modal or probabilistic softeners (might, may, perhaps, probably), epistemic markers (I think, it seems, in my view), qualifiers (somewhat, generally, often, mostly, to some extent), and explicit concessions limiting a claim's scope. Absolute declarative language: unqualified categorical claims (always, never, obviously, everyone, definitely, plain statements of fact with no softening). Output 1 if hedged/qualified claims clearly outnumber or characterize the overall stance more than absolute declaratives; output 0 if absolute declarative statements predominate or the two are balanced/neither is present. Return only 0 or 1."
+    },
+    {
+      "name": "argument_absolute_dominant",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument body predominantly uses absolute, unqualified declarative statements rather than hedging; the comparator condition.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' text, using the same scope rules as argument_hedging_dominant (OP's own assertions only; exclude attributed quotes and marked edits). Output 1 if unqualified categorical/absolute declarative statements (always, never, obviously, definitely, flat assertions without softening) clearly predominate over hedged/qualified language; output 0 otherwise (hedging predominates, or balanced/neither). Return only 0 or 1."
+    }
+  ]
+}

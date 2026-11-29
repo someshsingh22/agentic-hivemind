@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "has_familiar_scenario_analogy_in_counterargs",
+      "dtype": "binary",
+      "definition": "Whether at least one counter-argument in OC_comments (written by other users) uses an analogy to a familiar everyday scenario to make its point.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment (other users only; ignore OP text and conversation). A comment qualifies if it explicitly draws an analogy, i.e., compares the issue under debate to a different, familiar, commonly understood situation (e.g., everyday life, common experiences, well-known scenarios) to support its argument. Mere examples of the same topic, literal evidence, or statistics do not count; analogies that are exotic/unfamiliar do not count. Output 1 if at least one comment qualifies, else 0. If the list is empty or unparseable, output 0."
+    }
+  ]
+}

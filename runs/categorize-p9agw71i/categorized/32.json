@@ -1,0 +1,28 @@
+{
+  "features": [
+    {
+      "name": "has_redrafting_counterargument",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) restates/rewrites the OP's viewpoint from a more nuanced perspective (judged against the OP's title and argument) before refuting it; else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, read it alongside the OP's title and argument. Mark the comment as redrafting (1) only if BOTH hold jointly in that same comment: (a) it explicitly reframes or rewrites the OP's view in its own words in a more nuanced, qualified, or refined form (not a mere verbatim quote or neutral summary with no added nuance), and (b) this reformulation is followed by or used as the basis for a refutation/disagreement. Do not count comments that only rebut directly, only agree, or only paraphrase without nuance. Ignore any view-change announcements. Output 1 if any comment qualifies, else 0. If OC_comments is empty, output 0."
+    },
+    {
+      "name": "redrafting_comment_count",
+      "dtype": "numeric",
+      "definition": "Number of comments in OC_comments that qualify as redrafting (nuanced restatement of the OP's view before refutation).",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Apply the same per-comment criteria as has_redrafting_counterargument (nuanced rewrite of the OP's view in the commenter's words AND subsequent refutation within the same comment). Output the integer count of qualifying comments; 0 if the list is empty."
+    }
+  ]
+}
