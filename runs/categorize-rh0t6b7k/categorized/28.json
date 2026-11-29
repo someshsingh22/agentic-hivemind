@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "at least three distinct counter-argument comments",
+      "fewer than three counter-argument comments",
+      "original poster changing their view",
+      "probability of view change"
+    ],
+    "theoretical_construct": "Number of counter-arguments (volume of opposing arguments) in a discussion",
+    "secondary_constructs": [
+      "distinctness of counter-argument comments",
+      "original poster view change"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "number of counter-arguments and opinion change in online persuasion discussions",
+      "relationship between volume of opposing arguments and persuasion success",
+      "ChangeMyView counter-argument comments original poster view change delta",
+      "multiple dissenting replies attitude change online debate forums",
+      "three counterarguments original poster changes view"
+    ]
+  },
+  "features": [
+    {
+      "name": "distinct_counterargument_count",
+      "dtype": "numeric",
+      "definition": "Number of distinct, non-duplicate comments in the parsed OC_comments list.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "Parse OC_comments with json.loads (empty list if missing/invalid). Strip whitespace, drop empty strings, count unique comment strings: len(set(comments)). Counts comments, not commenters."
+    },
+    {
+      "name": "has_three_or_more_counterarguments",
+      "dtype": "binary",
+      "definition": "1 if the discussion has at least three distinct counter-argument comments, 0 if fewer.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "1 if distinct_counterargument_count >= 3 else 0 (comparator: 0, 1 or 2 distinct comments)."
+    }
+  ]
+}

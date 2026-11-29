@@ -1,0 +1,48 @@
+{
+  "constructs": {
+    "surface_features": [
+      "at least three distinct counter-arguments",
+      "posted comments",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Number of distinct counter-arguments (argument volume/diversity) and persuasion likelihood",
+    "secondary_constructs": [
+      "threshold of three distinct counter-arguments",
+      "original poster view change"
+    ],
+    "domain": "Online debate discussions (Reddit r/ChangeMyView)",
+    "queries": [
+      "number of counter-arguments and opinion change in online debate",
+      "counterargument diversity and persuasion of original poster Reddit ChangeMyView",
+      "ChangeMyView comments counter-arguments view change likelihood",
+      "multiple counterarguments attitude change belief updating online discussion",
+      "distinct counterarguments original poster view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "distinct_counterargument_count",
+      "dtype": "numeric",
+      "definition": "Number of distinct counter-arguments (different points against the OP's view) across comments by other users in OC_comments.",
+      "source_columns": [
+        "OC_comments",
+        "argument",
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Read the OP's title/argument and all comments in the JSON list OC_comments (other users). Count the number of distinct counter-arguments: separate substantive points challenging the OP's view; repeated or paraphrased points count once; comments that only agree, ask questions, or are off-topic count 0. Output a non-negative integer."
+    },
+    {
+      "name": "has_three_or_more_distinct_counterarguments",
+      "dtype": "binary",
+      "definition": "1 if the discussion has at least three distinct counter-arguments in OC_comments, else 0.",
+      "source_columns": [
+        "OC_comments",
+        "argument",
+        "title"
+      ],
+      "kind": "code",
+      "spec": "Using distinct_counterargument_count: output 1 if distinct_counterargument_count >= 3 else 0."
+    }
+  ]
+}

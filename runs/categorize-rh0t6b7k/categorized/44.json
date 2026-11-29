@@ -1,0 +1,34 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "second-person direct address to the original poster",
+      "view change"
+    ],
+    "theoretical_construct": "Second-person direct address in counter-arguments (interpersonal addressing style)",
+    "secondary_constructs": [
+      "counter-argument comments by other users",
+      "original poster view change"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "second-person address counter-arguments persuasion view change online debate",
+      "direct address 'you' pronouns and attitude change in online discussions",
+      "ChangeMyView counter-arguments second-person pronouns original poster delta",
+      "interpersonal engagement, personalization, and persuasion in Reddit argumentation",
+      "second-person address and view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_counterarg_second_person_address_to_op",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments directly addresses the original poster in the second person, else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment. Output 1 if any comment uses 'you/your/yours/yourself' to directly address the OP (the reader/poster of the view), e.g. 'you say', 'your argument', 'you should consider'. Output 0 if no comment does, or if 'you' is only generic/impersonal ('you can't know...') or inside quoted text from others not addressing the OP. Empty list -> 0."
+    }
+  ]
+}

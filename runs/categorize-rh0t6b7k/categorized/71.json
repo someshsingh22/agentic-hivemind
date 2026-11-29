@@ -1,0 +1,58 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "concrete, locally verifiable examples",
+      "abstract principles",
+      "probability of view change"
+    ],
+    "theoretical_construct": "Concreteness and verifiability of counter-argument evidence (concrete examples vs abstract principles) as a correlate of persuasion",
+    "secondary_constructs": [
+      "abstract principle-based reasoning",
+      "local verifiability of examples"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concrete examples versus abstract principles in counter-arguments and opinion change",
+      "argument concreteness verifiable evidence persuasion attitude change online debate",
+      "ChangeMyView counter-arguments concrete examples view change delta",
+      "exemplification, anecdotal evidence, abstract reasoning persuasiveness online deliberation",
+      "concrete verifiable examples abstract principles view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_concrete_verifiable_example_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's comment in OC_comments gives a concrete, locally verifiable example against the OP's view.",
+      "source_columns": [
+        "OC_comments",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; judge each comment separately against the OP's argument. A comment counts if it offers a specific, concrete example (named case, specific event, checkable fact, or situation the OP/reader can readily check or observe locally) used as a counter-argument. Generic claims, hypotheticals without specifics, or abstract principles do not count. Output 1 if any comment counts, else 0. Ignore any delta/view-change announcements."
+    },
+    {
+      "name": "has_abstract_principle_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's comment in OC_comments counters the OP mainly via abstract principles rather than concrete examples.",
+      "source_columns": [
+        "OC_comments",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; judge each comment separately. A comment counts if its counter-argument rests mainly on general principles, abstract reasoning, or values/definitions without specific concrete examples. Output 1 if any comment counts, else 0. This is judged independently of the concrete-example feature; absence of concrete examples does not by itself imply 1."
+    },
+    {
+      "name": "counter_argument_style_concrete_only",
+      "dtype": "binary",
+      "definition": "1 if the row has concrete-example counter-arguments and no abstract-principle counter-arguments (the contrast group is abstract-only).",
+      "source_columns": [
+        "OC_comments",
+        "argument"
+      ],
+      "kind": "code",
+      "spec": "Using the two prompt features: concrete_only = (has_concrete_verifiable_example_comment==1) & (has_abstract_principle_comment==0). Rows with both are mixed (0); rows with abstract-only are also 0; interpret with abstract-only comparator via has_abstract_principle_comment==1 & has_concrete_verifiable_example_comment==0."
+    }
+  ]
+}

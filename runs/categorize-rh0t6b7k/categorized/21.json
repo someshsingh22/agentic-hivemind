@@ -1,0 +1,47 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original posts",
+      "first-person vulnerable admissions",
+      "distant third-person observations",
+      "view-change likelihood"
+    ],
+    "theoretical_construct": "Self-disclosure of vulnerability (first-person) versus detached third-person observation in the OP's post, and view change",
+    "secondary_constructs": [
+      "first-person perspective",
+      "third-person detachment"
+    ],
+    "domain": "Reddit r/ChangeMyView original posts",
+    "queries": [
+      "vulnerable self-disclosure persuasion attitude change online discussion",
+      "first-person versus third-person narrative perspective and opinion change",
+      "ChangeMyView original poster self-disclosure and delta award",
+      "personal vulnerability admission, psychological distance, construal level, persuadability online forums",
+      "vulnerable admissions third-person observation view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "first_person_vulnerable_admission",
+      "dtype": "binary",
+      "definition": "OP's title and argument contain a first-person admission of the OP's own vulnerability, weakness, doubt, fear, or personal struggle.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument as the OP's own initial text; ignore quoted text attributed to others and explicitly marked post-discussion edits/updates. Output 1 if the OP asserts in first person a vulnerable admission about themselves (e.g., own mistake, insecurity, fear, struggle, uncertainty about own view). Otherwise 0. Do not count mere use of 'I' for opinions."
+    },
+    {
+      "name": "distant_third_person_observation",
+      "dtype": "binary",
+      "definition": "OP's title and argument frame the topic as a detached observation about others or the world in third person, without personal involvement.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument as the OP's own initial text; ignore quoted attributions and marked edits/updates. Output 1 if the post's content is mainly detached third-person observation about other people, groups, or society (he/she/they/people), with no personal disclosure of the OP's own experience or feelings. Otherwise 0. Scored independently of first_person_vulnerable_admission."
+    }
+  ]
+}

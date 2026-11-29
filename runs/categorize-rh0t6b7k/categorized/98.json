@@ -1,0 +1,48 @@
+{
+  "constructs": {
+    "surface_features": [
+      "engaging with a well-reasoned counterargument",
+      "logical concession statements",
+      "original poster",
+      "frequency",
+      "discussions"
+    ],
+    "theoretical_construct": "Association between counterargument quality and OP concession frequency (argument-quality effect on concession)",
+    "secondary_constructs": [
+      "counterargument reasoning quality",
+      "logical concession statements by the original poster"
+    ],
+    "domain": "online discussions (Reddit r/ChangeMyView), original posters",
+    "queries": [
+      "counterargument quality and concession in online debate",
+      "argument quality effect on opponent concession behavior",
+      "Reddit ChangeMyView original poster concession well-reasoned rebuttal",
+      "persuasion, rebuttal engagement, and acknowledgment of opposing points in online argumentation",
+      "well-reasoned counterargument logical concession frequency"
+    ]
+  },
+  "features": [
+    {
+      "name": "well_reasoned_counterargument_present",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's comment in OC_comments presents a well-reasoned counterargument to the OP's view.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list). Read argument and each comment. For each comment judge whether it directly addresses the OP's claim with clear, logically structured reasoning and/or relevant support (not mere assertion, insult, or off-topic). Output 1 if any comment qualifies, else 0. Do not use conversation or delta."
+    },
+    {
+      "name": "op_logical_concession_count",
+      "dtype": "numeric",
+      "definition": "Count of statements in the OP's title and argument that logically concede a point to opposing views.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument (OP's own assertions only; exclude quoted text attributed to others and marked post-discussion edits/updates). Count distinct statements where the OP explicitly concedes a logical point, acknowledges a counterpoint's validity, or admits a weakness/limit in own reasoning (e.g., 'I admit that...', 'fair point'). Output a non-negative integer. Initial-text scope is uncertain as edits may not be fully identifiable."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument",
+      "modest or uncertain epistemic markers",
+      "high-modality assertions",
+      "view change"
+    ],
+    "theoretical_construct": "Epistemic stance (hedging/uncertainty vs. high-modality certainty) in the original poster's argument",
+    "secondary_constructs": [
+      "epistemic modality",
+      "hedging vs. assertiveness"
+    ],
+    "domain": "Online persuasion discussions (Reddit r/ChangeMyView)",
+    "queries": [
+      "epistemic hedging and persuasion outcomes in online debate",
+      "uncertainty markers in original post and likelihood of opinion change",
+      "ChangeMyView original poster language modality and view change",
+      "linguistic certainty, tentativeness, and openness to persuasion in Reddit",
+      "hedged versus assertive arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_hedged_epistemic_stance",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument predominantly uses modest or uncertain epistemic markers rather than high-modality assertions.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the OP's own assertions in argument (ignore quoted text by others and marked post-discussion edits/updates). Output 1 if the dominant epistemic stance is modest/uncertain (e.g., 'I think', 'maybe', 'might', 'I'm not sure', 'possibly'); output 0 otherwise (including mixed with no clear dominance)."
+    },
+    {
+      "name": "op_high_modality_stance",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument predominantly uses high-modality, certain assertions (comparator).",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the OP's own assertions in argument (ignore quotations from others and marked edits/updates). Output 1 if the dominant stance is strongly certain (e.g., 'obviously', 'definitely', 'must', 'always', 'undeniably', unqualified categorical claims); output 0 otherwise. Neither feature need be 1 for neutral or mixed text."
+    }
+  ]
+}

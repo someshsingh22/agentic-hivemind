@@ -1,0 +1,54 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original poster explicitly requests emotional support or assistance",
+      "argument text",
+      "view change (delta)"
+    ],
+    "theoretical_construct": "Explicit support-seeking by the original poster (help-seeking) and its relation to view change",
+    "secondary_constructs": [
+      "emotional support request",
+      "request for assistance"
+    ],
+    "domain": "Reddit r/ChangeMyView original posts",
+    "queries": [
+      "help-seeking emotional support request online forum persuasion view change",
+      "explicit support request and attitude change in online debate",
+      "r/ChangeMyView original poster support request opinion change",
+      "social support seeking, self-disclosure, and persuadability in online argument communities",
+      "emotional support request view change CMV"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_requests_emotional_support",
+      "dtype": "binary",
+      "definition": "OP explicitly asks readers for emotional support in the argument text.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only argument (OP's own assertions; ignore quoted others' text and marked edits/updates after discussion). Output 1 if the OP explicitly asks for emotional support (comfort, reassurance, empathy, encouragement, being told they are not alone); 0 otherwise. Merely describing feelings without asking = 0."
+    },
+    {
+      "name": "op_requests_assistance",
+      "dtype": "binary",
+      "definition": "OP explicitly asks readers for help or assistance (e.g. advice, help with a problem) in the argument text.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only argument (OP's own assertions; ignore quotes of others and marked edits/updates). Output 1 if the OP explicitly requests help, assistance, or advice for themselves; 0 otherwise. The generic CMV request to 'change my view' does not count."
+    },
+    {
+      "name": "op_requests_support_or_assistance",
+      "dtype": "binary",
+      "definition": "Either an explicit emotional support request or an explicit assistance request by the OP in the argument.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "code",
+      "spec": "df['op_requests_emotional_support'] | df['op_requests_assistance'] as 0/1 integer."
+    }
+  ]
+}

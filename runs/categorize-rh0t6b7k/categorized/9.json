@@ -1,0 +1,59 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original post explicitly invites critique",
+      "tentative/hedged language in original post",
+      "absolute, definitive declarations in original post",
+      "view-change rate (delta)"
+    ],
+    "theoretical_construct": "Epistemic stance of the original poster (openness/tentativeness vs. certainty) and its association with view change",
+    "secondary_constructs": [
+      "invitation to critique",
+      "hedging/tentative language",
+      "absolute/definitive language"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "epistemic stance hedging openness original poster persuasion view change online debate",
+      "tentative versus definitive language and attitude change in online argument",
+      "r/ChangeMyView original post wording invitation to critique and delta outcome",
+      "linguistic certainty, hedges, intellectual humility, open-mindedness and persuasion success",
+      "hedged language invites critique view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_invites_critique",
+      "dtype": "binary",
+      "definition": "OP's title/argument explicitly asks readers to challenge, critique, or counter the view.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read OP's own title and argument (exclude quoted text from others and marked post-discussion edits/updates). 1 if the OP explicitly invites critique, challenge, or counterarguments beyond the generic forum framing (e.g. 'please poke holes', 'tell me where I'm wrong'); else 0. Bare 'CMV:' prefix alone does not count."
+    },
+    {
+      "name": "op_tentative_language",
+      "dtype": "binary",
+      "definition": "OP's title/argument predominantly expresses its claims tentatively (hedges, uncertainty, openness to being wrong).",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read OP's own title and argument (exclude quotes attributed to others and marked edits/updates). 1 if the OP's main claims are framed with notable hedging or uncertainty (e.g. 'I think', 'maybe', 'I'm not sure', 'might be wrong'); else 0."
+    },
+    {
+      "name": "op_absolute_declarations",
+      "dtype": "binary",
+      "definition": "OP's title/argument frames its main claims as absolute, definitive declarations.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read OP's own title and argument (exclude quotes attributed to others and marked edits/updates). 1 if main claims are stated categorically with certainty (e.g. 'always', 'never', 'obviously', 'objectively', no hedging) and no tentativeness or invitation to critique; else 0."
+    }
+  ]
+}

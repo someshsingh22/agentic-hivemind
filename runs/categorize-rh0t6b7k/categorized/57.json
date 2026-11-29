@@ -1,0 +1,44 @@
+{
+  "constructs": {
+    "surface_features": [
+      "title contains absolute universal quantifier (e.g., 'all', 'never')",
+      "title contains variable or probabilistic terms (comparator)",
+      "view change (delta)"
+    ],
+    "theoretical_construct": "Absolute (universal) versus hedged/probabilistic quantifier language in the title and its association with view change",
+    "secondary_constructs": [
+      "absolute universal quantifiers",
+      "variable or probabilistic terms (hedging)"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "absolute universal quantifiers in titles and persuasion outcomes",
+      "hedging versus absolutist language and attitude change in online debate",
+      "ChangeMyView post title wording and original poster view change",
+      "categorical versus probabilistic language persuasion online argument",
+      "absolutist title language view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "title_has_absolute_quantifier",
+      "dtype": "binary",
+      "definition": "1 if the title contains an absolute universal quantifier such as all, never, always, every, none, no one, nobody, everyone.",
+      "source_columns": [
+        "title"
+      ],
+      "kind": "code",
+      "spec": "Lowercase title; regex with word boundaries: r\"\\b(all|never|always|every|everyone|everybody|everything|none|nobody|no one|nothing|no[- ]?where|any ?one)\\b\" ... use list: all, never, always, every, everyone, everybody, everything, none, nobody, no one, nothing, nowhere. 1 if any match else 0."
+    },
+    {
+      "name": "title_has_variable_probabilistic_term",
+      "dtype": "binary",
+      "definition": "1 if the title contains a variable or probabilistic term such as some, sometimes, often, usually, most, many, may, might, probably, likely, generally.",
+      "source_columns": [
+        "title"
+      ],
+      "kind": "code",
+      "spec": "Lowercase title; word-boundary regex for: some, sometimes, often, usually, most, mostly, many, few, may, might, maybe, probably, possibly, perhaps, likely, unlikely, generally, typically, can, could, occasionally, rarely, seldom. 1 if any match else 0. Comparator group is titles with this =1 and absolute =0; titles with both or neither should be identifiable from the two features."
+    }
+  ]
+}

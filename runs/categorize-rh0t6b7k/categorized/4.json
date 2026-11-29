@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument",
+      "explicit admissions of uncertainty",
+      "asserting absolute certainty",
+      "view change (delta)"
+    ],
+    "theoretical_construct": "Epistemic stance (expressed uncertainty vs. certainty) in the original poster's argument",
+    "secondary_constructs": [
+      "explicit uncertainty admissions",
+      "absolute certainty assertions"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "expressed uncertainty epistemic stance persuasion view change online debate",
+      "hedging versus certainty language and probability of attitude change",
+      "ChangeMyView original post uncertainty admissions and opinion change",
+      "intellectual humility, hedging, open-mindedness and persuasion in online argumentation",
+      "uncertainty certainty argument view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "explicit_uncertainty_admission",
+      "dtype": "binary",
+      "definition": "Original argument contains an explicit admission by the OP of uncertainty or possibility of being wrong.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read argument only (OP's own assertions; ignore quoted others' text and marked edits/updates). 1 if the OP explicitly admits uncertainty about their view (e.g. 'I'm not sure', 'I could be wrong', 'I may be mistaken', 'I'm unsure'); else 0. Generic hedge words alone without self-admission do not count."
+    },
+    {
+      "name": "absolute_certainty_assertion",
+      "dtype": "binary",
+      "definition": "Original argument asserts its view with absolute certainty and no admission of uncertainty.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read argument only (OP's own assertions; ignore quotes of others and marked edits/updates). 1 if the OP explicitly asserts absolute certainty (e.g. 'there is no doubt', 'definitely', 'absolutely certain', 'I know for a fact', 'nothing could change my mind') and has no explicit uncertainty admission; else 0."
+    }
+  ]
+}

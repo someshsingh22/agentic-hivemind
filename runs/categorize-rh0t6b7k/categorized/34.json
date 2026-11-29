@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original poster's argument",
+      "explicit uncertainty markers",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Epistemic uncertainty expression (hedging) in the OP's argument",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "hedging epistemic uncertainty markers persuasion view change online debate",
+      "linguistic uncertainty expression and opinion change in Reddit ChangeMyView",
+      "original poster argument hedging ChangeMyView delta likelihood",
+      "open-mindedness tentative language intellectual humility persuasion online argument",
+      "uncertainty markers original poster view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_explicit_uncertainty_marker",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text contains at least one explicit expression of the OP's own uncertainty about their view, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, not OC_comments). Exclude marked edits/updates (e.g. 'EDIT:') and quoted text attributed to others. Output 1 if the OP explicitly expresses own uncertainty or tentativeness about their claim or view (e.g. 'I'm not sure', 'I might be wrong', 'maybe', 'I'm unsure', 'I could be mistaken', 'I'm not certain'); hedges that merely describe external facts do not count. Otherwise 0."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments quoting the original poster's text",
+      "quoting versus paraphrasing",
+      "view change (delta)"
+    ],
+    "theoretical_construct": "Explicit quotation of the OP's text in counter-arguments (direct quoting vs paraphrase) as a form of conversational uptake",
+    "secondary_constructs": [
+      "paraphrasing of OP's text by counter-arguments"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "direct quotation of original post in counter-arguments and persuasion",
+      "quoting versus paraphrasing in online argumentation and opinion change",
+      "ChangeMyView replies quoting original poster view change",
+      "conversational uptake, quote-reply, and attitude change in online debate",
+      "quoting OP counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_comment_quotes_op_text",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments explicitly quotes verbatim text from the OP's title or argument.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list). For each comment, judge whether it explicitly quotes the OP's wording from title/argument (verbatim or near-verbatim passage, via quotation marks or '>' blockquote, attributed to the OP; not merely quoting external sources or other commenters). Output 1 if any comment does, else 0. Paraphrase-only or no reference to OP text = 0."
+    },
+    {
+      "name": "any_comment_paraphrases_op_text",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments restates the OP's text in its own words without quoting it.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. For each comment, judge whether it paraphrases/restates an OP claim in the commenter's own words (no verbatim quotation of that claim). Output 1 if any comment does, else 0."
+    },
+    {
+      "name": "quote_without_paraphrase_vs_paraphrase_only",
+      "dtype": "binary",
+      "definition": "Comparator: 1 if comments quote OP text and none paraphrase it; 0 if comments paraphrase OP text and none quote it; missing otherwise.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "From features: if any_comment_quotes_op_text==1 and any_comment_paraphrases_op_text==0 -> 1; if quotes==0 and paraphrases==1 -> 0; else NaN (rows with both or neither are excluded from this contrast)."
+    }
+  ]
+}

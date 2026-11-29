@@ -1,0 +1,36 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments quote specific claims from the original post",
+      "counter-arguments refute those factual claims",
+      "view change rate"
+    ],
+    "theoretical_construct": "Explicit quote-and-refute rebuttal of specific factual claims (direct factual refutation)",
+    "secondary_constructs": [
+      "factual claims in original post",
+      "explicit quotation of OP text"
+    ],
+    "domain": "Online persuasion discussions (Reddit r/ChangeMyView)",
+    "queries": [
+      "point-by-point factual rebuttal and attitude change in online debate",
+      "quoting and refuting claims counter-argument persuasion view change",
+      "ChangeMyView counter-arguments quoting original post factual refutation delta",
+      "direct refutation, fact-checking, and belief updating in online argumentation",
+      "quote-and-refute counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_quote_refute_factual_claim",
+      "dtype": "binary",
+      "definition": "1 if at least one single comment in OC_comments explicitly quotes or restates a specific factual claim from the OP's post and refutes it.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a list of other users' comments; read each alongside the OP's title and argument. For each comment, judge jointly whether it (a) explicitly quotes or closely paraphrases a specific factual (empirically checkable) claim made by the OP, and (b) argues that this claim is false, inaccurate, or unsupported, with reasons or counter-evidence. Quotation marks alone are not sufficient; opinions/value claims do not count. Output 1 if any single comment satisfies both (a) and (b), else 0. Do not use delta."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument explicitly acknowledges alternative perspectives",
+      "argument presented as singularly deterministic",
+      "view change (delta)"
+    ],
+    "theoretical_construct": "Acknowledgment of alternative perspectives (two-sided vs one-sided argumentation) in the original argument",
+    "secondary_constructs": [
+      "singularly deterministic argument framing (comparator)"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "two-sided versus one-sided argumentation and attitude change",
+      "acknowledging alternative viewpoints open-mindedness persuasion likelihood of view change",
+      "r/ChangeMyView original post acknowledgment of other perspectives and delta",
+      "refutational two-sided messages, intellectual humility, dogmatism and persuasion online",
+      "acknowledging alternative perspectives view change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "acknowledges_alternative_perspectives",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument explicitly acknowledges that other perspectives or views exist.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the OP's argument (not title, OC_comments, conversation). Ignore marked post-discussion edits/updates. Output 1 if the OP explicitly states that alternative viewpoints, counterpositions or other reasonable opinions exist (e.g., acknowledges opposing views, 'some people think...', 'I know others disagree') as the OP's own acknowledgment; else 0. Merely quoting others for rebuttal without acknowledging legitimacy still counts only if existence of alternatives is explicitly stated. Absence of acknowledgment is not itself evidence of determinism."
+    },
+    {
+      "name": "presents_argument_as_singularly_deterministic",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument presents its claim as the only possible/necessary conclusion, with no alternatives.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the OP's argument, ignoring marked edits/updates. Output 1 if it frames the view as the single inevitable or only correct answer (absolute, no-alternatives language, e.g., 'there is no other way', 'objectively must') and does not acknowledge alternatives; else 0. Judge independently of acknowledges_alternative_perspectives."
+    }
+  ]
+}

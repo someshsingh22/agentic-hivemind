@@ -1,0 +1,44 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument",
+      "second-person direct address to the reader",
+      "impersonal phrasing",
+      "view change"
+    ],
+    "theoretical_construct": "Direct reader address (second-person) in the original poster's argument versus impersonal phrasing",
+    "secondary_constructs": [
+      "impersonal phrasing as comparator"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "second-person address persuasion attitude change online discussion",
+      "direct address versus impersonal language and opinion change",
+      "ChangeMyView original post second-person pronouns view change delta",
+      "reader engagement, personalization, and persuasion in online argumentation",
+      "second-person address and view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "argument_uses_second_person_address",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text addresses the reader directly with second-person address, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read argument only (exclude title, quoted text attributed to others, and marked edits/updates). Output 1 if the OP's own assertions directly address the reader/audience as 'you/your/yours/yourself' (e.g., 'you may think', 'I challenge you'). Output 0 if 'you' is absent, appears only in quoted others' text, or is generic/impersonal 'you' meaning people in general. Otherwise 0."
+    },
+    {
+      "name": "argument_uses_impersonal_phrasing",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument has no direct reader address and frames claims impersonally, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read argument only (exclude title, quotes attributed to others, marked edits). Output 1 if the argument contains no direct second-person address to the reader (uses impersonal/third-person/first-person statements, passive voice, or generic 'one'/'people'). Output 0 if argument_uses_second_person_address would be 1."
+    }
+  ]
+}

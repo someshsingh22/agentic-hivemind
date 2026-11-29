@@ -1,0 +1,60 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "explicit quantification of harm",
+      "systemic material harms",
+      "harms to third parties",
+      "versus asserting propositional falsity",
+      "view change"
+    ],
+    "theoretical_construct": "Counter-argument framing: quantified systemic material harm to third parties versus claims of factual falsity",
+    "secondary_constructs": [
+      "quantification of harm",
+      "third-party harm",
+      "propositional falsity assertion"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "quantified harm arguments persuasion attitude change online debate",
+      "consequentialist harm framing versus factual refutation in persuasion",
+      "r/ChangeMyView counter-argument framing third-party harm view change",
+      "statistical harm appeals versus factual correction belief updating",
+      "quantified third-party harm persuasion view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "cmv_quantified_systemic_harm_to_third_parties",
+      "dtype": "binary",
+      "definition": "Whether at least one OC_comments comment explicitly quantifies systemic material harm to third parties.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments list; read each comment (other users only). Per comment, 1 if it gives an explicit quantity (number, rate, amount, scale, e.g. deaths, costs, people affected) of systemic material harm (economic, physical, health, resource) to people other than the OP or commenter. Qualitative harm claims without any quantification = 0. Output 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "cmv_asserts_propositional_falsity",
+      "dtype": "binary",
+      "definition": "Whether at least one OC_comments comment asserts that a proposition or claim of the OP is factually false or incorrect.",
+      "source_columns": [
+        "OC_comments",
+        "argument",
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; read each comment against the OP's title and argument. Per comment, 1 if it mainly asserts that a specific OP claim is factually false/incorrect/logically invalid. Output 1 if any comment qualifies, else 0. Judge independently of harm quantification."
+    },
+    {
+      "name": "cmv_harm_quantification_without_falsity_framing",
+      "dtype": "binary",
+      "definition": "Whether counter-arguments quantify systemic third-party material harm and do not assert propositional falsity (the comparator framing).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "df['cmv_quantified_systemic_harm_to_third_parties']==1 and df['cmv_asserts_propositional_falsity']==0 -> 1; else 0. Note: cases with both = 0, treated as mixed; other cases (neither) = 0."
+    }
+  ]
+}

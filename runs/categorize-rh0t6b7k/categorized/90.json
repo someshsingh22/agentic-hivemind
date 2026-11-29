@@ -1,0 +1,35 @@
+{
+  "constructs": {
+    "surface_features": [
+      "specific counter-arguments",
+      "citing empirical examples",
+      "discussions lacking such evidence",
+      "original poster view change"
+    ],
+    "theoretical_construct": "Empirical evidence use in counter-arguments (evidence-based persuasion)",
+    "secondary_constructs": [
+      "argument specificity",
+      "counter-argument comparator (lacking empirical examples)"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "empirical evidence in counter-arguments and opinion change online",
+      "evidence-based persuasion and attitude change in online debate",
+      "r/ChangeMyView counter-arguments examples original poster view change delta",
+      "concrete examples versus abstract arguments persuasion evidential support",
+      "specific empirical counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_specific_empirical_counterargument",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's comment in OC_comments makes a specific counter-argument that cites an empirical example.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. Judge each comment on its own: does it argue against the OP's view AND cite a specific empirical example (concrete case, data, study, statistic, historical or real-world instance, named source)? Vague generalities, hypotheticals, or purely opinion/logic do not count. Output 1 if any comment qualifies, else 0 (comparator: no comment qualifies). Do not use delta-announcements."
+    }
+  ]
+}

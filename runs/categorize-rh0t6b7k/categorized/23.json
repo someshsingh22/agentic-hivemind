@@ -1,0 +1,56 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "specific verifiable procedural examples",
+      "abstract theoretical rebuttals",
+      "original post view-change rate"
+    ],
+    "theoretical_construct": "Concrete procedural evidence versus abstract theoretical rebuttal in counter-arguments",
+    "secondary_constructs": [
+      "specificity",
+      "verifiability",
+      "abstract theoretical reasoning"
+    ],
+    "domain": "Online persuasion discussions (view-change outcomes of original posters)",
+    "queries": [
+      "concrete examples versus abstract argument persuasion view change",
+      "evidence specificity in counter-arguments and attitude change online debate",
+      "ChangeMyView counter-arguments examples original poster view change",
+      "exemplification versus abstract reasoning persuasion deliberation",
+      "specific procedural examples counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_specific_procedural_example_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment gives a specific, verifiable procedural example.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. Judge each comment: does it describe a specific, checkable procedure, process, or concrete case (e.g., named steps, rules, cases, documented practices) as support? Output 1 if any comment does; else 0. Abstract principles or generic claims do not count."
+    },
+    {
+      "name": "has_abstract_theoretical_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment offers an abstract theoretical rebuttal.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Output 1 if any comment rebuts using abstract theory, principles, or general reasoning; else 0. Judged independently of the procedural example feature."
+    },
+    {
+      "name": "relies_solely_on_abstract_rebuttals",
+      "dtype": "binary",
+      "definition": "1 if counter-arguments contain abstract theoretical rebuttals and no specific verifiable procedural examples (comparator group).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "df['relies_solely_on_abstract_rebuttals'] = ((df.has_abstract_theoretical_comment==1) & (df.has_specific_procedural_example_comment==0)).astype(int)"
+    }
+  ]
+}

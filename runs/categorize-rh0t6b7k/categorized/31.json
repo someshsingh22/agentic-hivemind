@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument contains explicit tone-policing requests",
+      "absence of such requests (comparator)",
+      "view change (delta)"
+    ],
+    "theoretical_construct": "Tone policing in the original poster's argument as a predictor of view change",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "tone policing and persuasion outcomes in online debate",
+      "explicit requests for civility in argument and opinion change",
+      "ChangeMyView original post civility requests and view change delta",
+      "tone argument fallacy, politeness norms, and attitude change online",
+      "tone policing requests view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_argument_tone_policing_request",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument text contains an explicit request that others change their tone, manner or civility of responding.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (OP's own text; ignore quoted text from others and marked edits/updates). Output 1 if the OP explicitly asks or demands that responders alter their tone or style (e.g., be civil, calm down, don't be rude/aggressive/emotional, be polite) rather than addressing content. Output 0 otherwise, including when OP merely describes their own tone or others' tone without requesting change. The 0 group is the comparator."
+    }
+  ]
+}

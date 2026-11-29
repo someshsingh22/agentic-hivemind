@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "explicit hedging markers in original argument",
+      "self-doubt markers in original argument",
+      "unwavering certainty in original argument",
+      "poster view change"
+    ],
+    "theoretical_construct": "Epistemic hedging/uncertainty expression (OP) versus certainty, and poster view change",
+    "secondary_constructs": [
+      "self-doubt expression",
+      "unwavering certainty (comparator)"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "hedging and epistemic uncertainty in persuasive arguments and attitude change",
+      "expressed self-doubt versus certainty in original post and opinion change likelihood",
+      "ChangeMyView original poster hedging language and view change delta",
+      "linguistic certainty, tentative language, open-mindedness and persuasion online debate",
+      "hedging self-doubt poster view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_has_hedging_or_self_doubt",
+      "dtype": "binary",
+      "definition": "Whether the OP's own argument text contains explicit hedging or self-doubt markers.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read argument only (not title, OC_comments, conversation). Ignore quoted text attributed to others and explicitly marked post-discussion edits/updates. Output 1 if the OP's own assertions include explicit hedges or self-doubt (e.g. 'I might be wrong', 'maybe', 'I'm not sure', 'perhaps', 'it seems to me', 'I could be missing something'); else 0."
+    },
+    {
+      "name": "op_unwavering_certainty",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument is presented with unwavering certainty and no hedging or self-doubt.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read argument only; ignore attributed quotes and marked edits/updates. Output 1 if the OP states claims with confident, absolute framing and contains no explicit hedging or self-doubt markers; else 0 (including when hedging is present or the tone is neutral/unmarked)."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original post argument",
+      "explicit acknowledgment of potential counterpoints",
+      "view changing (delta)"
+    ],
+    "theoretical_construct": "Two-sided argumentation: OP's explicit acknowledgment of counterarguments",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "two-sided argumentation counterargument acknowledgment persuasion attitude change",
+      "refutational vs one-sided message openness and view change online debate",
+      "r/ChangeMyView original post acknowledges counterarguments and delta likelihood",
+      "intellectual humility, open-mindedness, and persuasion success in online argument",
+      "OP counterpoint acknowledgment view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_acknowledges_counterpoints",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument text explicitly acknowledges potential counterpoints or opposing views.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (OP's own assertions; ignore explicitly marked edits/updates after discussion and quoted text not adopted by OP). Output 1 if the OP explicitly states or anticipates a possible counterargument, objection, or opposing view (e.g., 'some may argue...', 'I know the counter is...'), even if dismissed. Output 0 otherwise. Do not infer from tone alone."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments validate OP's personal dignity or effort",
+      "validation occurs before corrective logic",
+      "purely logical refutation as comparator",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Face-affirming (validating) rhetoric preceding rebuttal versus purely logical refutation, in relation to view change",
+    "secondary_constructs": [
+      "validation of OP's dignity or effort",
+      "ordering of validation before corrective argument",
+      "purely logical refutation comparator"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "face-affirming validation before rebuttal and attitude change in online debate",
+      "politeness and positive face-work versus purely logical refutation persuasion",
+      "ChangeMyView counter-argument validation of original poster effort and view change",
+      "empathy acknowledgment, rapport, and rational argumentation in online persuasion",
+      "validation before refutation view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "validates_op_dignity_or_effort_before_correction",
+      "dtype": "binary",
+      "definition": "At least one OTHER-user comment in OC_comments explicitly validates the OP's dignity or effort and then introduces corrective logic.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; judge each comment jointly. Output 1 if any single comment first explicitly affirms the OP's personal dignity, worth, or effort (e.g., praising their thoughtfulness, effort, or acknowledging their feelings as legitimate) and then, later in that same comment, presents a counter-argument or correction. Generic politeness, greetings, or thanks without addressing OP's dignity/effort = 0. Validation after the correction = 0. Otherwise 0."
+    },
+    {
+      "name": "purely_logical_refutation",
+      "dtype": "binary",
+      "definition": "Counter-arguments in OC_comments rebut the OP using only logical or evidential argument, with no explicit validation of OP's dignity or effort.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Output 1 if at least one comment contains corrective logic/evidence and NO comment in the list explicitly validates the OP's dignity or effort, nor does it contain other affirming/praising language directed at the OP. Output 0 if any comment validates OP dignity/effort or if no comment contains corrective argument."
+    }
+  ]
+}

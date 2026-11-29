@@ -1,0 +1,48 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments acknowledge OP's validity",
+      "followed by a narrower, specific caveat",
+      "versus immediate blanket contradiction",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Validation-then-qualification (concession before narrow caveat) in counter-arguments versus blanket contradiction, as related to view change",
+    "secondary_constructs": [
+      "explicit acknowledgment of OP's validity",
+      "narrow specific caveat",
+      "immediate blanket contradiction"
+    ],
+    "domain": "Online argumentation / Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concession before disagreement counter-argument persuasion attitude change online debate",
+      "acknowledging validity then qualifying caveat versus blanket contradiction persuasion",
+      "ChangeMyView counter-argument politeness acknowledgment and OP view change delta",
+      "face-saving, validation, two-sided refutational messages and opinion change",
+      "acknowledge then narrow caveat view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "ack_then_narrow_caveat_comment_present",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment explicitly acknowledges the OP's point as valid and then introduces a narrower, specific caveat.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (comments by other users). Judge each comment jointly against the OP argument: it must (a) explicitly acknowledge validity of the OP's view/point (e.g. 'you're right that...') BEFORE (b) raising a limited, specific caveat/exception rather than rejecting the whole view. Output 1 if any single comment satisfies both in that order, else 0."
+    },
+    {
+      "name": "immediate_blanket_contradiction_comment_present",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment opens by directly contradicting the OP's view wholesale without prior acknowledgment of validity.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. For each comment, judge whether it begins with a broad, general rejection of the OP's view (e.g. 'No, this is wrong') with no explicit acknowledgment of validity before it. Output 1 if any comment does, else 0. Separate indicator from the acknowledgment feature; both can be 1 or both 0."
+    }
+  ]
+}

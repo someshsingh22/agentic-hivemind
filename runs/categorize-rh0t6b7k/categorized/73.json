@@ -1,0 +1,35 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument text",
+      "explicit conditional language",
+      "outcomes linked to specific antecedent conditions",
+      "view change"
+    ],
+    "theoretical_construct": "Conditional (if-then) reasoning in the original poster's argument",
+    "secondary_constructs": [
+      "specificity of antecedent conditions",
+      "outcome-condition linkage"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "conditional reasoning in argumentation and persuasion outcomes",
+      "if-then conditional statements in original posts and opinion change",
+      "ChangeMyView original post conditional language view change likelihood",
+      "hedging, conditionality, and qualified claims in online persuasion",
+      "conditional argument language and view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_explicit_conditional_outcome_linkage",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument explicitly uses conditional language linking an outcome to specific antecedent conditions, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, comments, or conversation). Ignore quoted text attributed to others and marked post-discussion edits/updates. Output 1 if the OP's own assertions contain an explicit conditional (e.g., if/when/unless/provided that/only if/in case) that ties a stated outcome or conclusion to a specific antecedent condition (e.g., 'if X happens, then Y follows'). Output 0 if there are no such conditionals, or conditionals are vague, rhetorical questions, or lack a specific condition-outcome link."
+    }
+  ]
+}

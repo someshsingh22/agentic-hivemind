@@ -1,0 +1,33 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "explicit quotes or references to specific textual elements of the original post",
+      "original poster's view changing"
+    ],
+    "theoretical_construct": "Explicit engagement with the original post's text (quotation/reference) in counter-arguments",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "quoting original post in counter-arguments and persuasion view change",
+      "textual engagement in rebuttals and attitude change online argumentation",
+      "r/ChangeMyView counter-arguments quoting original poster delta",
+      "uptake, quotation and responsiveness in persuasive online discussion",
+      "quoting original post persuasion ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_counterargument_references_op_text",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER-user comment in OC_comments explicitly quotes or references a specific textual element of the OP's title/argument.",
+      "source_columns": [
+        "OC_comments",
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment alongside title and argument. A comment qualifies if it explicitly quotes (e.g., quote block '>' or quotation marks matching OP wording) or specifically points to an identifiable statement, phrase, example or claim in the OP's post (e.g., 'you said that...', 'your point about X'). Generic replies addressing the topic without tying to specific OP text do not count; quotation marks alone do not count unless they reproduce OP text. Output 1 if any comment qualifies, else 0. Do not use conversation or delta-award language."
+    }
+  ]
+}

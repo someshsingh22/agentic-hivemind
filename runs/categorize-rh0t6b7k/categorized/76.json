@@ -1,0 +1,48 @@
+{
+  "constructs": {
+    "surface_features": [
+      "posts with specific counterarguments",
+      "posts lacking such arguments",
+      "explicit agreement markers",
+      "frequency"
+    ],
+    "theoretical_construct": "Co-occurrence of specific counterargumentation and explicit agreement markers (concession/agreement in disagreement)",
+    "secondary_constructs": [
+      "argument specificity",
+      "explicit agreement markers",
+      "comparison with posts lacking counterarguments"
+    ],
+    "domain": "unspecified (online discussion posts; data are Reddit r/ChangeMyView)",
+    "queries": [
+      "specific counterarguments and explicit agreement markers in online discussion",
+      "concession and agreement expressions in counterargumentative posts",
+      "agreement markers in disagreeing replies Reddit ChangeMyView",
+      "politeness, partial agreement and rebuttal specificity in online argumentation",
+      "specific counterargument explicit agreement markers frequency"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_specific_counterargument",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's comment in OC_comments contains a specific counterargument to the OP's view, else 0.",
+      "source_columns": [
+        "OC_comments",
+        "argument",
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment against the OP's title+argument. A specific counterargument = the comment gives a concrete reason, example, evidence or targeted point challenging the OP's view (not a vague 'you're wrong', pure question, or off-topic remark). Output 1 if any comment qualifies; 0 if none do (including empty list). Judge each comment separately; ignore delta/award language."
+    },
+    {
+      "name": "agreement_marker_rate",
+      "dtype": "numeric",
+      "definition": "Explicit agreement markers per 100 words across all parsed OC_comments in the row.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "Parse OC_comments with json.loads (empty list -> NaN). Lowercase and join comments. Count regex matches (word-boundary) of explicit agreement phrases: \\b(i agree|agreed|you're right|you are right|good point|fair point|valid point|i concede|i'll concede|exactly|absolutely|true|that's true|that is true|i see your point|you make a good point|i totally agree|i also agree|same here|well said)\\b. Rate = matches / total word count *100; NaN if word count 0. Lexical proxy for explicit markers."
+    }
+  ]
+}

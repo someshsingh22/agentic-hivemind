@@ -1,0 +1,49 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "explicitly challenge OP's underlying assumptions",
+      "versus only challenging factual conclusions",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Assumption-challenging versus conclusion-only counter-argumentation (premise-level rebuttal)",
+    "secondary_constructs": [
+      "factual conclusion challenge",
+      "original poster's underlying assumptions"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "premise-level challenge counter-argument attitude change online debate",
+      "rebuttal of underlying assumptions versus factual claims persuasion",
+      "ChangeMyView counter-arguments challenge assumptions view change delta",
+      "critical questioning of premises, rebuttal types, and persuasion success in online forums",
+      "assumption challenge counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "challenges_op_assumptions",
+      "dtype": "binary",
+      "definition": "At least one comment in OC_comments explicitly challenges an underlying assumption of the OP's argument.",
+      "source_columns": [
+        "argument",
+        "title",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (comments by other users). Read title+argument for the OP's stated view and its premises. Output 1 if any single comment explicitly questions or rejects a premise/assumption/value framing underlying the OP's view (not just disputing a stated fact or the conclusion); else 0. Do not use conversation or outcome announcements."
+    },
+    {
+      "name": "challenges_only_factual_conclusions",
+      "dtype": "binary",
+      "definition": "Counter-arguments challenge only the OP's factual claims or conclusions, with no explicit challenge to underlying assumptions.",
+      "source_columns": [
+        "argument",
+        "title",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Output 1 if at least one comment disputes the OP's factual claims or conclusions AND no comment explicitly challenges an underlying assumption (as in challenges_op_assumptions=0); else 0 (including when no comment challenges facts/conclusions)."
+    }
+  ]
+}

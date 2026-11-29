@@ -1,0 +1,46 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "specific factual data",
+      "verifiable citations",
+      "original poster changing view"
+    ],
+    "theoretical_construct": "Evidence-based (factual/citation) counter-argumentation and persuasion",
+    "secondary_constructs": [
+      "specific factual data",
+      "verifiable citations",
+      "original poster view change"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "evidence-based counter-arguments and opinion change in online debate",
+      "factual evidence citations persuasion attitude change online discussion",
+      "r/ChangeMyView counter-argument evidence original poster view change",
+      "source citation and statistical evidence in persuasive argumentation success",
+      "factual evidence counterarguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_counter_specific_factual_or_cited_evidence",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's comment in OC_comments gives specific factual data or a verifiable citation against the OP's view.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list; read each comment. A comment qualifies if it presents specific checkable facts (concrete figures, statistics, dates, named studies/events) or a verifiable citation (named source, link, publication) used to support its counter-argument. Vague claims, anecdotes without checkable detail, or opinion do not count. Output 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "share_counter_comments_with_specific_evidence",
+      "dtype": "numeric",
+      "definition": "Proportion of parsed OC_comments that provide specific factual data or verifiable citations.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Per-comment judgment using same rubric as any_counter_specific_factual_or_cited_evidence: output 1/0 per comment. Row value = qualifying comments / total comments (0 if list is empty)."
+    }
+  ]
+}

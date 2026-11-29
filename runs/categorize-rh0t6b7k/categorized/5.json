@@ -1,0 +1,49 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "challenging factual premises",
+      "multiple distinct premises",
+      "within the OP's argument",
+      "view change"
+    ],
+    "theoretical_construct": "Breadth of factual-premise challenges in counter-arguments (multi-premise rebuttal)",
+    "secondary_constructs": [
+      "factual premise challenge",
+      "distinctness of premises",
+      "frequency across counter-arguments"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "multi-premise factual rebuttal counter-argument persuasion attitude change",
+      "number of distinct premises challenged in counter-arguments and opinion change",
+      "ChangeMyView counter-arguments factual challenges original poster view change",
+      "critique of argument premises refutation breadth persuasion online debate",
+      "counter-argument premise challenges view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "multi_premise_factual_challenge_count",
+      "dtype": "numeric",
+      "definition": "For each counter-argument in OC_comments, the number of distinct factual premises of the OP's argument it challenges; list per comment.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments into comments. For each comment, read it against the OP's argument (title not used). Count distinct factual premises (empirical/factual claims stated by the OP, not values or opinions) that the comment explicitly disputes, questions with evidence, or contradicts. Count each premise once. Output a JSON list of integers, one per comment (0 if none)."
+    },
+    {
+      "name": "frequent_multi_premise_challenge_share",
+      "dtype": "numeric",
+      "definition": "Proportion of a row's counter-arguments that challenge two or more distinct factual premises.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "Take per-comment counts from multi_premise_factual_challenge_count. Value = (number of comments with count>=2)/(number of comments); NaN if no comments."
+    }
+  ]
+}

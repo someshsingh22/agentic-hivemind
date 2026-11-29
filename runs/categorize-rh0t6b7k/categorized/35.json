@@ -1,0 +1,32 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original poster's initial argument",
+      "explicit acknowledgment of a counter-argument or limitation",
+      "view change (delta)"
+    ],
+    "theoretical_construct": "OP's explicit acknowledgment of counter-arguments or limitations (two-sided argumentation / intellectual humility) and view change",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "two-sided argumentation acknowledging counterarguments and persuasion outcome",
+      "original poster acknowledges limitations of own view and attitude change online debate",
+      "r/ChangeMyView original post concession counterargument view change",
+      "intellectual humility, refutational two-sided messages, openness to persuasion in online forums",
+      "OP acknowledges counterargument and view change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_acknowledges_counterargument_or_limitation",
+      "dtype": "binary",
+      "definition": "Whether the OP's initial argument (title and argument body) explicitly acknowledges a counter-argument, opposing view, or limitation of their own view.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument. Output 1 if the OP, in their own voice, explicitly states a possible counter-argument, opposing consideration, weakness, exception, or limitation of their own view (e.g., 'I know some would say...', 'a weakness of my view is...'). Output 0 otherwise. Ignore marked post-discussion edits/updates (e.g., 'EDIT:'); do not count mere quotations of others not acknowledged by the OP, and do not count generic invitations like 'change my view' alone."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "constructs": {
+    "surface_features": [
+      "posts containing direct counterarguments",
+      "original poster upvoting the reply",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Directness of counterargument (direct rebuttal of the OP's claim) and its relation to persuasion/view change",
+    "secondary_constructs": [
+      "OP upvoting the reply",
+      "OP view change"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "direct counterargument persuasion opinion change online debate",
+      "rebuttal directness and attitude change in online argumentation",
+      "r/ChangeMyView counterargument OP view change delta",
+      "refutation strategies, direct disagreement, and persuasion success in online forums",
+      "direct counterargument persuasion ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_direct_counterargument",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments directly challenges or rebuts a specific claim in the OP's title/argument.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of other users' comments). Read the OP's title and argument, then judge each comment: does it explicitly oppose or rebut a specific claim of the OP (not just a question, tangent, agreement, or clarification request)? Output 1 if any comment does, else 0."
+    },
+    {
+      "name": "direct_counterargument_count",
+      "dtype": "numeric",
+      "definition": "Number of comments in OC_comments that directly rebut a claim in the OP's title/argument.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments and judge each comment with the same rubric as has_direct_counterargument (direct rebuttal of a specific OP claim). Output the integer count of qualifying comments; 0 if none."
+    }
+  ]
+}

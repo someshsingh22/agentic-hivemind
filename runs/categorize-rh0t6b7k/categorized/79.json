@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original poster's argument",
+      "explicit personal experience narrative",
+      "view change"
+    ],
+    "theoretical_construct": "Personal experience narrative in the OP's argument (anecdotal/narrative evidence)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "personal narrative anecdotal evidence persuasion attitude change online debate",
+      "effect of storytelling on opinion change in online argumentation",
+      "r/ChangeMyView original poster personal experience view change delta",
+      "narrative versus argument persuasion self-disclosure deliberation online forums",
+      "personal experience narrative view change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_argument_has_personal_experience_narrative",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument text contains an explicit narrative of the OP's own personal experience.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, not OC_comments). Output 1 if the OP asserts a concrete first-hand experience of their own (events that happened to or were done by the OP, e.g. 'when I worked at X, I saw...'), told as an account of specific past events. Output 0 if only general opinions, hypotheticals, others' experiences, or quoted/attributed text. Ignore marked edits/updates (e.g. 'EDIT:') that appear post-discussion. Vague mentions of identity without an event narrative = 0."
+    }
+  ]
+}

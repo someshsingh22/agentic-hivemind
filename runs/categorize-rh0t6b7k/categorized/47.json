@@ -1,0 +1,32 @@
+{
+  "constructs": {
+    "surface_features": [
+      "logged counterargument",
+      "presence of counterargument",
+      "original poster viewpoint change",
+      "delta award"
+    ],
+    "theoretical_construct": "Presence of a recorded counter-argument and its association with OP view change (delta)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "counterargument exposure and persuasion attitude change online debate",
+      "counter-argument presence predicts opinion change delta ChangeMyView",
+      "Reddit ChangeMyView original poster view change counterarguments",
+      "counter-attitudinal messages belief updating online deliberation",
+      "logged counterargument delta probability ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_logged_counterargument",
+      "dtype": "binary",
+      "definition": "Whether OC_comments contains at least one counter-argument comment by another user.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "import json; lst=json.loads(OC_comments) if non-null/non-empty else []; value=1 if len([c for c in lst if str(c).strip()])>=1 else 0. Treat parse failure/null as 0 (no logged counterargument)."
+    }
+  ]
+}

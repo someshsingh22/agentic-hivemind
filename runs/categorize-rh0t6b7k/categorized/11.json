@@ -1,0 +1,56 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counterarguments",
+      "measured logical reasoning",
+      "emotional aggression",
+      "original poster changing their mind",
+      "ChangeMyView"
+    ],
+    "theoretical_construct": "Counterargument reasoning style (measured logical vs emotionally aggressive) and persuasion of the original poster",
+    "secondary_constructs": [
+      "emotional aggression",
+      "original poster view change"
+    ],
+    "domain": "ChangeMyView (Reddit) online debate discussions",
+    "queries": [
+      "logical reasoning versus emotional aggression in counterarguments and persuasion",
+      "argument quality, incivility and attitude change in online debate",
+      "ChangeMyView counterarguments tone and original poster view change delta",
+      "rational argumentation versus hostility persuasion Reddit deliberation",
+      "logical counterarguments aggression opinion change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_measured_logical_comment",
+      "dtype": "binary",
+      "definition": "1 if any OTHER-user comment in OC_comments uses measured, logical reasoning in a calm tone.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. Judge each comment: 1 if it presents reasoned argumentation (premises/evidence leading to conclusions) in a calm, measured, non-hostile tone; else 0. Row value = 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "has_emotionally_aggressive_comment",
+      "dtype": "binary",
+      "definition": "1 if any OTHER-user comment in OC_comments shows emotional aggression toward the OP or their view.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. Judge each comment: 1 if it contains emotionally charged hostility (insults, anger, contempt, personal attacks); else 0. Row value = 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "logical_vs_aggressive_comment_group",
+      "dtype": "binary",
+      "definition": "1 if the row has a measured-logical comment and no emotionally aggressive comment (comparator: aggressive and no logical).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "From the two prompt features: 1 if has_measured_logical_comment==1 and has_emotionally_aggressive_comment==0; 0 if has_measured_logical_comment==0 and has_emotionally_aggressive_comment==1; otherwise missing (NaN)."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "named real-world analogies",
+      "specific historical or scientific examples",
+      "abstract logical rebuttals",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Concrete named analogical reasoning versus abstract logical rebuttal in counter-arguments, and persuasion (view change)",
+    "secondary_constructs": [
+      "abstract logical rebuttal as comparator",
+      "view change (delta)"
+    ],
+    "domain": "Reddit r/ChangeMyView counter-arguments",
+    "queries": [
+      "analogical reasoning concrete examples persuasion view change online debate",
+      "named historical analogy versus abstract logical argument persuasiveness",
+      "ChangeMyView counter-argument analogies examples opinion change",
+      "exemplars illustrative case evidence versus abstract reasoning attitude change",
+      "named analogies abstract rebuttals persuasion"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_named_analogy_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's comment in OC_comments uses a named, real-world analogy or specific historical/scientific example to rebut the OP.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments list; read each comment. Per comment, mark 1 if it makes its counter-point via a named, real-world analogy/example (specific named event, person, case, or scientific finding/system used as analogy or illustration). Generic hypotheticals or unnamed analogies = 0. Output 1 if any comment is marked 1, else 0."
+    },
+    {
+      "name": "has_abstract_logical_rebuttal_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments rebuts the OP with abstract logical reasoning and no named real-world analogy or example.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; per comment, mark 1 if it rebuts via abstract logic/principles/definitions/inference without any named real-world analogy or specific example. Output 1 if any comment qualifies, else 0. Evaluated separately from named-analogy feature (both can be 1 or 0)."
+    }
+  ]
+}

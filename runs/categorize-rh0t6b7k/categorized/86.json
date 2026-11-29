@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "post creation timestamp",
+      "later in the dataset period",
+      "likelihood of view change"
+    ],
+    "theoretical_construct": "Temporal position of post creation within the dataset period (time trend) and view change",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "temporal trends in persuasion success online debate view change",
+      "time period effects on opinion change likelihood in Reddit ChangeMyView",
+      "ChangeMyView post date and delta award probability",
+      "platform temporal drift cohort effects online persuasion outcomes",
+      "post timing and view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "post_created_relative_time",
+      "dtype": "numeric",
+      "definition": "Position of the post's creation time within the dataset period, scaled 0 (earliest) to 1 (latest).",
+      "source_columns": [
+        "post_created_utc"
+      ],
+      "kind": "code",
+      "spec": "t=pd.to_numeric(df.post_created_utc); (t-t.min())/(t.max()-t.min()); 0 if max==min. Min/max computed over the supplied rows."
+    }
+  ]
+}

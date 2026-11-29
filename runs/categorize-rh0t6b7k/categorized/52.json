@@ -1,0 +1,50 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "explicit refutation of specific examples or anecdotes given by the OP",
+      "arguments addressing the main premise directly",
+      "view change"
+    ],
+    "theoretical_construct": "Rebuttal target: refuting OP's specific examples/anecdotes versus addressing the main premise, in relation to view change",
+    "secondary_constructs": [
+      "specific examples or anecdotes",
+      "main premise",
+      "explicit refutation"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "rebuttal of examples and anecdotes versus premise challenge persuasion view change",
+      "counter-argument targeting evidence versus central claim attitude change online debate",
+      "ChangeMyView counter-arguments refuting original poster anecdotes delta",
+      "refutation strategies, direct vs. indirect rebuttal, argument targeting, persuasion in online forums",
+      "refuting anecdotes versus premise view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "refutes_op_example_or_anecdote",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment explicitly refutes a specific example or anecdote given by the OP in argument/title.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; read OP title+argument for the OP's own examples/anecdotes (exclude quoted third-party text and marked edits/updates). Judge each comment: does it explicitly dispute, rebut, or discredit a specific example/anecdote the OP gave? Output 1 if any comment does, else 0. Do not count generic disagreement."
+    },
+    {
+      "name": "addresses_main_premise_directly",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment directly addresses the OP's main premise/central claim (rather than a specific example).",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; read title+argument to identify the OP's central claim. Judge each comment: does it argue directly against or about the central premise/general claim, not targeting a specific example or anecdote? Output 1 if any comment does, else 0. Independent of the refutation feature; both may be 1."
+    }
+  ]
+}

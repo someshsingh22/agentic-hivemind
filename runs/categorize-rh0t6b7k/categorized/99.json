@@ -1,0 +1,43 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments with specific numerical data or statistics",
+      "counter-arguments relying on general assertions",
+      "original-poster view change"
+    ],
+    "theoretical_construct": "Quantitative (statistical) evidence specificity in counter-arguments",
+    "secondary_constructs": [
+      "general assertion-based counter-arguments (comparator)"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "statistical evidence in counter-arguments and persuasion attitude change",
+      "numerical data versus general assertions persuasive effectiveness online debate",
+      "ChangeMyView counter-arguments statistics original poster view change",
+      "quantitative evidence, evidence specificity, narrative versus statistical evidence persuasion",
+      "statistics counter-arguments view change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_comment_specific_numerical_evidence",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment uses specific numerical data or statistics as support, else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (other users' comments). For each comment, judge whether it cites specific numerical data/statistics (e.g., concrete figures, percentages, study results) used as support for its argument; incidental numbers (list numbering, dates, names, hypothetical round numbers) do not count. Output 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "any_comment_general_assertion_only",
+      "dtype": "binary",
+      "definition": "1 if counter-arguments rely only on general assertions with no specific numerical data (comparator), else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Output 1 if the comments make argumentative claims supported only by general, non-numerical assertions/reasoning (no specific numerical data or statistics in any comment); output 0 if any comment has specific numerical data or if there are no substantive counter-arguments."
+    }
+  ]
+}

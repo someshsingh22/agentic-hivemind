@@ -1,0 +1,35 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "specific real-world examples cited",
+      "lacking such citations",
+      "original poster view change"
+    ],
+    "theoretical_construct": "Use of concrete real-world examples (exemplification/evidence) in counter-arguments",
+    "secondary_constructs": [
+      "counter-argument content",
+      "original poster view change"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concrete examples in counter-arguments and persuasion outcome",
+      "exemplar evidence effect on attitude change in online debate",
+      "r/ChangeMyView counter-arguments specific examples original poster view change",
+      "anecdotal vs. statistical evidence persuasion online argumentation",
+      "counter-argument examples and view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_counterarg_specific_real_world_example",
+      "dtype": "binary",
+      "definition": "Whether at least one OTHER user's comment in OC_comments cites a specific real-world example in support of its counter-argument.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. Read each comment. A comment qualifies if it supports its counter-argument with a specific, concrete real-world example (named event, person, place, case, study, statistic tied to a particular instance, or specific personal real experience). Generic hypotheticals, vague claims ('many people'), or abstract reasoning do not count. Output 1 if any comment qualifies, else 0 (comparator: no comment has such examples). Do not use delta or conversation."
+    }
+  ]
+}

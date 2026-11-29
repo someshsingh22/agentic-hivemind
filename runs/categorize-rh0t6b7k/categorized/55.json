@@ -1,0 +1,38 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "explicit validation of OP's emotional experience",
+      "validation precedes logical rebuttal",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Emotional validation before rebuttal in counter-arguments (sequencing of validation then logical rebuttal)",
+    "secondary_constructs": [
+      "logical rebuttal",
+      "original poster's emotional experience",
+      "view change"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "emotional validation in counter-arguments and persuasion outcomes",
+      "validation before rebuttal sequencing and attitude change in online debate",
+      "r/ChangeMyView counter-arguments empathy validation original poster view change",
+      "empathic acknowledgment, face-saving, and persuasion in online argumentation",
+      "emotional validation rebuttal view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_validation_before_rebuttal_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment explicitly validates the OP's emotional experience before giving a logical rebuttal within that same comment.",
+      "source_columns": [
+        "argument",
+        "title",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (comments by other users). Read the OP's title and argument only to identify the emotional experience the OP expresses. For each comment, judge jointly: (a) it explicitly acknowledges or validates the OP's feelings/emotional experience (e.g., 'it's understandable you feel...'), not mere politeness or agreement with the view; (b) it also contains a logical rebuttal of the OP's view; (c) the validation appears before the rebuttal. Output 1 if any comment meets all three, else 0. Output 0 if OC_comments is empty. Do not use delta or delta-award language."
+    }
+  ]
+}

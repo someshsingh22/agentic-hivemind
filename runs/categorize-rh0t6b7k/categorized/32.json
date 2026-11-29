@@ -1,0 +1,38 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "redrafting strategy",
+      "rewriting the OP's viewpoint from a nuanced perspective",
+      "before refutation",
+      "view change"
+    ],
+    "theoretical_construct": "Reframing/restating the opponent's position (steelmanning-style rephrasing) in counter-arguments",
+    "secondary_constructs": [
+      "nuanced perspective",
+      "refutation"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "steelmanning restating opponent position counter-argument persuasion view change",
+      "rephrasing original poster's argument before rebuttal online debate attitude change",
+      "ChangeMyView counter-arguments reframing OP viewpoint and opinion change",
+      "rapoport rules charitable interpretation reformulation argumentation persuasion",
+      "redrafting nuanced rewrite before refutation view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_comment_nuanced_redraft_before_refutation",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment first rewrites the OP's viewpoint in a more nuanced form and then refutes it.",
+      "source_columns": [
+        "argument",
+        "title",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. For each comment, compare with title+argument. Comment qualifies only if it jointly (a) restates/rewrites the OP's view in a more nuanced or refined form than the OP stated, and (b) afterwards argues against it (the rewrite precedes the refutation). Plain quoting, verbatim summary, or a rebuttal without a rewrite does not count. Output 1 if any comment qualifies, else 0."
+    }
+  ]
+}

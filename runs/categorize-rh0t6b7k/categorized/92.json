@@ -1,0 +1,55 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "concrete external factual analogies",
+      "abstract logical refutation",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Concrete analogical evidence versus abstract logical refutation in counter-arguments",
+    "secondary_constructs": [
+      "analogy use",
+      "logical refutation style"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "analogical reasoning concrete examples persuasion attitude change online debate",
+      "concrete analogies versus abstract logical refutation view change",
+      "r/ChangeMyView counter-argument style and original poster delta",
+      "argument by analogy, exemplars, and rational argumentation in persuasion",
+      "factual analogies counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_concrete_external_analogy",
+      "dtype": "binary",
+      "definition": "Whether at least one OC_comments comment introduces a concrete, external factual analogy or comparison case.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (other users' comments). Output 1 if any single comment compares the OP's issue to a specific real-world, factual case/example from outside the OP's post (e.g. a named event, real situation, concrete parallel) used as an analogy; else 0. Hypothetical or purely abstract reasoning does not count."
+    },
+    {
+      "name": "has_abstract_logical_refutation",
+      "dtype": "binary",
+      "definition": "Whether at least one OC_comments comment refutes the OP using abstract logical reasoning.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Output 1 if any comment rebuts the OP via abstract logic (inconsistency, definitions, premises, inference flaws) without relying on concrete external examples; else 0."
+    },
+    {
+      "name": "analogy_vs_logic_only_group",
+      "dtype": "binary",
+      "definition": "1 if counter-arguments include a concrete external factual analogy; 0 if they rely solely on abstract logical refutation.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "From features: if has_concrete_external_analogy==1 -> 1; elif has_abstract_logical_refutation==1 and has_concrete_external_analogy==0 -> 0; else missing (NaN, neither type)."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counterargument",
+      "specific empirical evidence",
+      "original poster awarding a delta"
+    ],
+    "theoretical_construct": "Use of specific empirical evidence in counter-arguments (evidence-based persuasion)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView",
+    "queries": [
+      "empirical evidence in counterarguments and persuasion success",
+      "evidence-based argumentation effect on opinion change online debate",
+      "ChangeMyView counterargument evidence delta awarded original poster",
+      "argument quality, factual support, and persuasion in online deliberation",
+      "specific evidence counterargument delta ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_counterarg_specific_empirical_evidence",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) contains specific empirical evidence, else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment separately. A comment counts if it presents specific, checkable empirical evidence in support of its argument: named studies, datasets, statistics/figures, documented historical cases or events, or cited sources with concrete findings. Does not count: vague appeals ('studies show', 'everyone knows'), personal opinion, hypotheticals, logic-only reasoning, or generic anecdotes without concrete specifics. Output 1 if any comment counts, else 0 (0 also for empty list). Do not use conversation or delta-related announcements."
+    }
+  ]
+}

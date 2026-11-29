@@ -1,0 +1,37 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "explicit contrast with the original poster's view",
+      "relatable real-world personal experience",
+      "view change"
+    ],
+    "theoretical_construct": "Personal-experience (anecdotal) counter-arguments that explicitly contrast the OP's view, as a persuasion strategy",
+    "secondary_constructs": [
+      "explicit contrast with OP's view",
+      "relatability of the experience"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "anecdotal personal experience counter-arguments persuasion view change online debate",
+      "narrative evidence versus statistical evidence attitude change online discussion",
+      "ChangeMyView personal experience counterargument delta persuasion",
+      "storytelling self-disclosure contrast opposing view persuasion Reddit",
+      "personal experience counterargument view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_personal_experience_contrast",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment explicitly contrasts the OP's view with a relatable real-world personal experience of the commenter or someone they know.",
+      "source_columns": [
+        "argument",
+        "title",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (other users' comments). Read title+argument for the OP's view. For each comment judge jointly: (a) it describes a real-world personal experience (first-hand or of someone close), not hypothetical or only a cited study; (b) the experience is relatable (ordinary, plausibly applicable to the OP's situation); (c) the comment explicitly sets it against/contrasts it with the OP's stated view. Output 1 if any single comment meets all three, else 0. Do not use conversation or delta; ignore OP replies."
+    }
+  ]
+}

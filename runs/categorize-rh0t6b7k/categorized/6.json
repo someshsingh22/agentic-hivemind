@@ -1,0 +1,32 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument",
+      "number of counter-argument responses",
+      "fewer vs more",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Volume of counter-argument responses (engagement) and OP view change",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "number of counterarguments and opinion change in online persuasion",
+      "relationship between volume of rebuttal comments and persuasion success",
+      "r/ChangeMyView number of replies and original poster delta",
+      "counter-argument exposure, attitude change, online debate engagement",
+      "counterarguments count view change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_comment_count",
+      "dtype": "numeric",
+      "definition": "Number of counter-argument comments by other users in the OC_comments list for the discussion row.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "import json; lst=json.loads(OC_comments) if valid JSON list else []; value=len(lst). Counts comments, not distinct commenters; unparseable/missing -> 0."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument text",
+      "specific counter-question markers",
+      "view change (delta)"
+    ],
+    "theoretical_construct": "Presence of counter-question markers in the OP's argument (rhetorical/questioning style) as a correlate of view change",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "questioning language in original post and persuasion success online debate",
+      "interrogative markers in argument and opinion change probability",
+      "ChangeMyView original poster questions and view change delta",
+      "rhetorical questions, counter-questions and attitude change in online discussions",
+      "counter-question markers view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_counter_question_marker",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text contains a counter-question marker, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, comments, or conversation); ignore text in marked edits/updates and quoted text attributed to others. Output 1 if the OP's own text contains a question that challenges or anticipates an opposing view (e.g., 'But what about X?', 'Why wouldn't...?', 'How can anyone claim...?', 'Isn't it true that...?'), else 0. Plain information-seeking questions or a bare '?' without counter/challenge function count as 0."
+    }
+  ]
+}

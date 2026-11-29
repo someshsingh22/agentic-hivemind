@@ -1,0 +1,44 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments contain concrete real-world examples",
+      "counter-arguments relying solely on abstract logic",
+      "original-poster view change rate"
+    ],
+    "theoretical_construct": "Concreteness of counter-argument evidence (exemplification vs abstract reasoning) and persuasion",
+    "secondary_constructs": [
+      "abstract logical reasoning",
+      "original-poster view change"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concrete examples versus abstract reasoning persuasion opinion change",
+      "exemplification effect on attitude change in online argumentation",
+      "r/ChangeMyView counter-argument examples original poster view change",
+      "anecdotal evidence illustrative examples vs logical arguments persuasion online debate",
+      "concrete examples abstract logic view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_concrete_example_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments contains a concrete real-world example (specific case, event, person, data instance, or personal experience) used to counter the OP's view.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list; read each comment. Output 1 if any comment uses a specific, real-world example (named/identifiable event, case, person, statistic instance, or concrete real situation) as part of its counter-argument; hypothetical or generic illustrations do not count. Else 0."
+    },
+    {
+      "name": "relies_solely_on_abstract_logic",
+      "dtype": "binary",
+      "definition": "1 if the counter-arguments in OC_comments rely only on abstract reasoning with no concrete real-world examples in any comment.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; read all comments. Output 1 if at least one comment makes a substantive argument and none contains a concrete real-world example (arguments are general principles, definitions, or logical reasoning only). Output 0 if any comment has a concrete real-world example or if no comment makes a substantive argument."
+    }
+  ]
+}

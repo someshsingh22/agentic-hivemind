@@ -1,0 +1,46 @@
+{
+  "constructs": {
+    "surface_features": [
+      "single counterargument",
+      "highly-rated counterargument",
+      "attribution replies",
+      "original poster replies"
+    ],
+    "theoretical_construct": "Effect of a single highly-rated counterargument on OP attribution-reply frequency",
+    "secondary_constructs": [
+      "counterargument count",
+      "counterargument rating",
+      "OP attribution replies"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "highly rated counterargument original poster attribution replies online debate",
+      "single dominant counterargument effect on poster response behavior",
+      "ChangeMyView original poster replies crediting counterarguments",
+      "upvoted counterargument acknowledgment attribution persuasion online forums",
+      "single counterargument OP attribution replies"
+    ]
+  },
+  "features": [
+    {
+      "name": "single_counterargument_post",
+      "dtype": "binary",
+      "definition": "1 if OC_comments contains exactly one counter-argument comment.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "import json; n=len(json.loads(OC_comments)); feature = int(n==1)."
+    },
+    {
+      "name": "op_attribution_reply_count",
+      "dtype": "numeric",
+      "definition": "Count of OP replies in conversation that attribute credit/source to another user's comment.",
+      "source_columns": [
+        "conversation"
+      ],
+      "kind": "prompt",
+      "spec": "Read only OP-authored turns in conversation; count replies where OP explicitly attributes an idea, point, or change to another commenter's contribution (e.g., crediting or acknowledging them as the source). Exclude delta/view-change announcement wording used only as outcome. Output a non-negative integer; if OP turns cannot be identified, output 0 and note limitation."
+    }
+  ]
+}

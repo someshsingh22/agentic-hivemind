@@ -1,0 +1,30 @@
+{
+  "constructs": {
+    "surface_features": [
+      "multi-turn reply interactions in conversation text",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Multi-turn conversational back-and-forth (interaction depth) as a correlate of OP view change",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "multi-turn interaction and persuasion success in online debate",
+      "conversation back-and-forth exchange and opinion change in r/ChangeMyView",
+      "Reddit ChangeMyView discussion thread structure and original poster delta",
+      "interactional depth, reply chains, dialogue length and attitude change online",
+      "multi-turn replies and view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_multi_turn_reply_interaction",
+      "dtype": "binary",
+      "definition": "1 if the conversation text contains a back-and-forth exchange where the same speaker speaks again after another speaker's turn.",
+      "source_columns": [
+        "conversation"
+      ],
+      "kind": "code",
+      "spec": "Split conversation into turns using regex r'(?m)^\\[([^\\]]+)\\]:' to get speaker labels in order. Collapse consecutive identical speakers. Return 1 if any speaker label occurs at least twice in the collapsed sequence (i.e., pattern A,B,A), else 0 (also 0 if no turns parsed). Do not use delta or any view-change announcements as criteria. Limitation: OP identity is not supplied, and turn order/chronology is as formatted."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "concrete personal labor-process details",
+      "abstract normative principles",
+      "view-change rates"
+    ],
+    "theoretical_construct": "Concrete personal experiential detail versus abstract normative argument in counter-arguments",
+    "secondary_constructs": [
+      "labor-process details",
+      "abstract normative principles"
+    ],
+    "domain": "Online persuasion discussions (Reddit r/ChangeMyView style); labor topics",
+    "queries": [
+      "concrete personal experience versus abstract principle counter-arguments and attitude change",
+      "personal narrative evidence versus normative argument persuasion view change",
+      "online debate labor work experience counter-arguments opinion change",
+      "anecdotal evidence, exemplification, and abstract moral reasoning in persuasion",
+      "personal work details persuasion view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "concrete_personal_labor_detail_present",
+      "dtype": "binary",
+      "definition": "At least one OC_comments comment introduces concrete, first-hand/personal details of a labor process (how work is actually done).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. Read each comment (other users' text only). Output 1 if any comment contains concrete, specific details of a labor/work process drawn from a person's own or a specific named person's experience (e.g., tasks, shifts, procedures, conditions they performed or witnessed). Output 0 otherwise. Generic claims about work, hypotheticals, or quotations of others as background do not count."
+    },
+    {
+      "name": "relies_solely_on_abstract_normative_principles",
+      "dtype": "binary",
+      "definition": "Counter-arguments in OC_comments rely only on abstract normative principles, with no concrete personal labor-process details.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Output 1 if the comments make their case only through abstract normative/moral/principled claims (rights, fairness, ought statements) and none contains concrete personal labor-process details or other concrete personal specifics. Output 0 otherwise (including if concrete personal labor details are present or comments use other kinds of argument such as empirical statistics)."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "explicit engagement with specific examples or premises",
+      "examples/premises cited in original argument text",
+      "view change"
+    ],
+    "theoretical_construct": "Specific, content-engaged rebuttal (responsiveness of counter-arguments to the original argument's examples/premises)",
+    "secondary_constructs": [
+      "original argument's cited examples or premises",
+      "counter-argument explicitness"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "argument responsiveness engagement with premises persuasion attitude change",
+      "direct rebuttal of specific evidence and premises and opinion change online debate",
+      "ChangeMyView counter-arguments address original poster's examples view change",
+      "point-by-point refutation versus generic counterargument persuasion",
+      "counter-argument engagement premises view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "comment_engages_op_examples_or_premises",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment explicitly engages a specific example or premise stated in the OP's argument, else 0.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (list of other users' comments). Read argument (OP's initial text; ignore marked post-discussion edits/updates). Judge each comment: does it explicitly refer to, quote, or directly address a specific example, evidence item, or stated premise from argument (not merely the general topic or conclusion, nor generic disagreement)? Output 1 if any comment does, else 0. Do not use delta or delta-award language."
+    }
+  ]
+}

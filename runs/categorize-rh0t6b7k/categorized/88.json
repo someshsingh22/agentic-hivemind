@@ -1,0 +1,35 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "direct quotations from the original post",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Quoting the original post in counter-arguments (direct textual engagement with the OP's words)",
+    "secondary_constructs": [
+      "counter-argument engagement with OP's claims"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "quotation of original post in counter-arguments and persuasion view change",
+      "direct quoting engagement with interlocutor's argument and attitude change online debate",
+      "r/ChangeMyView reply quoting original poster delta probability",
+      "quote-reply, selective quotation, conversational uptake in online persuasion",
+      "quoting original post counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_quotes_op_text",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment contains a direct quotation of wording from the OP's title or argument, else 0.",
+      "source_columns": [
+        "OC_comments",
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list (other users' comments). For each comment, judge whether it directly quotes OP wording from title or argument (verbatim or near-verbatim excerpt, e.g. in quote marks or '>' blockquote, attributed to the OP's post). Quotation marks alone are insufficient if the quoted text is not from the OP's post (e.g. external source or another commenter). Output 1 if any comment does, else 0. Do not use conversation or delta."
+    }
+  ]
+}

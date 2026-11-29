@@ -1,0 +1,35 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original poster's argument text",
+      "explicit request for audience restraint",
+      "explicit request for karma building (upvotes)",
+      "original poster changing their view (delta)"
+    ],
+    "theoretical_construct": "Explicit meta-requests to the audience about voting/behavior norms in the OP's argument, and their association with view change",
+    "secondary_constructs": [
+      "audience restraint request",
+      "karma/upvote solicitation"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "meta-discussion requests for audience restraint and upvote solicitation in online debate persuasion outcomes",
+      "explicit voting solicitation karma appeals and opinion change in Reddit ChangeMyView",
+      "ChangeMyView original poster argument requests to commenters and probability of view change",
+      "audience-directed norm appeals, karma farming, and persuadability in online forums",
+      "karma requests restraint opinion change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_requests_audience_restraint_or_karma",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text explicitly asks readers to show restraint (e.g., be civil, not downvote, not pile on) or to build/give karma (e.g., upvote), else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only argument (OP's own assertions; ignore quoted others' text and marked edits/updates such as 'EDIT:'). Output 1 if the OP explicitly asks the audience to refrain from some behavior (downvoting, hostility, piling on, rule-breaking, etc.) or explicitly asks for/solicits upvotes or karma. Output 0 otherwise, including mere topic content, general view statements, or implicit tone. Do not use title, comments, or delta."
+    }
+  ]
+}

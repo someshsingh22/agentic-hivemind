@@ -1,0 +1,44 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments with specific empirical evidence",
+      "counter-arguments with only logical refutations",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Evidence-based versus purely logical counter-argument type and persuasion (view change)",
+    "secondary_constructs": [
+      "specific empirical evidence",
+      "logical refutation"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "empirical evidence versus logical argument persuasion view change online debate",
+      "effect of evidence-based counterarguments on opinion change in r/ChangeMyView",
+      "Reddit ChangeMyView counter-argument type original poster delta",
+      "argument quality, evidence use, and persuasion in online deliberation",
+      "empirical evidence logical refutation persuasion"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_specific_empirical_evidence",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's comment in OC_comments presents specific empirical evidence against the OP's view.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (comments by others). Read each comment. Specific empirical evidence = concrete data, statistics, named studies, documented facts/cases, or cited sources used to counter the OP. Output 1 if any comment contains it, else 0. Generic assertions or reasoning alone do not count."
+    },
+    {
+      "name": "has_only_logical_refutation",
+      "dtype": "binary",
+      "definition": "1 if the counter-arguments contain logical refutation but no specific empirical evidence in any comment.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Output 1 if at least one comment refutes the OP via reasoning (e.g. pointing out contradictions, fallacies, flawed inference, counter-logic) AND no comment contains specific empirical evidence (has_specific_empirical_evidence=0). Otherwise 0 (including when neither is present)."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument text",
+      "explicit polite apology phrases",
+      "view change (delta)",
+      "comparison with arguments lacking such phrases"
+    ],
+    "theoretical_construct": "Politeness/apology language in the original argument (face-saving apology) and its association with view change",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "apology politeness markers persuasion opinion change online debate",
+      "politeness strategies and likelihood of attitude change in online argumentation",
+      "ChangeMyView original poster apology language view change delta",
+      "linguistic politeness, hedged apologies, and persuasion success in Reddit discussions",
+      "apology phrases argument view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_argument_has_polite_apology",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text contains an explicit polite apology phrase asserted by the OP, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, comments). Output 1 if the OP themself uses an explicit polite apology phrase (e.g. 'sorry', 'I apologize', 'apologies for', 'excuse my', 'pardon') directed at readers or for the post's flaws/length/wording/etc. Exclude apologies inside quotations attributed to others, non-apology uses (e.g. 'sorry state of affairs', 'sorry to hear' as sympathy toward third parties), and marked post-discussion edits/updates. Otherwise 0."
+    }
+  ]
+}

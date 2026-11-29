@@ -1,0 +1,50 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "explicit acknowledgment of the OP's valid point",
+      "acknowledgment precedes introducing a discrepancy",
+      "pure refutation as comparator",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Validating (concession-first) counter-argument style versus pure refutation, as it relates to OP view change",
+    "secondary_constructs": [
+      "pure refutation comparator",
+      "acknowledgment before disagreement ordering"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "acknowledgment of opponent's valid point counter-argument persuasion attitude change",
+      "concession before disagreement validation face-saving argumentation view change",
+      "r/ChangeMyView counter-argument politeness concession delta persuasion",
+      "two-sided refutation, refutational message, acknowledging agreement before rebuttal online debate",
+      "acknowledging valid point before refutation view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_acknowledge_then_discrepancy_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment first explicitly acknowledges the OP's underlying valid point and then introduces a disagreement or discrepancy.",
+      "source_columns": [
+        "argument",
+        "title",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON; read title+argument for the OP's point. Judge each comment individually. Output 1 if any single comment (a) explicitly says or clearly states that some underlying point of the OP is valid/reasonable/correct, and (b) AFTER that introduces a discrepancy, counterexample, or disagreement. Mere politeness, greetings, or restating the OP without endorsing it do not count. Else 0."
+    },
+    {
+      "name": "has_pure_refutation_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment refutes or challenges the OP's view without any explicit acknowledgment of the OP's valid point.",
+      "source_columns": [
+        "argument",
+        "title",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON; judge each comment individually. Output 1 if any comment challenges/refutes the OP's view and contains no explicit acknowledgment that any part of the OP's point is valid. Else 0. Computed independently of the acknowledge-then-discrepancy feature, so both can be 1 in the same row."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument wording",
+      "hedging or qualifying language",
+      "absolute declarative statements",
+      "view change"
+    ],
+    "theoretical_construct": "Epistemic certainty in the original poster's language (hedging vs. absolute assertion)",
+    "secondary_constructs": [
+      "hedging/qualifying language",
+      "absolute declarative statements"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "hedging language certainty persuasion opinion change online debate",
+      "epistemic modality tentative versus assertive language and attitude change",
+      "ChangeMyView original post hedging view change delta",
+      "linguistic certainty, uncertainty markers, and persuadability in argumentation",
+      "hedging absolute statements view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_hedging_present",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument text uses hedging or qualifying language in its own assertions.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read argument only (not title, OC_comments, or conversation). Exclude quoted text attributed to others and marked post-discussion edits/updates. Output 1 if the OP's own assertions include hedging or qualifying language (e.g., tentative modality, probability/approximation, 'I think', 'in some cases', 'generally', 'might') that softens claims; else 0."
+    },
+    {
+      "name": "op_absolute_declarative_dominant",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument is primarily absolute declarative statements without hedging or qualification.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read argument only; exclude attributed quotations and marked edits. Output 1 if the OP's main claims are stated as unqualified, absolute declaratives (e.g., 'always', 'never', 'obviously', flat assertions) with no meaningful hedging; else 0. Judge independently of op_hedging_present, so a text can be 0 on both (mixed/neutral)."
+    }
+  ]
+}

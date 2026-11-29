@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments referencing specific named external programs or locations",
+      "abstract logical refutation only",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Concrete named-reference specificity versus purely abstract logical refutation in counter-arguments",
+    "secondary_constructs": [
+      "named external programs",
+      "named locations",
+      "abstract logical refutation"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concrete specificity in counter-arguments and persuasion in online debate",
+      "named examples versus abstract reasoning attitude change",
+      "ChangeMyView counter-arguments named programs locations view change",
+      "evidence specificity, exemplars, and logical argument persuasion online forums",
+      "named references abstract refutation view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "cc_names_external_program_or_location",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments references a specific, named external program or location as part of its counter-argument.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list; read each comment (other users only). Output 1 if any comment explicitly names a specific external program (e.g. a named government/social/educational program, initiative, software program) or a specific named location (e.g. a named country, city, institution site) and uses it in the counter-argument. Generic unnamed references (\"some countries\", \"a program\") do not count. Else 0."
+    },
+    {
+      "name": "cc_only_abstract_logical_refutation",
+      "dtype": "binary",
+      "definition": "1 if the counter-arguments rely only on abstract logical refutation with no named external program or location.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; read all comments. Output 1 if comments argue by abstract reasoning/logic (e.g. pointing out flaws, inconsistencies, hypotheticals, principles) AND none names a specific external program or location. Output 0 if any comment names a specific program or location, or if the comments contain no logical refutation at all (e.g. empty or purely off-topic/emotional)."
+    }
+  ]
+}

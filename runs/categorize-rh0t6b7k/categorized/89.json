@@ -1,0 +1,48 @@
+{
+  "constructs": {
+    "surface_features": [
+      "ChangeMyView posters",
+      "substantive counterarguments",
+      "only supportive comments",
+      "view modification"
+    ],
+    "theoretical_construct": "Effect of counterargument substantiveness (versus mere support) on persuasion / attitude change",
+    "secondary_constructs": [
+      "substantive counterarguments",
+      "supportive-only comments",
+      "view modification (delta)"
+    ],
+    "domain": "Reddit r/ChangeMyView",
+    "queries": [
+      "counterargument substantive engagement attitude change online debate",
+      "persuasion effect of opposing arguments versus supportive responses on view change",
+      "ChangeMyView original poster view change counterarguments supportive comments",
+      "disagreement versus agreement feedback opinion change Reddit deliberation",
+      "substantive counterarguments supportive comments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_substantive_counterargument",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments gives a substantive argument opposing the OP's view.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list). Read each comment against the OP argument. Substantive counterargument = comment disputes the OP's view with reasons, evidence, or reasoning (not mere disagreement/insult/question). Output 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "only_supportive_comments",
+      "dtype": "binary",
+      "definition": "1 if every comment in OC_comments only expresses support/agreement with the OP and none is a substantive counterargument.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Judge each comment: supportive = agrees with/endorses the OP's view without opposing it. Output 1 if all comments are supportive and none offers a substantive counterargument; else 0. Empty list -> 0."
+    }
+  ]
+}

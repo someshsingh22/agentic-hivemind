@@ -1,0 +1,34 @@
+{
+  "constructs": {
+    "surface_features": [
+      "post score below the median",
+      "higher-scored posts",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Post score (observed community reception) as a correlate of OP view change",
+    "secondary_constructs": [
+      "median split of post score",
+      "original poster view change (delta)"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "post score community feedback and original poster view change in online persuasion",
+      "association between upvote score and persuasion success on Reddit ChangeMyView",
+      "ChangeMyView Reddit post popularity and probability of delta awarded",
+      "social endorsement, votes, and opinion change in online debate forums",
+      "post score view change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "post_score_below_median",
+      "dtype": "binary",
+      "definition": "1 if the original post's post_score is below the median post_score across rows, else 0 (higher-scored comparator).",
+      "source_columns": [
+        "post_score"
+      ],
+      "kind": "code",
+      "spec": "m = df['post_score'].median(); feature = (df['post_score'] < m).astype(int); rows with missing post_score -> missing. Posts at or above the median are 0 (comparator). Median computed over the supplied rows."
+    }
+  ]
+}

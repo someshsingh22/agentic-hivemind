@@ -1,0 +1,35 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "lexical density",
+      "original poster changing their view",
+      "discussion-level association"
+    ],
+    "theoretical_construct": "Lexical density of counter-arguments (linguistic complexity/information content) and its association with OP view change",
+    "secondary_constructs": [
+      "counter-argument text from other users",
+      "OP view change (delta)"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "lexical density of counter-arguments and persuasion success",
+      "linguistic complexity of replies and opinion change in online debate",
+      "r/ChangeMyView counter-argument language features and original poster view change",
+      "lexical richness information density persuasion argument text attitude change",
+      "counter-argument lexical density view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_mean_lexical_density",
+      "dtype": "numeric",
+      "definition": "Mean across OC_comments of each comment's lexical density (content words / total words).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "Parse OC_comments JSON list. For each comment: lowercase, tokenize on regex [a-z']+, count tokens not in a fixed English stopword list (e.g. NLTK stopwords) as content words; density = content/total tokens (skip comments with 0 tokens). Row value = mean of comment densities; NaN if no comments. Function-word-list proxy for lexical density (not POS-based)."
+    }
+  ]
+}

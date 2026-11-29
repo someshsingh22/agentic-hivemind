@@ -1,0 +1,44 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "concrete real-world examples",
+      "abstract reasoning",
+      "view change"
+    ],
+    "theoretical_construct": "Concreteness of counter-argument evidence (exemplification vs abstract reasoning) and persuasion",
+    "secondary_constructs": [
+      "abstract reasoning as comparator"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concrete examples versus abstract reasoning in persuasion and attitude change",
+      "exemplification effect counter-arguments opinion change online debate",
+      "ChangeMyView counter-arguments real-world examples view change delta",
+      "illustrative evidence anecdotal vs abstract argument persuasiveness online forums",
+      "concrete examples counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "concrete_example_comment_present",
+      "dtype": "binary",
+      "definition": "Whether at least one OTHER user's comment in OC_comments gives a concrete real-world example (specific case, event, named instance, or data point) as support.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments list. Read each comment; it counts if it uses a specific real-world example (named event, person, case, concrete situation, or specific statistic) to support its counter-argument. Hypotheticals and generic claims do not count. Output 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "primarily_abstract_reasoning",
+      "dtype": "binary",
+      "definition": "Whether the counter-arguments in OC_comments rely primarily on abstract/general reasoning rather than concrete real-world examples.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Read all OC_comments together. Output 1 if most counter-argument content is abstract logic, principles, or generalizations with no substantial concrete real-world examples; output 0 if concrete real-world examples are substantial or predominant. Judge independently of concrete_example_comment_present as an overall emphasis judgment."
+    }
+  ]
+}

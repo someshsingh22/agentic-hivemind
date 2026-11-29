@@ -1,0 +1,41 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument longer than 100 words",
+      "shorter arguments (100 words or fewer)",
+      "likelihood of view change"
+    ],
+    "theoretical_construct": "Original argument length (over 100 words vs. shorter) and likelihood of view change",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "argument length persuasion view change online debate",
+      "post length and likelihood of opinion change in ChangeMyView",
+      "Reddit ChangeMyView original post word count delta persuasion success",
+      "message length elaboration persuasion attitude change online forums",
+      "long vs short argument persuasion change"
+    ]
+  },
+  "features": [
+    {
+      "name": "argument_word_count",
+      "dtype": "numeric",
+      "definition": "Number of whitespace-delimited words in the OP's argument body.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "code",
+      "spec": "len(str(argument).split()); treat missing as 0. Title and comments excluded."
+    },
+    {
+      "name": "argument_exceeds_100_words",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument has more than 100 words, 0 if 100 or fewer.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "code",
+      "spec": "1 if len(str(argument).split()) > 100 else 0; missing argument -> 0 words -> 0."
+    }
+  ]
+}

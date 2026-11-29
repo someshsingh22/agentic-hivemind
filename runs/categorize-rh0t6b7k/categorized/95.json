@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "log-transformed length measure (log_length)",
+      "discussion-level observation",
+      "original poster changes their view (delta)"
+    ],
+    "theoretical_construct": "Discussion length (supplied log-transformed) as a correlate of OP view change",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "discussion length and persuasion success in online debate",
+      "log-transformed text length association with opinion change probability",
+      "r/ChangeMyView original poster view change delta length",
+      "argument length, engagement volume, and attitude change in online forums",
+      "length predicts view change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "log_length_supplied",
+      "dtype": "numeric",
+      "definition": "Supplied log-transformed length value for the discussion record, used as given.",
+      "source_columns": [
+        "log_length"
+      ],
+      "kind": "code",
+      "spec": "Use pd.to_numeric(df['log_length']) unchanged; no recomputation. Limitation: source text and log base are undocumented, so it is not equated with argument word count. Missing stays missing."
+    }
+  ]
+}

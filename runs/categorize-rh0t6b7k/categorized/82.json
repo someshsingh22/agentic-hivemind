@@ -1,0 +1,41 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "specific, concrete illustrative examples",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Concreteness of illustrative examples in counter-arguments (exemplification as persuasion strategy)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concrete examples in counter-arguments and opinion change",
+      "exemplification persuasion effect on attitude change online debate",
+      "r/ChangeMyView counter-argument examples original poster view change delta",
+      "illustrative examples, anecdotes, concreteness, argument quality and persuasion",
+      "concrete examples counterarguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_comment_uses_concrete_example",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment in OC_comments uses a specific, concrete illustrative example.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of other users' comments). Read each comment. A comment qualifies if it presents a specific, concrete example (named case, particular event, specific scenario with details, or specific numbers/instances) to illustrate or support its point; generic abstract claims or vague hypotheticals ('some people', 'for example things like that') do not count. Output 1 if any comment qualifies, else 0. Do not use delta or conversation."
+    },
+    {
+      "name": "share_comments_with_concrete_example",
+      "dtype": "numeric",
+      "definition": "Proportion of parsed OC_comments that use a specific, concrete illustrative example.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; for each comment, judge 1/0 using the same rubric as any_comment_uses_concrete_example (specific, concrete illustrative example present). Output the number of qualifying comments divided by total comments (0 to 1); 0 if the list is empty."
+    }
+  ]
+}

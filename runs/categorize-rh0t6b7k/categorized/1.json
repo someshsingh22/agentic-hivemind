@@ -1,0 +1,46 @@
+{
+  "constructs": {
+    "surface_features": [
+      "explicit fear of social rejection or isolation",
+      "beliefs stated without emotional self-defense",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Expressed fear of social rejection/isolation (emotional self-defense) in an argument versus plain belief statement, in relation to view change",
+    "secondary_constructs": [
+      "emotional self-defense",
+      "plain belief statement (comparator)"
+    ],
+    "domain": "Reddit r/ChangeMyView arguments by original posters",
+    "queries": [
+      "fear of social rejection expressed in arguments and attitude change",
+      "emotional self-defensiveness and belief updating in online persuasion",
+      "r/ChangeMyView original poster social rejection fear view change delta",
+      "social exclusion threat, defensive reasoning, and resistance to persuasion",
+      "rejection fear argument view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "expresses_fear_of_rejection_or_isolation",
+      "dtype": "binary",
+      "definition": "OP's own title/argument explicitly expresses fear of social rejection, ostracism, or isolation.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument; count only the OP's own assertions, not quoted others or marked post-discussion edits/updates. 1 if the OP explicitly states fear/worry of being rejected, judged, excluded, ostracized, or isolated by others (e.g., for holding the view); else 0. Implicit tone alone = 0."
+    },
+    {
+      "name": "states_beliefs_without_emotional_self_defense",
+      "dtype": "binary",
+      "definition": "OP's title/argument states beliefs plainly with no emotional self-defense such as fear of rejection or isolation.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read OP's own text only (exclude quotes of others and marked edits/updates). 1 if the OP states beliefs/reasons and contains no emotionally defensive language (fear of rejection, isolation, being judged, protecting oneself from social harm); 0 if any such language is present. Define independently of the fear feature by reading for defensiveness; do not merely invert it."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-argument comments",
+      "direct quotes from the original argument",
+      "changed view (delta)",
+      "comparison with discussions lacking such quotations"
+    ],
+    "theoretical_construct": "Quoting the original argument in counter-arguments (direct engagement with the OP's text) and its association with view change",
+    "secondary_constructs": [
+      "counter-argument engagement with OP's claims"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "quotation of original post in counter-arguments and persuasion view change",
+      "direct quoting rebuttal engagement and attitude change online debate",
+      "r/ChangeMyView quoted text in replies and delta awarded",
+      "quote-reply conversational uptake argument engagement persuasion",
+      "quoting original argument changed view ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_oc_comment_quotes_argument",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment directly quotes text from the OP's argument, else 0.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list). Read each comment against the OP's argument (body only, not title). A comment counts if it reproduces a passage of the argument verbatim or near-verbatim and sets it off as a quote (e.g., markdown '>' blockquote or quotation marks) attributed to the OP's argument. Quotation marks alone around other text, quotes of the title only, or quotes from other sources do not count. Output 1 if any comment qualifies, else 0 (including no comments)."
+    }
+  ]
+}

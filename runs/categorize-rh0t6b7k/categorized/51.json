@@ -1,0 +1,33 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments quote specific phrases from the original post",
+      "counter-arguments refute the quoted phrases",
+      "view change (delta)"
+    ],
+    "theoretical_construct": "Explicit quote-and-rebut engagement with the original post's wording in counter-arguments",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "direct quotation and rebuttal of original post in counter-argumentation and persuasion",
+      "point-by-point refutation quoting opponent's statements and attitude change online debate",
+      "ChangeMyView counter-arguments quoting original poster phrases view change",
+      "engagement with opponent's specific claims, targeted rebuttal, and persuasion success in online forums",
+      "quote refutation counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_comment_quotes_and_refutes_op_phrase",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments explicitly quotes a specific phrase from the OP's title/argument and refutes it.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, judge jointly against the OP's title+argument: does it explicitly quote (verbatim or near-verbatim, e.g. in quotation marks or blockquote '>') a specific phrase from the OP's text AND argue against/refute that phrase? Quoting without disagreement, quoting other sources, or general paraphrase does not count. Output 1 if any comment qualifies, else 0."
+    }
+  ]
+}

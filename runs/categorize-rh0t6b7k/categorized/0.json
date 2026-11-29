@@ -1,0 +1,34 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument",
+      "explicit comparison to established scientific norms",
+      "explicit comparison to established historical norms",
+      "view change"
+    ],
+    "theoretical_construct": "Use of explicit comparisons to established scientific or historical norms in the original argument (appeal to scientific/historical precedent)",
+    "secondary_constructs": [
+      "view change (delta)"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "appeals to scientific or historical precedent in argument and persuasion outcomes",
+      "explicit comparison to established norms and opinion change in online debate",
+      "ChangeMyView original post argument features and view change",
+      "argument from authority, historical analogy, scientific consensus and persuasion resistance",
+      "scientific historical comparison argument lower view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_compares_to_scientific_or_historical_norms",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument text explicitly compares its claim or subject to established scientific or historical norms, standards, or precedents.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument (not title, OC_comments, or conversation). Ignore marked post-discussion edits/updates. Output 1 if the OP's own reasoning explicitly compares the topic/claim to an established scientific norm (e.g., scientific consensus, accepted scientific standards/findings) or an established historical norm/precedent (e.g., how past societies or historical standards handled it), used as part of the argument. Output 0 if there is no such explicit comparison; vague mentions of science/history without comparison, or comparisons only to non-scientific/non-historical things, are 0. Quoted material counts only if the OP adopts it as their own comparison."
+    }
+  ]
+}

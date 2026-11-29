@@ -1,0 +1,32 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original-post score",
+      "threshold above 50",
+      "lower observed scores",
+      "view change"
+    ],
+    "theoretical_construct": "Original-post score level (above 50 vs. lower) and likelihood of view change",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "post score popularity and opinion change in online persuasion discussions",
+      "association between post upvote score and likelihood of attitude change Reddit",
+      "r/ChangeMyView original post score view change delta",
+      "social endorsement visibility votes and persuasion success online debate",
+      "post score threshold view change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "post_score_above_50",
+      "dtype": "binary",
+      "definition": "Whether the original post's observed score exceeds 50 (1) versus is 50 or lower (0).",
+      "source_columns": [
+        "post_score"
+      ],
+      "kind": "code",
+      "spec": "df['post_score_above_50'] = (df['post_score'] > 50).astype(int); missing post_score stays missing. Comparator is post_score <= 50 (0). Score timing relative to outcome is unknown."
+    }
+  ]
+}

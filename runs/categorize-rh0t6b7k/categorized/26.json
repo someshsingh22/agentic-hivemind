@@ -1,0 +1,36 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments acknowledge validity of OP's initial premise",
+      "acknowledgment precedes introduction of divergence",
+      "view change"
+    ],
+    "theoretical_construct": "Concessive acknowledgment (validating the premise) before disagreement in counter-arguments",
+    "secondary_constructs": [
+      "order of acknowledgment before divergence",
+      "counter-argument divergence"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concession validation of premise in counter-arguments and persuasion view change",
+      "acknowledge before disagree sequencing and attitude change in online debate",
+      "ChangeMyView counter-arguments acknowledging original post premise and OP view change",
+      "face-saving politeness, agreement-then-disagreement, rapport strategies in persuasive online discussion",
+      "acknowledging premise before disagreement view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "comment_acknowledges_premise_then_diverges",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's comment in OC_comments explicitly acknowledges the validity of the OP's initial premise and only afterwards introduces a point of divergence; else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments into a list. Read title+argument to identify the OP's initial premise (ignore marked post-discussion edits). Judge each comment separately and jointly: (a) it explicitly states that the OP's premise/starting assumption is valid, reasonable, or correct (not mere politeness or restating it), AND (b) it later in the same comment introduces disagreement or a different view, with (a) occurring before (b). Output 1 if any comment meets both a and b in that order; 0 if none (including empty list). Do not use conversation or delta."
+    }
+  ]
+}

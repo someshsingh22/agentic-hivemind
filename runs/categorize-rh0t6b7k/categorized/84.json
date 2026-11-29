@@ -1,0 +1,37 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "direct textual quotations from the original post",
+      "explicit text reuse",
+      "view change"
+    ],
+    "theoretical_construct": "Explicit quotation of the original post in counter-arguments (text reuse)",
+    "secondary_constructs": [
+      "counter-argument comments by other users",
+      "comparison with discussions avoiding explicit text reuse"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "quotation of original post in counter-arguments and persuasion view change",
+      "explicit text reuse in rebuttals and attitude change online debate",
+      "ChangeMyView counter-arguments quoting original poster and opinion change",
+      "quoting, reply-quote, engagement with opponent's claim, conversational uptake and persuasion",
+      "quoted text counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_counterarg_quotes_op_text",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's comment in OC_comments directly quotes wording from the OP's title or argument, else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments into a list. For each comment, compare with the OP's title and argument. A comment counts if it reproduces a verbatim or near-verbatim span of the OP's text (typically in quotation marks or a '>' blockquote) as a quotation of the OP. Do not count quotes of other sources, the commenter's own words, or paraphrase without quoted wording. Quotation marks alone do not suffice; the quoted span must come from the OP's text. Output 1 if any comment qualifies, else 0 (the comparator: no explicit text reuse)."
+    }
+  ]
+}

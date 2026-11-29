@@ -1,0 +1,59 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments identify logical contradictions within the original post's own premises",
+      "counter-arguments cite external evidence",
+      "view-change rates"
+    ],
+    "theoretical_construct": "Counter-argument type: internal logical critique (immanent critique) versus external evidence-based rebuttal, in relation to persuasion",
+    "secondary_constructs": [
+      "internal logical contradiction",
+      "external evidence citation",
+      "view change (delta)"
+    ],
+    "domain": "Online persuasion discussions (Reddit r/ChangeMyView)",
+    "queries": [
+      "internal inconsistency critique versus evidence-based rebuttal persuasion view change",
+      "immanent critique logical contradiction counterargument attitude change online debate",
+      "ChangeMyView counter-argument type delta view change",
+      "argument quality logic versus evidence persuasion belief updating",
+      "contradiction versus external evidence persuasion"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_internal_contradiction_counterargument",
+      "dtype": "binary",
+      "definition": "Whether any OTHER user's comment in OC_comments argues that the OP's own stated premises contradict each other or the OP's conclusion.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; read title+argument for OP's premises. Output 1 if at least one comment explicitly points out a logical contradiction/inconsistency among the OP's own stated premises (or between them and the conclusion), judged per comment. Else 0. Disregard post-discussion edits and delta-award language."
+    },
+    {
+      "name": "has_external_evidence_counterargument",
+      "dtype": "binary",
+      "definition": "Whether any comment in OC_comments rebuts the OP by citing external evidence (data, studies, sources, facts, documented examples) from outside the OP's premises.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Output 1 if at least one comment uses external evidence (statistics, studies, links/named sources, verifiable factual cases) as support for its counter-argument. Else 0. Judged independently of the contradiction feature."
+    },
+    {
+      "name": "counterargument_type_group",
+      "dtype": "binary",
+      "definition": "Comparison indicator: 1 if the discussion has internal-contradiction counter-arguments but no external-evidence ones; used against the evidence-only group.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "Using the two prompt features a=has_internal_contradiction_counterargument, e=has_external_evidence_counterargument: value=1 if a==1 and e==0; 0 if a==0 and e==1; missing (NaN) otherwise (both or neither), so the comparison is between the two stated types only."
+    }
+  ]
+}

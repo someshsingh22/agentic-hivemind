@@ -1,0 +1,34 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "specific real-world examples",
+      "number of such counter-arguments per post",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Concrete exemplification in counter-arguments (example-based argumentation) and its association with persuasion",
+    "secondary_constructs": [
+      "original poster view change"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concrete examples in counter-arguments and persuasion outcome",
+      "exemplification evidence specificity in online argumentation attitude change",
+      "r/ChangeMyView counter-arguments real-world examples original poster view change",
+      "illustrative case evidence anecdotal vs abstract argument persuasiveness delta",
+      "specific examples counterarguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "n_counterargs_with_real_world_example",
+      "dtype": "numeric",
+      "definition": "Count of OC_comments (other users' comments) that contain a specific real-world example supporting their counter-argument.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, judge: does it contain at least one specific, concrete real-world example (named person, event, case, place, study, or concrete instance from reality, not hypotheticals or generic statements) used in its counter-argument? Label 1/0 per comment. Output the number of comments labelled 1 (integer >=0). Do not use conversation or delta."
+    }
+  ]
+}

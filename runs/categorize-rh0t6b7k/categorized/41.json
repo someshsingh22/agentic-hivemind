@@ -1,0 +1,36 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument text",
+      "explicit self-referential meta-commentary",
+      "platform mechanics (e.g., subreddit rules, deltas, votes, moderation)",
+      "author status (e.g., OP's own identity, account, credentials or standing)",
+      "view change"
+    ],
+    "theoretical_construct": "Self-referential meta-commentary about platform mechanics or author status in the original post",
+    "secondary_constructs": [
+      "platform mechanics references",
+      "author status references"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "meta-commentary in original post and persuasion success online debate",
+      "self-referential discourse about platform rules and author identity and opinion change",
+      "r/ChangeMyView original poster meta-discourse delta view change",
+      "metadiscourse, self-presentation, and persuadability in online argument forums",
+      "meta-commentary and view change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "meta_commentary_platform_or_author_status",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument contains explicit self-referential meta-commentary about platform mechanics or the author's own status, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, not OC_comments); ignore quoted text attributed to others and marked post-discussion edits/updates. Output 1 if the OP explicitly comments on the platform itself (e.g., subreddit rules, deltas, voting/karma, moderation, posting mechanics, throwaway account) or on the OP's own status as author (e.g., account/poster standing, credentials, being new/anonymous, who they are as a poster) as meta-statements about the post/posting itself. Mere personal experience or topical content does not count. Otherwise 0."
+    }
+  ]
+}

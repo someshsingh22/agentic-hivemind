@@ -1,0 +1,43 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "specific, localized examples cited",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Use of concrete, specific examples in counter-arguments (exemplification) as a correlate of persuasion",
+    "secondary_constructs": [
+      "original poster view change (delta)"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concrete example use in counter-arguments and persuasion online",
+      "exemplification evidence specificity and attitude change in online debate",
+      "r/ChangeMyView counter-argument specific examples original poster view change",
+      "anecdotal versus general evidence persuasion deliberation delta",
+      "specific examples counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_counterarg_cites_specific_local_example",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment cites a specific, localized example (named/particular case, place, event, or instance) to support its counter-argument.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of comments by other users. Read each comment. A comment qualifies if it supports its counter-argument with a particular, concrete case tied to a specific place, person, event, institution, or instance (e.g., a named country, city, company, study case, or specific incident), not just generalities, hypotheticals, or abstract claims. Quoted or linked external examples count when the commenter uses them as support. Output 1 if any comment qualifies, else 0 (also 0 if the list is empty)."
+    },
+    {
+      "name": "count_counterargs_with_specific_local_example",
+      "dtype": "numeric",
+      "definition": "Number of OC_comments comments that cite a specific, localized example.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. For each comment apply the rubric: it supports its counter-argument with a particular, concrete case tied to a specific place, person, event, institution, or instance, not generalities or hypotheticals. Output the integer count of qualifying comments (0 if none or empty list). Counts comments, not distinct commenters."
+    }
+  ]
+}

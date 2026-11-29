@@ -1,0 +1,36 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "explicitly introduced verifiable external facts",
+      "facts distinct from the original argument",
+      "view change"
+    ],
+    "theoretical_construct": "Introduction of novel verifiable factual evidence in counter-arguments",
+    "secondary_constructs": [
+      "distinctness from the original argument",
+      "verifiability of facts"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "factual evidence in counter-arguments and persuasion view change",
+      "novel external information in rebuttals and attitude change online debate",
+      "r/ChangeMyView counter-arguments verifiable facts opinion change",
+      "evidence-based argumentation new information persuasion delta ChangeMyView",
+      "external facts counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "counterarg_introduces_new_verifiable_fact",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's comment in OC_comments explicitly states a verifiable external fact not already present in the OP's argument.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; read each comment alongside title and argument. A comment qualifies if it explicitly asserts a checkable fact (statistic, study, documented event, law, cited source) that is not stated in the OP's argument. Opinions, reasoning, hypotheticals, personal anecdotes that can't be verified, and facts the OP already stated do not count. Judge each comment individually; output 1 if any comment qualifies, else 0. Do not use delta-related language or the conversation field."
+    }
+  ]
+}

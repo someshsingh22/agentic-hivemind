@@ -1,0 +1,32 @@
+{
+  "constructs": {
+    "surface_features": [
+      "cognitive complexity of counterarguments",
+      "counterarguments by other users",
+      "original poster changing stated view",
+      "ChangeMyView discussions"
+    ],
+    "theoretical_construct": "Cognitive (integrative) complexity of counterarguments and its association with OP view change",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "cognitive complexity of counterarguments and persuasion outcome in online debate",
+      "integrative complexity argument quality attitude change ChangeMyView",
+      "Reddit ChangeMyView counterargument characteristics original poster view change delta",
+      "argument sophistication, differentiation and integration, persuasive success online deliberation",
+      "counterargument cognitive complexity view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "counterarg_cognitive_complexity",
+      "dtype": "numeric",
+      "definition": "Mean cognitive complexity rating (1-5) across the OC_comments counter-arguments of a row.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. Rate each comment 1-5 for cognitive complexity (integrative complexity): 1=single simplistic view, absolute/one-dimensional; 2=some acknowledgment of alternatives but not developed; 3=recognizes multiple perspectives/dimensions, differentiation; 4=differentiation plus some conditional reasoning or trade-offs; 5=explicit integration of multiple perspectives/conditions into a nuanced synthesis. Judge only the comment's content, not length, tone, or any view-change announcement. Output the mean of per-comment ratings across all comments in the row; empty list = missing."
+    }
+  ]
+}

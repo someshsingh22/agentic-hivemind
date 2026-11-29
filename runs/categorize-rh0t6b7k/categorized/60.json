@@ -1,0 +1,37 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "explicit acknowledgment of validity of a specific component of the original argument",
+      "followed by a counter-example",
+      "view change rate"
+    ],
+    "theoretical_construct": "Concession-then-counter-example rebuttal structure (acknowledgment of partial validity before counter-example)",
+    "secondary_constructs": [
+      "explicit acknowledgment of validity",
+      "specific component of original argument",
+      "counter-example"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concessive acknowledgment before counter-example persuasion view change",
+      "partial agreement then rebuttal in counter-argumentation and attitude change",
+      "ChangeMyView counter-arguments acknowledging original poster's point and opinion change",
+      "validation, concession, and refutation strategies in online argumentation persuasion",
+      "acknowledge-then-counter-example rebuttal view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_acknowledge_then_counterexample_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's comment in OC_comments explicitly acknowledges the validity of a specific component of the OP's argument and then presents a counter-example.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; judge each comment jointly against the OP argument. Output 1 if any single comment (a) explicitly says a specific part/claim/premise of the OP's argument is valid/correct/fair (not generic politeness or vague agreement), and (b) AFTER that acknowledgment presents a counter-example (specific case, instance, or scenario that challenges the claim). Both must be in the same comment and in that order. Otherwise 0. Ignore delta-award language and any view-change announcements."
+    }
+  ]
+}

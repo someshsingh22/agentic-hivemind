@@ -1,0 +1,44 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "second-person direct address",
+      "third-person analysis",
+      "original poster view change"
+    ],
+    "theoretical_construct": "Direct address (second-person) versus impersonal third-person framing in counter-arguments",
+    "secondary_constructs": [
+      "third-person analytic framing as comparator"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "second-person address in counter-arguments and persuasion success",
+      "direct address versus impersonal argumentation attitude change online",
+      "ChangeMyView counter-arguments second-person pronouns original poster view change",
+      "you-language interpersonal framing persuasion online debate delta",
+      "second-person address counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "counter_arg_second_person_direct_address",
+      "dtype": "binary",
+      "definition": "Whether any OC_comments comment addresses the OP/reader directly in the second person.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. For each comment, judge whether the comment's own argument directly addresses the reader/OP with 'you/your' (not generic 'you', quoted text, or quoting the OP only). Output 1 if any comment does, else 0."
+    },
+    {
+      "name": "counter_arg_third_person_analysis",
+      "dtype": "binary",
+      "definition": "Whether any OC_comments comment argues mainly by impersonal third-person analysis of the topic, people, or the OP's claim, without direct address.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. For each comment, judge whether its main argument is framed in third person (e.g., 'people', 'they', 'the policy', 'the view') analysis rather than addressing the reader as 'you'. Output 1 if any comment does, else 0. Comments with both are marked 1 on both features; the comparison is by the two indicators, not absence of one."
+    }
+  ]
+}

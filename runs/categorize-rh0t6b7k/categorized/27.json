@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "concrete personal anecdotes",
+      "abstract reasoning",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Counter-argument style: concrete personal anecdote versus abstract reasoning, in relation to OP view change",
+    "secondary_constructs": [
+      "narrative versus abstract argumentation",
+      "original poster view change"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "personal anecdotes versus abstract reasoning persuasion attitude change",
+      "narrative evidence versus statistical or logical argument persuasiveness online",
+      "ChangeMyView counter-argument style and original poster view change",
+      "anecdotal evidence exemplars versus abstract arguments persuasion online debate",
+      "anecdotes abstract reasoning opinion change"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_comment_concrete_personal_anecdote",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's comment in OC_comments uses a concrete personal anecdote as its main support.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. Judge each comment: does the commenter recount a specific first-person experience or event (concrete, particular) as support for the counter-argument? Do not count hypothetical examples, or experiences of others/quoted sources. Output 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "any_comment_abstract_reasoning",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's comment in OC_comments argues mainly through abstract, general reasoning without personal anecdote.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. Judge each comment: is its main support general principles, logic, definitions or generalized claims, with no concrete personal anecdote? Output 1 if any comment qualifies, else 0."
+    }
+  ]
+}
