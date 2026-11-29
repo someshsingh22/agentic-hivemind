@@ -1,0 +1,44 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument text",
+      "explicit admissions of uncertainty",
+      "assertions of absolute certainty",
+      "view change"
+    ],
+    "theoretical_construct": "Expressed epistemic uncertainty (hedging/humility) versus absolute certainty in the OP's argument",
+    "secondary_constructs": [
+      "absolute certainty assertion (comparator)"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "epistemic uncertainty hedging in persuasive arguments and opinion change",
+      "intellectual humility versus certainty and openness to persuasion online",
+      "ChangeMyView original poster uncertainty expression and view change",
+      "expressed confidence, hedging, dogmatism and attitude change in online debate",
+      "uncertainty admissions certainty view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_explicit_uncertainty_admission",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text explicitly admits uncertainty about their own view or claims, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only argument (OP's own assertions; ignore quoted others' text and marked post-discussion edits/updates). Output 1 if the OP explicitly states uncertainty, doubt, or possibility of being wrong about their own view (e.g., 'I'm not sure', 'I could be wrong'). Generic hedges not about own stance and absence of such statements -> 0."
+    },
+    {
+      "name": "op_asserts_absolute_certainty",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text asserts their view with absolute certainty, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only argument (OP's own assertions; ignore quoted others' text and marked post-discussion edits/updates). Output 1 if the OP expresses their view as absolutely certain/indisputable (e.g., 'there is no doubt', 'objectively true', 'impossible I'm wrong'). Otherwise 0. Independent of the uncertainty feature; both can be 0 (neutral) ."
+    }
+  ]
+}

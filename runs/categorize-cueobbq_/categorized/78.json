@@ -1,0 +1,35 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original poster's argument text",
+      "explicit request for audience restraint (e.g., be civil, don't downvote)",
+      "explicit request for karma building (e.g., upvote)",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Explicit meta-requests to the audience about voting or conduct norms in the original post",
+    "secondary_constructs": [
+      "audience restraint request",
+      "karma building request"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "meta-discourse requests to audience voting behavior and persuasion outcomes online",
+      "explicit appeals for civility or upvotes in opening posts and view change",
+      "r/ChangeMyView original poster argument requests downvote etiquette opinion change",
+      "karma seeking, reputation, and norm-appeal language in online debate persuasion",
+      "audience restraint karma request view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_requests_audience_restraint_or_karma",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text explicitly asks readers to show restraint (e.g., be civil, not downvote or attack) or to build karma (e.g., upvote), else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, comments). Output 1 if the OP, in their own voice, explicitly asks the audience to refrain (e.g., not downvote, be civil/gentle, go easy, not pile on) or asks for upvotes/karma. Output 0 for mere topic discussion, quoted others' requests, or implicit tone. Ignore marked post-discussion edits/updates."
+    }
+  ]
+}

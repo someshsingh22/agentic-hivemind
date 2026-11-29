@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "concrete personal labor-process details",
+      "abstract normative principles only",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Concrete personal experiential detail versus abstract normative argumentation in counter-arguments",
+    "secondary_constructs": [
+      "labor-process details",
+      "abstract normative principles"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "personal experience versus abstract principle counter-arguments persuasion view change",
+      "concrete anecdotal evidence versus normative argument attitude change online debate",
+      "ChangeMyView counter-arguments personal work experience persuasion delta",
+      "narrative evidence versus abstract reasoning persuasiveness deliberation",
+      "concrete labor details abstract principles persuasion"
+    ]
+  },
+  "features": [
+    {
+      "name": "cc_has_personal_labor_detail",
+      "dtype": "binary",
+      "definition": "At least one OTHER-user comment in OC_comments introduces concrete, personal details of the commenter's own work/labor process.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list; read each comment. Output 1 if any comment describes concrete first-person (or directly known personal) labor-process details (specific tasks, workplace routines, conditions, hours, pay mechanics as experienced). Output 0 otherwise. Generic claims about work or hypotheticals do not count."
+    },
+    {
+      "name": "cc_relies_solely_on_abstract_normative",
+      "dtype": "binary",
+      "definition": "All counter-arguments in OC_comments rely only on abstract normative principles, with no concrete personal labor-process details.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; read all comments. Output 1 if every comment argues only from abstract normative principles (rights, fairness, ought-claims, values) and none contains concrete personal labor-process details; else 0 (including when comments use other argument types such as statistics or non-labor examples)."
+    }
+  ]
+}

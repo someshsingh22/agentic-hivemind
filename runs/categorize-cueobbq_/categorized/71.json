@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "concrete, locally verifiable examples",
+      "abstract principles",
+      "probability of view change"
+    ],
+    "theoretical_construct": "Concreteness (example-based vs abstract-principle) of counter-arguments",
+    "secondary_constructs": [
+      "verifiability of examples",
+      "abstract principle-based reasoning as comparator"
+    ],
+    "domain": "Online discussions (Reddit r/ChangeMyView)",
+    "queries": [
+      "concrete examples versus abstract principles in counter-arguments and persuasion view change",
+      "argument concreteness and verifiable evidence effect on attitude change in online debate",
+      "ChangeMyView counter-arguments concrete examples opinion change original poster",
+      "exemplification, anecdotal evidence, and abstract reasoning in persuasion: construal level and argument quality",
+      "concrete verifiable examples persuasion view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_concrete_verifiable_example",
+      "dtype": "binary",
+      "definition": "1 if any counter-argument comment in OC_comments contains a concrete, locally verifiable example (specific case, instance, or checkable detail).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of other users' comments). Judge each comment: does it give a specific, concrete example (named/particular case, event, data point, or situation) that the reader could check or verify from the example's own details? Generic hypotheticals and bare principles do not count. Output 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "relies_on_abstract_principles",
+      "dtype": "binary",
+      "definition": "1 if the counter-arguments in OC_comments rely mainly on abstract principles or general reasoning without concrete examples.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Read all comments together. Output 1 if the counter-argumentation mainly rests on abstract principles, general claims, or theoretical reasoning and no comment contains a concrete, verifiable example; else 0. This is a distinct judgment, not simply 1 minus has_concrete_verifiable_example (e.g. 0 for both if mixed with examples prominent)."
+    }
+  ]
+}

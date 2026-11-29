@@ -1,0 +1,30 @@
+{
+  "constructs": {
+    "surface_features": [
+      "presence of a logged counterargument",
+      "original poster viewpoint change or delta award"
+    ],
+    "theoretical_construct": "Presence of counterargument engagement",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "counterargument exposure and persuasion attitude change online debate",
+      "presence of counter-arguments and opinion change in online deliberation",
+      "r/ChangeMyView counterarguments original poster delta award",
+      "counterattitudinal messages belief updating online forums",
+      "counterargument presence viewpoint change delta"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_logged_counterargument",
+      "dtype": "binary",
+      "definition": "1 if OC_comments contains at least one counter-argument comment by another user, else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "import json; lst=json.loads(OC_comments) if non-null/non-empty else []; value=1 if any(isinstance(c,str) and c.strip() for c in lst) else 0 (handle dict items by checking non-empty text). Malformed/missing -> 0. Note: dataset sampling may leave little variation; list length counts comments, not commenters."
+    }
+  ]
+}

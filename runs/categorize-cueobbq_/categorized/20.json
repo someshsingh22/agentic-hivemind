@@ -1,0 +1,32 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument text",
+      "explicit polite apology phrases",
+      "view change (delta)",
+      "comparison with arguments lacking such phrases"
+    ],
+    "theoretical_construct": "Politeness through explicit apology in the original poster's argument",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "apology politeness markers persuasion view change online debate",
+      "explicit apology phrases in initial argument and likelihood of opinion change",
+      "ChangeMyView original post politeness and delta outcome",
+      "politeness theory face-saving apologies argumentation persuasion success",
+      "apology phrases and view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_argument_has_polite_apology",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text contains an explicit polite apology phrase, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "code",
+      "spec": "Lowercase argument (fill NaN with ''). Return 1 if regex matches r\"\\b(sorry|i apologi[sz]e|apologies|my apologies|pardon me|excuse me|forgive me|apologi[sz]ing in advance)\\b\", else 0. Argument only, not title; no semantic judgment of context. Limitation: may include phrases in quotes or marked edits."
+    }
+  ]
+}

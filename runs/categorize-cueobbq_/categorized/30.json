@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument",
+      "modest or uncertain epistemic markers",
+      "high-modality assertions",
+      "view change"
+    ],
+    "theoretical_construct": "Epistemic modality / hedging versus certainty in the original poster's argument",
+    "secondary_constructs": [
+      "modest or uncertain epistemic markers",
+      "high-modality assertions"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "hedging epistemic modality and persuasion view change online debate",
+      "tentative versus assertive language in argument and opinion change",
+      "ChangeMyView original poster hedging certainty delta",
+      "uncertainty markers, linguistic certainty, boosters and attitude change in online discussion",
+      "hedging certainty view change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_modest_epistemic_markers",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument mainly uses modest or uncertain epistemic stance (hedges, tentative or low-modality wording) when asserting claims.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the OP's own assertions in argument (ignore quoted text from others and marked edits/updates). Output 1 if the argument's claims are predominantly framed with modest/uncertain epistemic markers (e.g., 'I think', 'maybe', 'might', 'perhaps', 'seems', 'I'm not sure'); else 0."
+    },
+    {
+      "name": "op_high_modality_assertions",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument mainly states claims with high-modality, certain or categorical assertions.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the OP's own assertions in argument (ignore quoted text from others and marked edits/updates). Output 1 if claims are predominantly framed with strong certainty/necessity (e.g., 'must', 'definitely', 'certainly', 'always', 'obviously', 'undeniably', bare categorical claims); else 0. Mixed or neutral argument: 0 for both this and the modest feature unless one clearly predominates."
+    }
+  ]
+}

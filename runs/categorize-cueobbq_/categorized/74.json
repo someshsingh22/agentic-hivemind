@@ -1,0 +1,59 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments with concrete personal anecdotes",
+      "anecdotes illustrate real-world consequences of the original claim",
+      "abstract theoretical rebuttals as comparator",
+      "view-change rates"
+    ],
+    "theoretical_construct": "Counter-argument style: concrete personal anecdote versus abstract theoretical rebuttal",
+    "secondary_constructs": [
+      "narrative/anecdotal evidence",
+      "real-world consequences",
+      "abstract theoretical reasoning"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "anecdotal evidence versus abstract argument persuasion attitude change",
+      "narrative versus statistical or theoretical evidence persuasiveness online debate",
+      "personal experience counter-arguments view change r/ChangeMyView",
+      "narrative persuasion exemplars concrete versus abstract rebuttal opinion change",
+      "personal anecdotes abstract rebuttals view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "anecdote_consequence_counter",
+      "dtype": "binary",
+      "definition": "1 if any OC_comments comment gives a concrete personal anecdote illustrating real-world consequences of the OP's claim.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (other users' comments). Read argument for the OP's claim. For each comment, judge: does the commenter (or someone they specifically know) describe a concrete first-hand/personal episode that illustrates real-world consequences of the OP's claim? Generic hypotheticals, cited statistics, or quoted stories not adopted by the commenter do not count. Output 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "abstract_theoretical_counter",
+      "dtype": "binary",
+      "definition": "1 if any OC_comments comment rebuts the OP's claim mainly via abstract theoretical/logical reasoning without a concrete personal anecdote.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. For each comment, judge whether its rebuttal relies mainly on abstract principles, theory, definitions, or general logical argument, with no concrete personal anecdote. Output 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "counter_style_anecdote_vs_abstract",
+      "dtype": "binary",
+      "definition": "1 if counter-arguments include anecdotes and no abstract rebuttal; 0 if abstract only; otherwise missing.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "1 if anecdote_consequence_counter==1 and abstract_theoretical_counter==0; 0 if anecdote_consequence_counter==0 and abstract_theoretical_counter==1; else NaN (both or neither; excluded from this contrast)."
+    }
+  ]
+}

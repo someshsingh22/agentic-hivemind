@@ -1,0 +1,55 @@
+{
+  "constructs": {
+    "surface_features": [
+      "discussion post titles",
+      "explicit emotional identifiers in title",
+      "explicit personal identifiers in title",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Explicit emotional or personal self-disclosure in post titles",
+    "secondary_constructs": [
+      "emotional identifiers",
+      "personal identifiers"
+    ],
+    "domain": "Discussion posts (Reddit r/ChangeMyView-style) with original posters",
+    "queries": [
+      "emotional and personal self-disclosure in post titles and opinion change",
+      "title framing and likelihood of persuasion in online debate forums",
+      "ChangeMyView post title personal emotional language original poster view change",
+      "affective language, personal narrative and persuadability in online argument",
+      "emotional personal titles view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "title_explicit_emotion_identifier",
+      "dtype": "binary",
+      "definition": "Title explicitly states an emotion or emotional state of the OP (e.g., 'I hate', 'frustrated', 'scared').",
+      "source_columns": [
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Read only title. Output 1 if the title explicitly names or declares an emotion/feeling/emotional state (e.g., angry, hate, afraid, sad, 'I feel'); 0 otherwise. Do not infer emotion from tone alone or from topic."
+    },
+    {
+      "name": "title_explicit_personal_identifier",
+      "dtype": "binary",
+      "definition": "Title explicitly identifies the OP personally (e.g., self-reference to own identity, role, or experience).",
+      "source_columns": [
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Read only title. Output 1 if the title explicitly refers to the OP's own personal identity, attributes, role, or experience (e.g., 'As a woman', 'I am a veteran', 'my experience', 'my mother'); 0 for impersonal claims or merely using 'I think'/'CMV' framing without personal identifying content."
+    },
+    {
+      "name": "title_has_emotional_or_personal_identifier",
+      "dtype": "binary",
+      "definition": "Title contains an explicit emotional or personal identifier (either type).",
+      "source_columns": [
+        "title"
+      ],
+      "kind": "code",
+      "spec": "df['title_explicit_emotion_identifier'] | df['title_explicit_personal_identifier'] (1 if either is 1, else 0)."
+    }
+  ]
+}

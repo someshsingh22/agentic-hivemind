@@ -1,0 +1,70 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original post explicitly invites critique",
+      "tentative/hedged language in original post",
+      "absolute, definitive declarations in original post",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Epistemic stance of the original poster (openness/hedging vs certainty)",
+    "secondary_constructs": [
+      "invitation of critique",
+      "tentative language",
+      "absolute/definitive language"
+    ],
+    "domain": "Reddit r/ChangeMyView original posts",
+    "queries": [
+      "epistemic stance hedging certainty persuasion view change online debate",
+      "openness to critique versus definitive assertion and attitude change",
+      "r/ChangeMyView original post tentative language delta view change",
+      "intellectual humility, hedging, and persuasion receptivity in online argumentation",
+      "hedged language invites critique view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_invites_critique",
+      "dtype": "binary",
+      "definition": "OP's title/argument explicitly asks readers to challenge, critique or counter the view.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read OP's own title and argument (exclude quoted others' text and marked edits/updates). 1 if OP explicitly invites critique, challenge, or counterarguments (e.g., 'change my view', 'tell me where I'm wrong', 'poke holes'); else 0. Generic subreddit-title boilerplate alone counts only if it is an explicit invitation by the OP."
+    },
+    {
+      "name": "op_tentative_language",
+      "dtype": "binary",
+      "definition": "OP's title/argument predominantly frames the view with tentative or hedged language.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read OP's own title and argument (exclude quoted text and marked edits). 1 if OP's claims are noticeably hedged/tentative (e.g., 'I think', 'maybe', 'I might be wrong', 'not sure', 'seems'), expressing uncertainty about the main view; else 0."
+    },
+    {
+      "name": "op_absolute_declaration",
+      "dtype": "binary",
+      "definition": "OP's title/argument states its main view in absolute, definitive terms.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read OP's own title and argument (exclude quoted text and marked edits). 1 if the main view is asserted as certain/absolute (e.g., 'always', 'never', 'obviously', 'undeniably', 'there is no doubt') without acknowledging uncertainty; else 0."
+    },
+    {
+      "name": "op_open_vs_absolute_group",
+      "dtype": "binary",
+      "definition": "1 if OP is open (invites critique or tentative), 0 if absolute-only; comparator group.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Using op_invites_critique, op_tentative_language, op_absolute_declaration: code as 1 if (invites_critique==1 or tentative==1) and absolute==0; 0 if absolute==1 and invites_critique==0 and tentative==0; otherwise missing (mixed/neither)."
+    }
+  ]
+}

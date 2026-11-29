@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "concrete external factual analogies",
+      "abstract logical refutation only",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Analogical evidence in counter-arguments versus purely abstract logical refutation",
+    "secondary_constructs": [
+      "concrete external analogy",
+      "abstract logical refutation"
+    ],
+    "domain": "Online persuasion discussions (Reddit r/ChangeMyView)",
+    "queries": [
+      "analogical reasoning in counter-arguments and persuasion view change",
+      "concrete examples versus abstract reasoning in argumentation persuasiveness",
+      "ChangeMyView counter-argument analogies and opinion change delta",
+      "analogy, illustrative examples, and logical rebuttal in online debate persuasion",
+      "factual analogies abstract refutation view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_concrete_external_factual_analogy",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment draws a concrete analogy to an external real-world fact, case or situation.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; read each comment (other users only). Output 1 if any comment makes an analogy/comparison to a specific, concrete, external real-world case, event, or fact outside the OP's topic to support its counter-argument. Output 0 otherwise (including purely abstract reasoning, or examples directly about the OP's own topic with no analogy)."
+    },
+    {
+      "name": "relies_solely_on_abstract_logical_refutation",
+      "dtype": "binary",
+      "definition": "1 if the OC_comments counter-arguments rely only on abstract logical refutation with no concrete external factual analogy.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; read all comments. Output 1 if the counter-arguments argue only through abstract logical reasoning (e.g., pointing out fallacies, inconsistencies, definitions, implications) and none contains a concrete external factual analogy. Output 0 if any comment contains a concrete external factual analogy, or if no comment contains logical refutation."
+    }
+  ]
+}

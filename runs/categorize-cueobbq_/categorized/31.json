@@ -1,0 +1,32 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument",
+      "explicit tone-policing requests",
+      "presence vs absence of such requests",
+      "likelihood of view change"
+    ],
+    "theoretical_construct": "Tone policing in the original poster's argument",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "tone policing requests and persuasion view change online debate",
+      "civility demands in argument opening and attitude change",
+      "r/ChangeMyView original post tone policing delta",
+      "tone argument fallacy, civility norms, and openness to persuasion",
+      "tone policing change my view likelihood"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_explicit_tone_policing_request",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text explicitly asks other users to change their tone, manner, or civility of response, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, comments, or conversation). Exclude clearly marked post-discussion edits/updates and attributed quotations of others. Output 1 if the OP explicitly requests that respondents adjust tone/style (e.g., be civil, calm down, don't be rude/aggressive, no snark, be polite) as a condition or request for the discussion. Output 0 if there is no such explicit request. Mere OP emotional tone or descriptions of others' tone without a request is 0."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original post title",
+      "absolute certainty markers",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Expressed absolute certainty (epistemic certainty/dogmatism) in the post title",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "epistemic certainty language in titles and persuasion outcomes online debate",
+      "absolute certainty markers dogmatic language and openness to view change",
+      "ChangeMyView original post title certainty and opinion change",
+      "linguistic certainty, intensifiers, and receptiveness to counter-arguments in online forums",
+      "title certainty markers view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "title_absolute_certainty_marker",
+      "dtype": "binary",
+      "definition": "1 if the post title expresses its claim with absolute certainty markers, else 0.",
+      "source_columns": [
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the title. Output 1 if the OP asserts their own claim with absolute certainty wording (e.g., always, never, definitely, undeniably, obviously, absolutely, 100%, no doubt, everyone/no one, 'is a fact'). Output 0 if there are none, or if the wording is hedged, is in a quoted attribution of another speaker, or is not used to express certainty about the claim. Judge by meaning in context, not by keyword presence alone."
+    }
+  ]
+}

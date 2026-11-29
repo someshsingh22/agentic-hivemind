@@ -1,0 +1,43 @@
+{
+  "constructs": {
+    "surface_features": [
+      "title contains absolute universal quantifier (e.g., 'all', 'never')",
+      "title contains variable or probabilistic terms (comparator)",
+      "view change (delta)"
+    ],
+    "theoretical_construct": "Absolute (universal) versus hedged/probabilistic quantifier language in titles",
+    "secondary_constructs": [
+      "variable or probabilistic terms as comparator"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "absolute universal quantifiers in titles and opinion change persuasion",
+      "hedging versus absolutist language and persuasion outcomes in online debate",
+      "ChangeMyView title wording absolutes view change delta",
+      "certainty markers, overgeneralization, and attitude change in online argumentation",
+      "absolutist title language view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "title_has_absolute_quantifier",
+      "dtype": "binary",
+      "definition": "1 if the title explicitly contains an absolute universal quantifier such as 'all' or 'never'.",
+      "source_columns": [
+        "title"
+      ],
+      "kind": "code",
+      "spec": "Lowercase title; regex word-boundary match for any of: all, every, everyone, everybody, everything, always, never, none, no one, nobody, nothing, entire, any and every. Return 1 if any match, else 0. Matches on title only."
+    },
+    {
+      "name": "title_has_variable_probabilistic_term",
+      "dtype": "binary",
+      "definition": "1 if the title explicitly contains a variable or probabilistic term such as 'some' or 'often'.",
+      "source_columns": [
+        "title"
+      ],
+      "kind": "code",
+      "spec": "Lowercase title; regex word-boundary match for any of: some, sometimes, often, usually, most, many, few, generally, typically, frequently, occasionally, rarely, seldom, might, may, maybe, perhaps, probably, possibly, likely, unlikely, tend, tends, mostly, can. Return 1 if any match, else 0. Independent of the absolute indicator; a title may have both or neither."
+    }
+  ]
+}

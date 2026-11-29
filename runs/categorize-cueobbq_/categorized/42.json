@@ -1,0 +1,35 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-argument comments",
+      "direct quotes from the original argument",
+      "changed view vs not changed",
+      "comparison with discussions without quotations"
+    ],
+    "theoretical_construct": "Direct quotation of the original argument in counter-arguments (explicit engagement with the OP's wording)",
+    "secondary_constructs": [
+      "quotation presence vs absence comparator"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "direct quotation of original post in counter-arguments and persuasion view change",
+      "quoting and explicit engagement in online argumentation persuasion success",
+      "ChangeMyView counter-argument quoting OP text and delta attainment",
+      "quote-reply, selective quotation, conversational uptake and attitude change online",
+      "quoting original argument changed view"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_quotes_original_argument",
+      "dtype": "binary",
+      "definition": "1 if any OTHER-user comment in OC_comments directly quotes text from the OP's argument, else 0.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "Parse OC_comments JSON list. For each comment, find quoted spans: lines beginning with '>' (Reddit blockquote) or text in double quotes of >=4 words. Normalize (lowercase, strip punctuation/whitespace) and check whether the span is a substring of normalized argument. Return 1 if any comment has such a match, else 0. Does not use title or conversation. Limitation: paraphrase and quote of title not counted; blockquote markup may be stripped in the data, in which case only quote-mark spans are detected."
+    }
+  ]
+}

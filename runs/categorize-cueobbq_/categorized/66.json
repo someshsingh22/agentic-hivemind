@@ -1,0 +1,62 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "direct quotations from the original post",
+      "explicit textual anchoring",
+      "frequency of quoting",
+      "view change"
+    ],
+    "theoretical_construct": "Explicit textual anchoring via direct quotation of the original post in counter-arguments",
+    "secondary_constructs": [
+      "counter-arguments by other users",
+      "comparison with counter-arguments lacking explicit anchoring"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "quoting original post in counter-arguments persuasion view change",
+      "explicit textual anchoring and responsiveness in online argumentation attitude change",
+      "ChangeMyView direct quotation of original poster delta",
+      "quote-reply, interactive argument engagement, and persuasion success in online debate",
+      "quotation counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_comment_quotes_op_post",
+      "dtype": "binary",
+      "definition": "Per counter-argument in OC_comments, whether it directly quotes wording from the OP's title or argument.",
+      "source_columns": [
+        "OC_comments",
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "For each parsed comment in OC_comments, read it alongside title and argument. Output 1 if the comment directly quotes OP's text (verbatim or near-verbatim passage, e.g. in quote marks or '>' block quote) from title/argument; 0 if it only paraphrases, quotes other sources, or has no quote. Return a per-comment list of 0/1 for aggregation."
+    },
+    {
+      "name": "share_oc_comments_quoting_op",
+      "dtype": "numeric",
+      "definition": "Proportion of a row's OC_comments that directly quote the OP's post.",
+      "source_columns": [
+        "OC_comments",
+        "title",
+        "argument"
+      ],
+      "kind": "code",
+      "spec": "Parse OC_comments JSON list; compute mean of oc_comment_quotes_op_post per-comment flags; NaN if list is empty."
+    },
+    {
+      "name": "any_oc_comment_quotes_op",
+      "dtype": "binary",
+      "definition": "Whether at least one counter-argument in the row directly quotes the OP's post (vs none).",
+      "source_columns": [
+        "OC_comments",
+        "title",
+        "argument"
+      ],
+      "kind": "code",
+      "spec": "1 if max of oc_comment_quotes_op_post flags across parsed OC_comments is 1, else 0; 0 for none quoting (comparator: lacking explicit anchoring); NaN if the list is empty."
+    }
+  ]
+}

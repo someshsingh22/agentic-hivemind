@@ -1,0 +1,43 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument explicitly acknowledges alternative perspectives",
+      "argument presented as singularly deterministic",
+      "view change"
+    ],
+    "theoretical_construct": "Explicit acknowledgment of alternative perspectives (one-sided vs. two-sided argumentation)",
+    "secondary_constructs": [
+      "singularly deterministic framing of the argument"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "two-sided versus one-sided argumentation persuasion attitude change",
+      "acknowledging alternative viewpoints and openness to persuasion in online debate",
+      "ChangeMyView original post acknowledgment of other perspectives and view change",
+      "intellectual humility, epistemic openness, and dogmatic language in online argument persuasion",
+      "alternative perspectives acknowledgment view change likelihood"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_acknowledges_alternative_perspectives",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument text explicitly acknowledges that other perspectives or views exist.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the OP's argument (not title, OC_comments, conversation). Ignore marked post-discussion edits/updates. Output 1 if the OP explicitly states or recognizes that alternative viewpoints, counterpositions, or reasonable disagreement exist (e.g., 'some people think...', 'I know others see it differently'); attributed quotes count only if the OP uses them to acknowledge alternatives. Otherwise 0."
+    },
+    {
+      "name": "op_argument_singularly_deterministic",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument presents its claim as the only possible/correct view with no recognition of alternatives.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the OP's argument; ignore marked post-discussion edits. Output 1 if the argument is framed as the sole, unquestionable or inevitable conclusion and makes no explicit acknowledgment of alternative perspectives; otherwise 0 (including when alternatives are acknowledged or the framing is merely neutral/unmarked)."
+    }
+  ]
+}

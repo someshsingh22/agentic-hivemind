@@ -1,0 +1,46 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments challenge OP's underlying assumptions",
+      "versus only challenging factual conclusions",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Assumption-challenging versus conclusion-only rebuttal (depth of counter-argument)",
+    "secondary_constructs": [
+      "underlying assumptions",
+      "factual conclusions"
+    ],
+    "domain": "Online debate (Reddit r/ChangeMyView discussions)",
+    "queries": [
+      "assumption-challenging counterarguments persuasion attitude change online debate",
+      "premise versus conclusion rebuttal argumentation and opinion change",
+      "ChangeMyView counter-arguments challenging assumptions delta view change",
+      "critical questions, presupposition challenge, and belief revision in argumentation",
+      "challenging assumptions rebuttal view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "challenges_op_assumptions",
+      "dtype": "binary",
+      "definition": "At least one comment in OC_comments explicitly challenges an underlying assumption or premise of the OP's argument.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (comments by other users). Read the OP's argument for context. Output 1 if at least one comment explicitly questions or disputes an underlying assumption/premise/framing the OP's view rests on (not merely the factual accuracy of the OP's stated conclusion). Else 0. Do not use delta-award language or view-change announcements."
+    },
+    {
+      "name": "challenges_only_factual_conclusions",
+      "dtype": "binary",
+      "definition": "Counter-arguments in OC_comments dispute the OP's factual claims or conclusions, and none explicitly challenges an underlying assumption.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Output 1 if at least one comment disputes the OP's factual claims or conclusions AND no comment explicitly challenges the OP's underlying assumptions. Else 0 (including when no comment does either). Ignore delta announcements."
+    }
+  ]
+}

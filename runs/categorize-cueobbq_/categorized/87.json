@@ -1,0 +1,33 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "explicit quoting or referencing of specific textual elements of the original post",
+      "original poster's view change"
+    ],
+    "theoretical_construct": "Explicit engagement with the original post's text in counter-arguments (quotation/reference of specific OP content)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "quoting original post in counter-arguments and persuasion view change",
+      "explicit textual reference rebuttal specificity and opinion change online debate",
+      "r/ChangeMyView counter-arguments quote original poster delta",
+      "conversational uptake and direct engagement with prior message in argumentation persuasion",
+      "quoting original post counterargument view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_comment_quotes_or_references_op_text",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's comment in OC_comments explicitly quotes or references a specific textual element of the OP's post (title or argument).",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, compare with title and argument and judge whether it explicitly quotes (quote marks or > blockquote reproducing OP wording) or explicitly points to a specific OP statement, phrase, or passage (e.g., 'you said X', 'your point about Y'). Generic topical replies, or quotations of non-OP sources, do not count. Output 1 if any comment qualifies, else 0."
+    }
+  ]
+}

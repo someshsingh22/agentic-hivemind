@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "explicit fear of social rejection or isolation",
+      "beliefs stated without emotional self-defense",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Explicit fear of social rejection or isolation (emotional self-defense) in arguments",
+    "secondary_constructs": [
+      "beliefs stated without emotional self-defense (comparator)"
+    ],
+    "domain": "unspecified",
+    "queries": [
+      "fear of social rejection argumentation persuasion view change",
+      "emotional self-defense versus plain belief statements and attitude change",
+      "online debate social isolation fear opinion change Reddit ChangeMyView",
+      "social exclusion threat defensive reasoning belief revision",
+      "rejection fear arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "expresses_fear_of_rejection_or_isolation",
+      "dtype": "binary",
+      "definition": "OP's own title/argument explicitly expresses fear of social rejection or isolation as a reason for or defense of their view.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument. 1 if the OP explicitly states fear/worry of being rejected, ostracized, judged by others, or isolated (e.g., losing friends/belonging) in connection with their view. 0 otherwise. Ignore quoted others' words and marked post-discussion edits/updates. Implicit hints do not count."
+    },
+    {
+      "name": "states_belief_without_emotional_self_defense",
+      "dtype": "binary",
+      "definition": "OP's title/argument states beliefs plainly with no emotional self-defense (no expressed fear, hurt, or defensive emotional protection).",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument. 1 if the OP states beliefs/reasons without any emotional self-defense (no fear of rejection/isolation, no defensive emotional appeals or protecting feelings). 0 if any such emotional self-defense is present. Ignore quoted others and marked edits/updates."
+    }
+  ]
+}

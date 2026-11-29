@@ -1,0 +1,47 @@
+{
+  "constructs": {
+    "surface_features": [
+      "posts with specific counterarguments",
+      "posts lacking specific counterarguments",
+      "explicit agreement markers",
+      "frequency of markers"
+    ],
+    "theoretical_construct": "Counterargument specificity and explicit agreement marking in discussion",
+    "secondary_constructs": [
+      "explicit agreement markers",
+      "specific vs. non-specific counterarguments"
+    ],
+    "domain": "unspecified",
+    "queries": [
+      "specific counterarguments explicit agreement markers online discussion",
+      "relationship between rebuttal specificity and agreement expressions in comments",
+      "counterargument presence agreement language Reddit ChangeMyView",
+      "disagreement and agreement speech acts in argumentative discourse, concession markers",
+      "specific counterarguments agreement markers frequency"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_specific_counterargument",
+      "dtype": "binary",
+      "definition": "Whether any OTHER user's comment in OC_comments gives a specific counterargument to the OP's view.",
+      "source_columns": [
+        "OC_comments",
+        "argument",
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list). Read each comment against the OP's title and argument. Output 1 if at least one comment makes a specific counterargument (targets a particular claim/premise of the OP with concrete reasoning, evidence or example). Output 0 if none do (empty list, generic disagreement, questions, jokes, off-topic, or only vague objections)."
+    },
+    {
+      "name": "agreement_marker_rate",
+      "dtype": "numeric",
+      "definition": "Explicit agreement markers per 100 words across all OC_comments text.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "Parse OC_comments JSON list; join comments with spaces; lowercase. Count regex matches (word-boundary) of: \"i agree\", \"agreed\", \"you're right\", \"you are right\", \"good point\", \"fair point\", \"i concur\", \"exactly\", \"absolutely\", \"totally agree\", \"i think so too\", \"that's true\", \"true,\", \"i see your point\", \"you make a good point\", \"i do agree\". Rate = matches / word count * 100; 0 if no words. Literal-phrase proxy; does not judge whether agreement is sincere or the target."
+    }
+  ]
+}

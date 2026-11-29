@@ -1,0 +1,36 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments explicitly introduce verifiable external facts",
+      "facts distinct from the original argument",
+      "view change probability"
+    ],
+    "theoretical_construct": "Introduction of novel verifiable factual evidence in counter-arguments",
+    "secondary_constructs": [
+      "verifiability of facts",
+      "distinctness from the original argument",
+      "external information"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "factual evidence in counter-arguments and persuasion attitude change online debate",
+      "novel external information introduced in rebuttals and opinion change",
+      "r/ChangeMyView counter-argument evidence new facts view change delta",
+      "information-giving, evidence use, and argument quality in online persuasion",
+      "counter-argument external facts view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "counter_introduces_new_verifiable_facts",
+      "dtype": "binary",
+      "definition": "Whether at least one OTHER user's counter-argument explicitly introduces verifiable external facts not present in the original argument.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list). Read argument (OP's initial view) and each comment. For each comment judge: does it explicitly state a verifiable external fact (statistic, study, documented event, law, checkable source/citation) that is not already in the argument? Opinions, reasoning, hypotheticals, personal anecdotes without checkable claims, and facts merely restating the OP's own do not count. Output 1 if any comment qualifies, else 0. Do not use delta or any later-reply text."
+    }
+  ]
+}

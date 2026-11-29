@@ -1,0 +1,44 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument uses hedging or qualifying language",
+      "original argument uses absolute declarative statements",
+      "view change"
+    ],
+    "theoretical_construct": "Epistemic certainty in the OP's language (hedged vs. absolute assertion)",
+    "secondary_constructs": [
+      "hedging/qualifying language",
+      "absolute declarative statements"
+    ],
+    "domain": "Online argument discussions (Reddit r/ChangeMyView)",
+    "queries": [
+      "hedging language and persuasion attitude change online debate",
+      "epistemic modality certainty markers and opinion change",
+      "ChangeMyView original post hedging view change likelihood",
+      "linguistic uncertainty tentative language vs assertive language persuasion openness",
+      "hedging absolute statements view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_hedging_qualifying_language",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument predominantly or clearly uses hedging or qualifying language in its own assertions, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only argument (OP's own assertions; ignore quoted text from others and marked edits/updates). Output 1 if the OP's main claims are softened with hedges/qualifiers (e.g. maybe, I think, perhaps, might, generally, in most cases, somewhat, unless). Output 0 otherwise."
+    },
+    {
+      "name": "op_absolute_declarative_statements",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument predominantly states claims as absolute, unqualified declaratives, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only argument (OP's own assertions; ignore quotes from others and marked edits/updates). Output 1 if the OP's main claims are stated categorically without qualification (e.g. always, never, obviously, all, undeniably, plain declaratives). Output 0 otherwise. Judged independently of the hedging feature; both may be 0 or mixed cases handled by the rubric, not by inference from the other."
+    }
+  ]
+}

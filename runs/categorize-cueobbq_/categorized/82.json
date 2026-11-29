@@ -1,0 +1,41 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "specific, concrete illustrative examples",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Concrete exemplification in counter-arguments",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concrete examples in counter-arguments and persuasion change of view",
+      "exemplification effect illustrative examples persuasive argument attitude change",
+      "r/ChangeMyView counter-argument specific examples original poster delta",
+      "exemplar-based reasoning anecdotal versus abstract arguments online persuasion",
+      "concrete examples counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_comment_uses_concrete_example",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment (by other users) uses a specific, concrete illustrative example to support its counter-argument.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. Read each comment. A comment counts if it gives a specific, concrete example (named case, particular event, person, situation, or detailed scenario) to illustrate or support its point; generic abstract claims or vague 'for example, people' statements do not count. Output 1 if any comment counts, else 0. Do not use conversation or any view-change announcements."
+    },
+    {
+      "name": "concrete_example_comment_count",
+      "dtype": "numeric",
+      "definition": "Number of OC_comments comments that use a specific, concrete illustrative example.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. Apply the same rubric as any_comment_uses_concrete_example to each comment separately (specific named case, event, or detailed scenario illustrating the point). Output the integer count of qualifying comments (0 if none). Do not use conversation."
+    }
+  ]
+}

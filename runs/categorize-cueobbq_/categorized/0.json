@@ -1,0 +1,37 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument",
+      "explicit comparison to established scientific norms",
+      "explicit comparison to established historical norms",
+      "comparison absent vs present",
+      "view change"
+    ],
+    "theoretical_construct": "Use of explicit comparisons to established scientific or historical norms in the original argument",
+    "secondary_constructs": [
+      "established scientific norms",
+      "established historical norms",
+      "absence of such comparisons (comparator)"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "appeal to scientific or historical norms in argument and persuasion view change",
+      "analogical and normative comparison in argumentation and attitude change online debate",
+      "ChangeMyView original post argument historical precedent scientific consensus delta",
+      "reference to authority, precedent, and consensus as rhetorical strategy and persuasion resistance",
+      "scientific historical norm comparison view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "explicit_norm_comparison_in_argument",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument explicitly compares the view or situation to an established scientific or historical norm, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, not OC_comments). Exclude marked post-discussion edits/updates. Output 1 if the OP, in their own assertions (or a quoted source adopted as support), explicitly compares their claim/topic to an established scientific norm/consensus/standard or a historical norm/precedent/practice (e.g. 'as in science, ...', 'historically, societies...', 'unlike accepted scientific method'). Output 0 if no such explicit comparison; vague mention without comparison, or purely personal/contemporary reasoning, is 0."
+    }
+  ]
+}

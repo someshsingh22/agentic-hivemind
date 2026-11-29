@@ -1,0 +1,35 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments contain direct textual quotations from the original post",
+      "explicit text reuse vs. avoiding it",
+      "view change"
+    ],
+    "theoretical_construct": "Explicit quotation of the original post in counter-arguments (direct text reuse)",
+    "secondary_constructs": [
+      "comparison with counter-arguments avoiding explicit text reuse"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "quotation of original post in counter-arguments and persuasion view change",
+      "explicit text reuse in rebuttals and attitude change online debate",
+      "r/ChangeMyView counter-argument quoting original poster delta",
+      "engagement with interlocutor's wording, quoting, and persuasion in argumentation",
+      "quoting original post counterarguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "counterarg_quotes_op_text",
+      "dtype": "binary",
+      "definition": "1 if any OTHER-user comment in OC_comments directly and verbatim quotes text from the OP's title or argument, else 0.",
+      "source_columns": [
+        "OC_comments",
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, judge whether it contains an explicit direct quotation of the OP's post (title or argument): verbatim or near-verbatim OP wording set off by quotation marks or '>' blockquote and attributable to the OP's post. Quotes of other sources or of other commenters do not count; quotation marks alone do not suffice if the text is not from the OP post. Compare against title and argument text. Output 1 if at least one comment qualifies; 0 if none (explicit text reuse avoided)."
+    }
+  ]
+}

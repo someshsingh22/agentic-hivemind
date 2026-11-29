@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original poster's argument",
+      "direct plea for non-violence (hypothesis text contains garbled word 'non-violация')",
+      "view change likelihood"
+    ],
+    "theoretical_construct": "Explicit appeal for non-violence in the OP's argument",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "nonviolence appeal persuasion attitude change online debate",
+      "explicit plea for nonviolence argument and likelihood of view change",
+      "r/ChangeMyView original poster argument nonviolence appeal delta",
+      "moral appeal pacifism rhetoric persuasion receptiveness opinion change",
+      "nonviolence plea view change CMV"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_direct_nonviolence_plea",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument contains a direct plea or call for non-violence (urging that violence not be used), else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, OC_comments, conversation). Output 1 if the OP, in their own voice, explicitly urges or pleads for non-violence/against using violence (e.g., 'violence is never the answer, we must not resort to it'). Output 0 if violence is merely discussed, described, or opposed without a direct plea, or if it appears only in quoted text attributed to others. Ignore explicitly marked post-discussion edits/updates. The hypothesis wording contains a garbled token 'non-violация'; interpreted as 'non-violence'."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "specific verifiable procedural examples",
+      "solely abstract theoretical rebuttals",
+      "original post view-change rate"
+    ],
+    "theoretical_construct": "Concreteness of counter-argument evidence (specific procedural examples vs abstract theory)",
+    "secondary_constructs": [
+      "verifiability of examples",
+      "abstract theoretical rebuttal"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concrete examples versus abstract arguments persuasion attitude change online debate",
+      "procedural examples in counter-arguments and opinion change in ChangeMyView",
+      "Reddit ChangeMyView counter-argument specificity and original poster view change",
+      "exemplars vs abstract reasoning evidence type persuasion argument quality",
+      "concrete verifiable examples abstract rebuttals view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_specific_procedural_example_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment gives a specific, verifiable procedural example in its rebuttal.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list (other users' comments only). For each comment, judge whether it uses a specific, checkable example of a concrete procedure/process/case (named steps, actual rule, real documented practice or event) to rebut the OP. Generic hypotheticals or abstract principles do not count. Output 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "relies_solely_on_abstract_theoretical_rebuttal",
+      "dtype": "binary",
+      "definition": "1 if all OC_comments comments rebut only with abstract theoretical reasoning and none gives a specific verifiable procedural example.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Judge each comment: abstract/theoretical = general principles, conceptual or logical argument without specific verifiable procedural examples. Output 1 if every comment is abstract/theoretical (and at least one comment exists), 0 otherwise (including if any specific procedural example appears)."
+    }
+  ]
+}

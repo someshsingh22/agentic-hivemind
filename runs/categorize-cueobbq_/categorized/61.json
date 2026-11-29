@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "second-person direct address",
+      "third-person analysis",
+      "original poster view-change rate"
+    ],
+    "theoretical_construct": "Second-person direct address versus third-person analytic framing in counter-arguments",
+    "secondary_constructs": [
+      "counter-argument address style",
+      "third-person analytic framing"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "second-person address counter-arguments persuasion opinion change online debate",
+      "direct address versus impersonal third-person argumentation attitude change",
+      "ChangeMyView counter-argument style original poster view change",
+      "interpersonal pronoun use you-language persuasion online argument success",
+      "second-person address view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "direct_address_comment_present",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments uses second-person direct address toward the OP as a main mode of its argument.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list; read each comment (ignore quoted OP text). A comment is 'direct address' if it mainly addresses the OP with you/your/you're (e.g., 'you assume...', 'your view...') to make its argument. Output 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "third_person_analysis_comment_present",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments mainly argues through third-person analysis (about people, groups, things, or the issue) without addressing the OP directly.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list; read each comment (ignore quoted OP text). A comment qualifies if its argument is mainly impersonal/third-person analysis (they, people, it, the policy) and does not mainly address the OP as 'you'. Output 1 if any comment qualifies, else 0. Scored independently from direct_address_comment_present; a row may have both or neither."
+    }
+  ]
+}

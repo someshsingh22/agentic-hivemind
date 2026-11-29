@@ -1,0 +1,36 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "redrafting the OP's viewpoint from a nuanced perspective before refutation",
+      "view change"
+    ],
+    "theoretical_construct": "Redrafting (nuanced restatement of OP's view before refutation) in counter-arguments",
+    "secondary_constructs": [
+      "nuanced reformulation of OP's viewpoint",
+      "refutation following restatement"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "rebuttal restatement of opponent's position and persuasion in online debate",
+      "steelmanning charitable reinterpretation before counter-argument and attitude change",
+      "ChangeMyView counter-arguments restating original poster's view and delta outcome",
+      "Rapoport's rules reformulation, charitable interpretation, paraphrasing in argumentation and opinion change",
+      "redrafting nuanced restatement refutation view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_nuanced_redraft_then_refute",
+      "dtype": "binary",
+      "definition": "1 if any OC_comments comment rewrites the OP's viewpoint in a more nuanced form and then refutes it.",
+      "source_columns": [
+        "argument",
+        "title",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a list of comments by other users. Read title+argument as the OP's view. For each comment, judge jointly: (a) it restates/rewrites the OP's viewpoint in a reframed, more nuanced or refined version (not mere quoting or a verbatim repeat), AND (b) after that restatement it goes on to rebut or refute the view. Output 1 if at least one comment satisfies both (a) and (b); otherwise 0. Do not use delta or award language."
+    }
+  ]
+}

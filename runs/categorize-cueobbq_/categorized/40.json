@@ -1,0 +1,36 @@
+{
+  "constructs": {
+    "surface_features": [
+      "single counterargument",
+      "highly-rated counterargument",
+      "attribution replies",
+      "original poster replies"
+    ],
+    "theoretical_construct": "Salience of a lone highly-rated counterargument and OP acknowledgment/attribution behavior",
+    "secondary_constructs": [
+      "counterargument count",
+      "counterargument rating",
+      "OP reply frequency"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "highly upvoted counterargument original poster attribution replies online debate",
+      "single dominant counterargument effect on author acknowledgment in online discussion",
+      "ChangeMyView original poster replies crediting counterarguments",
+      "social endorsement of counterarguments and acknowledgment behavior in persuasion forums",
+      "single top-rated counterargument OP attribution replies"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_comment_count",
+      "dtype": "numeric",
+      "definition": "Number of counter-argument comments in OC_comments.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "json.loads(OC_comments); len(list). Missing/unparseable -> 0. Single-counterargument indicator can be derived as count==1."
+    }
+  ]
+}

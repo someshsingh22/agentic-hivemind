@@ -1,0 +1,33 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "direct quotations from the original post",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Direct quotation of the original post in counter-arguments (explicit engagement with the OP's wording)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "quoting original post in counter-arguments persuasion view change online debate",
+      "explicit quotation and textual engagement in rebuttals and attitude change",
+      "ChangeMyView counter-argument quotation of original poster opinion change",
+      "quote-reply, uptake, and responsiveness in online argumentation persuasion",
+      "quoted original post counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_comment_quotes_op_text",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment directly quotes wording from the OP's title or argument, else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment alongside the OP's title and argument. A comment counts if it reproduces a passage of the OP's own wording as a quotation (e.g., in quote marks or '>' blockquote) and attributes it to or uses it as the OP's text. Do not count quotations of third-party sources, or paraphrases without verbatim OP wording. Output 1 if any comment qualifies, else 0; if OC_comments is empty or unparseable, 0."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments quote the original poster's text",
+      "quoting versus paraphrasing",
+      "probability of view change"
+    ],
+    "theoretical_construct": "Explicit quotation of the original poster's text in counter-arguments (quoting vs paraphrasing)",
+    "secondary_constructs": [
+      "paraphrasing as comparator"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "direct quotation of original post in counter-arguments and persuasion view change",
+      "quoting versus paraphrasing in argumentative replies and opinion change",
+      "ChangeMyView counter-argument quoting original poster delta",
+      "conversational uptake, quote-reply, and attitude change in online debate",
+      "quoting OP counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_comment_quotes_op_text",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment explicitly quotes verbatim text from the OP's title or argument.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. For each comment, judge whether it explicitly quotes the OP's wording from title/argument (verbatim or near-verbatim passage, e.g. in quote marks or '>' blockquote, that matches OP text). Quotes of other sources or of other commenters do not count. Output 1 if any comment does, else 0."
+    },
+    {
+      "name": "any_comment_paraphrases_op_without_quoting",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment restates the OP's claims in its own words and no comment quotes the OP.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. For each comment, judge whether it restates OP's view/argument in its own words without explicit quotation. Output 1 if at least one comment paraphrases the OP and any_comment_quotes_op_text would be 0 (no comment quotes); otherwise 0. Comments with neither are not counted."
+    }
+  ]
+}

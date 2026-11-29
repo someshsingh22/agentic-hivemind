@@ -1,0 +1,48 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments acknowledge OP's validity",
+      "acknowledgment precedes a narrower specific caveat",
+      "immediate blanket contradiction as comparator",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Validation-then-qualification (acknowledge-then-caveat) counter-argument style versus blanket contradiction",
+    "secondary_constructs": [
+      "explicit acknowledgment of OP validity",
+      "narrow specific caveat",
+      "immediate blanket contradiction"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concession before disagreement counter-argument persuasion attitude change online debate",
+      "validation then qualification versus blanket rebuttal opinion change",
+      "ChangeMyView acknowledging original poster validity specific caveat delta",
+      "face-saving politeness, concessive rebuttal, and persuasion success in online argument",
+      "acknowledge-then-caveat versus contradiction view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_acknowledge_then_narrow_caveat_comment",
+      "dtype": "binary",
+      "definition": "1 if any single OC_comments comment explicitly acknowledges the OP's point as valid and then introduces a narrower, specific caveat.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of other users' comments). Judge each comment jointly: (a) it explicitly acknowledges validity/reasonableness of the OP's view or point (per argument) BEFORE (b) raising a narrow, specific caveat/exception (not a general rejection). Both must be in the same comment and in that order. Output 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "has_immediate_blanket_contradiction_comment",
+      "dtype": "binary",
+      "definition": "1 if any OC_comments comment opens with a broad contradiction of the OP's view without first acknowledging validity.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. For each comment, output qualifies if it directly rejects the OP's overall view in general/sweeping terms from the start, with no prior explicit acknowledgment of validity and no narrow caveat framing. Output 1 if any comment qualifies, else 0."
+    }
+  ]
+}

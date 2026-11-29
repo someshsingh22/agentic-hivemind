@@ -1,0 +1,48 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments acknowledge OP's valid point",
+      "acknowledgment occurs before introducing the discrepancy",
+      "pure refutation comparator",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Validating (concession-first) counter-argument style versus pure refutation",
+    "secondary_constructs": [
+      "explicit acknowledgment of OP's valid point",
+      "ordering: acknowledgment before discrepancy",
+      "pure refutation as comparator"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concession-first rebuttal acknowledgment persuasion attitude change online debate",
+      "face-saving validation before disagreement and view change",
+      "ChangeMyView counter-argument acknowledging OP point delta rate",
+      "two-sided messages, concessive refutation, refutational rhetoric persuasion",
+      "acknowledgment before rebuttal view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "ack_valid_point_before_discrepancy",
+      "dtype": "binary",
+      "definition": "At least one OC_comments comment explicitly acknowledges the OP's underlying valid point before introducing a disagreement or discrepancy.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; read each comment against the OP's argument. For each comment, judge whether it (a) explicitly states that some underlying point of the OP is valid/reasonable/correct AND (b) then raises a discrepancy, counterpoint or disagreement afterward in the text. Both must hold in the same comment, with acknowledgment first. Generic politeness or acknowledgment after the disagreement does not count. Output 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "pure_refutation_only",
+      "dtype": "binary",
+      "definition": "Comparator: counter-arguments challenge the OP without any explicit acknowledgment of a valid OP point in any comment.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; read each comment against the OP's argument. Output 1 if at least one comment refutes/challenges the OP's view AND no comment explicitly acknowledges any valid point of the OP (before or after). Output 0 otherwise (including when some comment acknowledges a valid point, or no comment refutes)."
+    }
+  ]
+}

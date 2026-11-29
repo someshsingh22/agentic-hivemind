@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "post creation timestamp",
+      "later position within dataset period",
+      "view change"
+    ],
+    "theoretical_construct": "Temporal position of post creation within the dataset period",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "post timing temporal trend persuasion success online debate view change",
+      "time period effects on opinion change in ChangeMyView discussions",
+      "Reddit ChangeMyView posting date and delta awarded likelihood",
+      "temporal drift community norms persuasion outcomes online forums",
+      "post creation time view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "post_time_position",
+      "dtype": "numeric",
+      "definition": "Post creation time as a fraction of the dataset period, from earliest (0) to latest (1) post_created_utc.",
+      "source_columns": [
+        "post_created_utc"
+      ],
+      "kind": "code",
+      "spec": "t=pd.to_numeric(df.post_created_utc, errors='coerce'); post_time_position=(t-t.min())/(t.max()-t.min()); min/max over all rows in the supplied data; missing stays NaN."
+    }
+  ]
+}

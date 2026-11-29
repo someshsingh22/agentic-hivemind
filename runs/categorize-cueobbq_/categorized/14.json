@@ -1,0 +1,44 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "concrete real-world examples",
+      "abstract reasoning",
+      "view change"
+    ],
+    "theoretical_construct": "Concreteness of counter-argument evidence (exemplification vs abstract reasoning)",
+    "secondary_constructs": [
+      "abstract reasoning as comparator"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concrete examples versus abstract reasoning persuasion attitude change",
+      "exemplification effect in counter-argument persuasiveness online debate",
+      "ChangeMyView counter-arguments real-world examples opinion change",
+      "anecdotal evidence vs statistical or abstract argument persuasion frameworks",
+      "concrete examples counterarguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_primarily_concrete_examples",
+      "dtype": "binary",
+      "definition": "1 if the counter-arguments in OC_comments mainly rely on concrete real-world examples rather than abstract reasoning.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (comments by other users). Read each comment and judge its main support: concrete real-world examples (specific cases, events, data instances, named situations, personal experiences) vs abstract reasoning (general principles, logic, hypotheticals without specific real cases). Output 1 if the comments overall rely mainly on concrete real-world examples; 0 if they mainly rely on abstract reasoning or mixed-with-abstract-dominant. Ignore any view-change announcements."
+    },
+    {
+      "name": "oc_primarily_abstract_reasoning",
+      "dtype": "binary",
+      "definition": "1 if the counter-arguments in OC_comments mainly rely on abstract reasoning rather than concrete real-world examples.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Judge overall main support across the comments: 1 if mainly abstract reasoning (general principles, logical argument, hypotheticals) with no dominant concrete real-world examples; else 0. Ignore view-change announcements."
+    }
+  ]
+}

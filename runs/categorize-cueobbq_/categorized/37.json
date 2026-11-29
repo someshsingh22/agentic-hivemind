@@ -1,0 +1,36 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "explicit contrast with the original poster's view",
+      "relatable real-world personal experience",
+      "view change"
+    ],
+    "theoretical_construct": "Personal experience-based counter-argumentation (anecdotal evidence contrasted with OP's view)",
+    "secondary_constructs": [
+      "explicit contrast with OP's view",
+      "relatability of the experience"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "anecdotal personal experience counter-arguments persuasion view change online debate",
+      "narrative evidence versus statistical evidence in persuasion Reddit ChangeMyView",
+      "ChangeMyView counter-arguments personal experience opinion change original poster",
+      "self-disclosure and storytelling in argumentation attitude change online forums",
+      "personal experience counterargument contrast view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_explicit_contrast_relatable_personal_experience",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment explicitly contrasts the OP's view with a relatable real-world personal experience of the commenter or someone they know.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list; read each comment alongside the OP's argument. For each comment, judge jointly: (a) it describes a real-world personal experience (the commenter's own or a first-hand one) not hypothetical or purely cited statistics, (b) the experience is relatable (ordinary, plausibly shared by the OP or readers), and (c) the comment explicitly sets it against the OP's stated view (e.g., 'you say X, but in my case Y'). All three must hold within the same comment. Output 1 if any comment qualifies, else 0. Ignore conversation and delta-award or view-change announcements."
+    }
+  ]
+}

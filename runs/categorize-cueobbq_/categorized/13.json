@@ -1,0 +1,46 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments validate OP's personal dignity or effort",
+      "validation comes before corrective logic",
+      "purely logical refutation as comparator",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Face-affirming (validating) counter-argument style preceding rebuttal vs purely logical refutation",
+    "secondary_constructs": [
+      "validation of OP's dignity or effort",
+      "ordering of validation before corrective argument",
+      "purely logical refutation"
+    ],
+    "domain": "Online persuasive discussions (Reddit r/ChangeMyView), OP and counter-arguments",
+    "queries": [
+      "face-affirming validation before rebuttal and opinion change in online debate",
+      "politeness and positive face-work versus purely rational refutation in persuasion",
+      "r/ChangeMyView counter-argument validation of original poster and view change",
+      "empathic acknowledgment, rapport, and rational argument in persuasion success",
+      "validation before refutation view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "validates_op_dignity_or_effort_before_correction",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's comment explicitly validates the OP's personal dignity or effort and does so before presenting its corrective argument.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list). Judge each comment separately and jointly: it must (a) explicitly affirm the OP's personal worth, dignity, or effort (e.g., praising their thoughtfulness, effort, or acknowledging their feelings as legitimate), AND (b) place that affirmation before the comment's corrective/counter logic. Generic politeness, greetings, or thanks alone do not count. Output 1 if any comment meets both, else 0."
+    },
+    {
+      "name": "purely_logical_refutation_only",
+      "dtype": "binary",
+      "definition": "1 if the counter-arguments are purely logical refutation with no explicit validation of the OP's dignity or effort in any comment.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Output 1 if comments present corrective reasoning/evidence/counterexamples and NO comment explicitly validates the OP's personal dignity or effort (before or after the correction); else 0. Must be judged positively from the comment content, not inferred from absence of the validation feature alone: require that the comments do contain corrective logic."
+    }
+  ]
+}

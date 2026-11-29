@@ -1,0 +1,46 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments identifying logical contradictions within the OP's own stated premises",
+      "counter-arguments citing external evidence",
+      "view-change rates"
+    ],
+    "theoretical_construct": "Internal-inconsistency critique versus external-evidence critique in counter-argumentation",
+    "secondary_constructs": [
+      "internal logical contradiction",
+      "external evidence citation"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "internal inconsistency critique versus evidence-based counterargument persuasion view change",
+      "immanent critique logical contradiction versus empirical evidence in argumentation attitude change",
+      "r/ChangeMyView counter-argument type and original poster delta",
+      "self-contradiction rebuttal versus factual evidence persuasion online debate",
+      "contradiction versus evidence counterarguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "counter_identifies_op_premise_contradiction",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's comment in OC_comments argues that the OP's own stated premises contradict each other or the OP's conclusion.",
+      "source_columns": [
+        "argument",
+        "title",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Read OP title+argument for the OP's premises, then judge each comment. Output 1 if any comment points out a logical contradiction/inconsistency internal to the OP's own stated premises (not merely disagreement or outside facts); else 0. Ignore delta-award language."
+    },
+    {
+      "name": "counter_cites_external_evidence",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's comment in OC_comments cites external evidence (data, studies, sources, documented facts) against the OP's view.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Output 1 if any comment uses external evidence such as statistics, studies, named sources, links, or documented real-world facts as support for its counter-argument; else 0. Personal opinion or reasoning alone is 0."
+    }
+  ]
+}

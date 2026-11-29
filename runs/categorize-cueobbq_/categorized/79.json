@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original poster's argument",
+      "explicit personal experience narrative",
+      "view change"
+    ],
+    "theoretical_construct": "Personal experience narrative in the OP's argument (narrative/anecdotal evidence)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "personal narrative anecdotal evidence persuasion attitude change online debate",
+      "storytelling self-disclosure effect on opinion change in ChangeMyView",
+      "Reddit ChangeMyView original poster personal experience view change",
+      "narrative versus statistical evidence persuasiveness online argumentation",
+      "personal experience narrative OP view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_explicit_personal_experience_narrative",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument text contains an explicit narrative of the OP's own personal experience.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, not OC_comments). Output 1 if the OP themself recounts a concrete experience they personally lived (specific events or situations that happened to them, in first person, e.g. 'when I worked at...,' 'my friend and I...' involving the OP). Output 0 if only opinions, general claims, hypotheticals, or experiences of others/quoted sources attributed to someone else. Ignore text in marked edits/updates added after discussion (EDIT/UPDATE). Quotation marks alone do not decide attribution; judge by who the experience belongs to. A passing first-person mention of belief without an event is 0."
+    }
+  ]
+}

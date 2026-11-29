@@ -1,0 +1,46 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "named real-world analogies",
+      "specific historical or scientific examples",
+      "abstract logical rebuttals",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Analogical reasoning with concrete named examples versus abstract logical argumentation in counter-arguments",
+    "secondary_constructs": [
+      "concrete exemplification",
+      "abstract logical rebuttal"
+    ],
+    "domain": "Online persuasion in Reddit r/ChangeMyView discussions",
+    "queries": [
+      "analogical reasoning concrete examples persuasion attitude change online debate",
+      "named historical analogies versus abstract logical arguments persuasiveness",
+      "ChangeMyView counter-arguments analogies examples view change delta",
+      "concrete exemplars vs abstract reasoning argument persuasion illustrative evidence",
+      "real-world analogy counterargument persuasion view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_named_real_world_analogy",
+      "dtype": "binary",
+      "definition": "Whether any OTHER user's counter-argument in OC_comments uses a named, real-world historical or scientific analogy/example.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment separately. Output 1 if at least one comment draws an analogy or comparison to a specific named real-world case (e.g., named historical event/person, named scientific phenomenon/study) to support its point; generic hypotheticals or unnamed examples do not count. Else 0."
+    },
+    {
+      "name": "is_abstract_logical_rebuttal_only",
+      "dtype": "binary",
+      "definition": "Whether the counter-arguments are abstract logical rebuttals with no named real-world analogy or example.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Output 1 if at least one comment rebuts the OP via abstract logical reasoning (premises, inference, definitions, consistency) AND no comment contains a named real-world analogy or example (has_named_real_world_analogy=0). Else 0."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "constructs": {
+    "surface_features": [
+      "specific counter-arguments",
+      "citing empirical examples",
+      "discussions lacking such evidence",
+      "original poster view change"
+    ],
+    "theoretical_construct": "Empirical evidence use (specific example-based evidence) in counter-arguments",
+    "secondary_constructs": [
+      "counter-argument specificity",
+      "comparison with counter-arguments lacking empirical examples"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "empirical evidence in counter-arguments and persuasion view change online debate",
+      "exemplars and concrete evidence persuasive effectiveness argumentation attitude change",
+      "r/ChangeMyView counter-arguments evidence examples original poster delta",
+      "evidence-based argument quality, anecdotal and statistical evidence, and opinion change in online forums",
+      "specific empirical examples counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_specific_empirical_counterargument",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment makes a specific counter-argument to the OP that cites a concrete empirical example, else 0.",
+      "source_columns": [
+        "argument",
+        "title",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (comments by other users). Read each comment jointly with title and argument for context. A comment qualifies only if it BOTH (a) directly counters a specific claim of the OP and (b) cites a concrete empirical example (named case, event, study, statistic, data, or documented real-world instance, including a specific personal experience used as evidence). Generic assertions, hypotheticals, opinion, or vague appeals ('studies show') without specifics do not count. Output 1 if any comment qualifies; 0 if none do (comparator: lacking such evidence). Ignore any delta/view-change announcements."
+    }
+  ]
+}

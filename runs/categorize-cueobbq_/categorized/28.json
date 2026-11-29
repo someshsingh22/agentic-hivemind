@@ -1,0 +1,44 @@
+{
+  "constructs": {
+    "surface_features": [
+      "at least three distinct counter-argument comments",
+      "fewer than three counter-argument comments",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Number of distinct counter-arguments (volume of opposing arguments)",
+    "secondary_constructs": [
+      "three-comment threshold",
+      "comparison with fewer counter-arguments"
+    ],
+    "domain": "unspecified (online discussions with original posters)",
+    "queries": [
+      "number of counter-arguments and opinion change in online persuasion",
+      "exposure to multiple opposing arguments attitude change original poster",
+      "r/ChangeMyView counter-argument count original poster view change",
+      "argument quantity persuasion multiple dissenting replies belief updating",
+      "three counter-arguments change view probability"
+    ]
+  },
+  "features": [
+    {
+      "name": "counter_argument_comment_count",
+      "dtype": "numeric",
+      "definition": "Number of comments in the parsed OC_comments list (comments by other users).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "import json; lst=json.loads(OC_comments) if valid else []; count=len(set(c.strip() for c in lst if c.strip())) (distinct by exact text, non-empty). Missing/unparseable -> 0. Counts comments, not necessarily commenters."
+    },
+    {
+      "name": "has_three_or_more_counter_arguments",
+      "dtype": "binary",
+      "definition": "1 if the row has at least three distinct counter-argument comments, 0 if fewer.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "1 if counter_argument_comment_count >= 3 else 0."
+    }
+  ]
+}

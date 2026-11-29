@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original post's argument",
+      "explicit acknowledgment of potential counterpoints",
+      "view changing (delta)"
+    ],
+    "theoretical_construct": "Explicit acknowledgment of counterarguments in the OP's argument (two-sided argumentation)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "two-sided argumentation counterargument acknowledgment persuasion attitude change",
+      "refutational vs one-sided message effects on openness to changing views",
+      "ChangeMyView original post acknowledging opposing views and view change delta",
+      "open-mindedness intellectual humility in argument and belief revision online debate",
+      "original post counterpoint acknowledgment view change likelihood"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_acknowledges_counterpoints",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text explicitly acknowledges possible counterpoints or opposing views, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, not OC_comments, not conversation); ignore explicitly marked post-discussion edits/updates. Output 1 if the OP, in their own voice, explicitly mentions or concedes potential counterarguments, objections, opposing views, or weaknesses in their position (e.g., 'some may argue...', 'I know the counterargument is...', 'I can see the other side'). Output 0 if there is no such explicit acknowledgment. Merely stating a strong opinion, or quoting others only for rebuttal without framing as a counterpoint, does not count unless the OP explicitly raises a counterpoint. Do not infer from implicit hedging."
+    }
+  ]
+}

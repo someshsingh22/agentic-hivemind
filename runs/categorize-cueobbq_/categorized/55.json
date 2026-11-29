@@ -1,0 +1,36 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "explicit validation of the original poster's emotional experience",
+      "validation occurs before logical rebuttal",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Emotional validation preceding rebuttal in counter-arguments",
+    "secondary_constructs": [
+      "logical rebuttal",
+      "original poster's emotional experience"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "emotional validation in counter-arguments and persuasion view change",
+      "validation before rebuttal sequencing online argumentation attitude change",
+      "r/ChangeMyView counter-argument emotional validation original poster delta",
+      "empathy acknowledgment, supportive disagreement, and persuasion in online debate",
+      "emotional validation rebuttal view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "validates_op_emotion_before_rebuttal_any_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments explicitly validates the OP's emotional experience before giving its logical rebuttal, else 0.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a list of comments by other users; read each comment together with the OP's argument for context. For each comment, mark it positive only if it (a) explicitly acknowledges or validates the OP's feelings/emotional experience (e.g., 'it's understandable you feel upset') and (b) contains a logical rebuttal of the OP's view, and (c) the validation appears earlier in the comment than the rebuttal. Generic politeness, greeting, or validation of the opinion's logic only does not count. Output 1 if any comment is positive; 0 otherwise (including no comments or no rebuttal). Do not use conversation or delta."
+    }
+  ]
+}

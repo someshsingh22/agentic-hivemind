@@ -1,0 +1,32 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original poster",
+      "explicit request for emotional support or assistance",
+      "argument text",
+      "view change"
+    ],
+    "theoretical_construct": "OP explicit help-seeking (emotional support or assistance request)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView original posts",
+    "queries": [
+      "help-seeking requests for emotional support and persuasion success in online debate",
+      "explicit support request versus argumentative posts and opinion change on Reddit ChangeMyView",
+      "r/ChangeMyView original poster emotional support request view change likelihood",
+      "social support seeking, self-disclosure and receptiveness to counterarguments in online forums",
+      "emotional support request ChangeMyView view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_requests_support_or_assistance",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text explicitly asks readers for emotional support or personal assistance, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, comments, or conversation). Ignore text in quoted material attributed to others and marked post-discussion edits/updates. Output 1 if the OP explicitly requests emotional support (e.g., comfort, reassurance, empathy) or assistance (e.g., help coping or dealing with a personal situation, advice for themselves) from readers; merely stating a view, or asking to be shown wrong, counts as 0. Otherwise 0."
+    }
+  ]
+}

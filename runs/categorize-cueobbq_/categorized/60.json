@@ -1,0 +1,37 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "explicit acknowledgment of validity of a specific component of the original argument",
+      "followed by a counter-example",
+      "view change rate"
+    ],
+    "theoretical_construct": "Concession-before-rebuttal (acknowledgment then counter-example) in counter-arguments",
+    "secondary_constructs": [
+      "explicit acknowledgment of validity",
+      "specific component of original argument",
+      "counter-example"
+    ],
+    "domain": "Online argumentation / discussions (counter-arguments to an original argument)",
+    "queries": [
+      "concession before counter-example persuasion view change",
+      "acknowledging validity of opponent's point then rebutting, attitude change in online debate",
+      "ChangeMyView counter-arguments concession counterexample opinion change",
+      "refutational two-sided argument, conciliatory rebuttal, politeness and persuasion success",
+      "concession counter-example view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "concede_then_counterexample",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment explicitly grants validity of a specific component of the OP's argument and then presents a counter-example.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; read each comment against the OP argument. Per comment, require jointly: (a) explicit statement that a specific part of the OP's argument is valid/correct/fair (not generic politeness or vague agreement), AND (b) afterwards in the same comment, a concrete counter-example against the OP's view. Output 1 if any comment meets both in that order, else 0."
+    }
+  ]
+}

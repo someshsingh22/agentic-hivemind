@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "concrete personal anecdotes",
+      "abstract reasoning",
+      "original poster changing view"
+    ],
+    "theoretical_construct": "Narrative (anecdotal) versus abstract argumentation style in counter-arguments",
+    "secondary_constructs": [
+      "concrete personal anecdote",
+      "abstract reasoning"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "anecdotal evidence versus abstract reasoning persuasion view change",
+      "narrative versus statistical or logical argument persuasiveness online debate",
+      "ChangeMyView counter-argument personal experience opinion change",
+      "storytelling exemplars versus analytical argument attitude change",
+      "personal anecdotes abstract reasoning persuasion delta"
+    ]
+  },
+  "features": [
+    {
+      "name": "cm_has_personal_anecdote",
+      "dtype": "binary",
+      "definition": "1 if any counter-argument in OC_comments relies on a concrete personal anecdote (the commenter's own specific experience) as its main support.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list (other users' comments). Read each comment. Mark a comment as anecdotal if it recounts a specific first-person experience or event of the commenter and uses it to counter the OP. Output 1 if any comment is anecdotal, else 0. Quoted text from others or hypothetical examples do not count."
+    },
+    {
+      "name": "cm_has_abstract_reasoning",
+      "dtype": "binary",
+      "definition": "1 if any counter-argument in OC_comments argues mainly through abstract, general reasoning without concrete personal anecdotes.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments list. A comment is abstract if its main support is general principles, logic, definitions or generalized claims and it contains no specific personal anecdote. Output 1 if any comment is abstract, else 0. Judged independently of cm_has_personal_anecdote."
+    }
+  ]
+}

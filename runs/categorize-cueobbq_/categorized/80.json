@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument",
+      "explicit request for community feedback or advice",
+      "view change"
+    ],
+    "theoretical_construct": "OP explicit solicitation of community feedback or advice",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "feedback solicitation in original post and persuasion success online",
+      "help-seeking advice requests and attitude change in online debate",
+      "r/ChangeMyView original post requests for feedback and view change",
+      "question-asking openness to input, receptiveness and opinion change in online forums",
+      "advice request view change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_explicitly_requests_feedback_or_advice",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument text explicitly asks the community for feedback, advice, or input.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, not OC_comments, not conversation). Exclude text in marked edits/updates added after the discussion and quoted text from others. Output 1 if the OP, in their own words, explicitly asks readers/community for feedback, advice, opinions on their situation or view, or suggestions (e.g. 'what do you think', 'any advice', 'please tell me where I'm wrong'). Generic CMV framing alone, or rhetorical questions that are not directed at readers, do not count. Otherwise output 0."
+    }
+  ]
+}

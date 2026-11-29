@@ -1,0 +1,41 @@
+{
+  "constructs": {
+    "surface_features": [
+      "multi-turn reply interactions",
+      "conversation text",
+      "original poster changing view"
+    ],
+    "theoretical_construct": "Multi-turn conversational interaction (back-and-forth exchange)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "multi-turn conversational interaction and persuasion view change online debate",
+      "back-and-forth reply exchange sustained engagement attitude change ChangeMyView",
+      "Reddit ChangeMyView thread structure original poster delta",
+      "dialogue depth interactivity persuasion success online argumentation",
+      "multi-turn replies OP view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_multi_turn_reply_interaction",
+      "dtype": "binary",
+      "definition": "1 if the conversation text contains a back-and-forth exchange where a speaker posts again after a different speaker's turn.",
+      "source_columns": [
+        "conversation"
+      ],
+      "kind": "code",
+      "spec": "Split conversation into turns at line-start tags via regex r'(?m)^\\[([^\\]]+)\\]:'; get ordered speaker list. Return 1 if any speaker A appears, then a different speaker B, then A again (i.e. exists i<j<k with s[i]==s[k] and s[j]!=s[i]); else 0. Speaker identity of OP is not supplied, so any speaker pair counts. Cannot separate outcome announcements; limitation noted."
+    },
+    {
+      "name": "conversation_turn_count",
+      "dtype": "numeric",
+      "definition": "Number of tagged speaker turns in the conversation text.",
+      "source_columns": [
+        "conversation"
+      ],
+      "kind": "code",
+      "spec": "Count regex matches of r'(?m)^\\[([^\\]]+)\\]:' in conversation; 0 if missing."
+    }
+  ]
+}

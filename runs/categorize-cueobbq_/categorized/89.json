@@ -1,0 +1,49 @@
+{
+  "constructs": {
+    "surface_features": [
+      "ChangeMyView posters",
+      "substantive counterarguments",
+      "only supportive comments",
+      "view modification"
+    ],
+    "theoretical_construct": "Counterargument substantiveness versus supportive-only feedback",
+    "secondary_constructs": [
+      "supportive comments",
+      "substantive counterarguments"
+    ],
+    "domain": "Reddit r/ChangeMyView",
+    "queries": [
+      "substantive counterarguments and attitude change in online persuasion ChangeMyView",
+      "effect of counter-attitudinal versus supportive feedback on opinion change online",
+      "Reddit ChangeMyView counterarguments supportive comments view change delta",
+      "disagreement versus agreement responses persuasion belief revision online forums",
+      "counterarguments supportive comments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_substantive_counterargument",
+      "dtype": "binary",
+      "definition": "1 if any OTHER user's comment in OC_comments is a substantive counterargument to the OP's view.",
+      "source_columns": [
+        "OC_comments",
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list); read each comment against the OP's title and argument. Output 1 if at least one comment challenges the OP's view with reasoning, evidence or specific rebuttal (not a mere assertion of disagreement); else 0. Ignore delta and conversation."
+    },
+    {
+      "name": "only_supportive_comments",
+      "dtype": "binary",
+      "definition": "1 if all comments in OC_comments are supportive of the OP's view and none is a counterargument.",
+      "source_columns": [
+        "OC_comments",
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; judge each comment's stance toward the OP's view. Output 1 if every comment expresses support/agreement with no counterargument; else 0 (including mixed or neutral-only sets, empty list)."
+    }
+  ]
+}

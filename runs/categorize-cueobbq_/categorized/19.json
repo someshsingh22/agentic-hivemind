@@ -1,0 +1,55 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "specific factual data",
+      "verifiable citations",
+      "original poster changing view"
+    ],
+    "theoretical_construct": "evidentiary specificity of counter-arguments (factual data/citations)",
+    "secondary_constructs": [
+      "specific factual data",
+      "verifiable citations"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "evidence-based counter-arguments factual evidence persuasion view change online debate",
+      "citation of sources and statistics in rebuttals and attitude change",
+      "r/ChangeMyView counter-argument evidence use and original poster delta",
+      "informational influence, argument quality, and source citation in persuasion online",
+      "factual evidence counterarguments opinion change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_counterarg_specific_data_or_citation",
+      "dtype": "binary",
+      "definition": "Whether at least one OTHER user's comment in OC_comments provides specific factual data or a verifiable citation as support.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. Read each comment. A comment qualifies if it gives specific checkable facts (concrete statistics, figures, dates, named studies/laws/events) or a verifiable citation (URL, named source/author/publication) used to support its argument. Vague appeals, anecdotes, opinions or unsourced generalities do not qualify. Output 1 if at least one comment qualifies, else 0."
+    },
+    {
+      "name": "share_counterargs_with_specific_data_or_citation",
+      "dtype": "numeric",
+      "definition": "Proportion of OC_comments comments that provide specific factual data or verifiable citations.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments list. For each comment, judge 1 if it provides specific factual data or a verifiable citation (as defined: concrete figures, named studies/events, URL or named source used as support), else 0. Output the mean across comments (0-1); empty list -> 0."
+    },
+    {
+      "name": "counterarg_contains_url",
+      "dtype": "binary",
+      "definition": "Whether any comment in OC_comments contains a URL (code-based citation proxy).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "import json,re; cs=json.loads(OC_comments); 1 if any(re.search(r'https?://|www\\.', c) for c in cs) else 0; unparseable/empty -> 0."
+    }
+  ]
+}

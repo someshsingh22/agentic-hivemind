@@ -1,0 +1,43 @@
+{
+  "constructs": {
+    "surface_features": [
+      "multiple distinct counter-argument comments",
+      "single comment only",
+      "likelihood of view change"
+    ],
+    "theoretical_construct": "Number of distinct counter-arguments (multiple vs single)",
+    "secondary_constructs": [
+      "single-comment comparator"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "number of counter-arguments persuasion attitude change online debate",
+      "multiple opposing viewpoints exposure and opinion change",
+      "ChangeMyView number of replies and delta likelihood",
+      "argument volume, message multiplicity and persuasion success in online forums",
+      "multiple counterarguments view change CMV"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_comment_count",
+      "dtype": "numeric",
+      "definition": "Number of counter-argument comments in OC_comments for the discussion row.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "Parse OC_comments with json.loads; count list items (len); missing/unparseable -> NaN. Counts comments, not distinct commenters."
+    },
+    {
+      "name": "has_multiple_oc_comments",
+      "dtype": "binary",
+      "definition": "1 if the discussion has two or more counter-argument comments in OC_comments, 0 if exactly one.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "n=len(json.loads(OC_comments)); 1 if n>=2, 0 if n==1; rows with n==0 or unparseable -> missing (excluded from the comparison)."
+    }
+  ]
+}

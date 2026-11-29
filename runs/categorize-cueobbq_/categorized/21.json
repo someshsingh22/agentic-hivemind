@@ -1,0 +1,48 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original posts",
+      "first-person vulnerable admissions",
+      "distant third-person observations",
+      "view-change likelihood"
+    ],
+    "theoretical_construct": "Self-disclosure of vulnerability versus detached third-person framing in the original post",
+    "secondary_constructs": [
+      "first-person perspective",
+      "third-person observation",
+      "psychological distance"
+    ],
+    "domain": "Original posts in online discussion (Reddit r/ChangeMyView)",
+    "queries": [
+      "vulnerable self-disclosure persuasion openness to view change online",
+      "first-person admission versus third-person detached framing attitude change",
+      "Reddit ChangeMyView original post self-disclosure delta awarded",
+      "psychological distance construal level self-disclosure vulnerability persuasion receptivity",
+      "vulnerable self-disclosure third-person observation view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "first_person_vulnerable_admission",
+      "dtype": "binary",
+      "definition": "Whether the OP's own title/argument text contains a first-person admission of vulnerability (e.g., doubt, fault, weakness, struggle, uncertainty).",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument. Output 1 if the OP, speaking as 'I', explicitly admits a personal vulnerability, mistake, weakness, emotional difficulty, or uncertainty about themselves. Ignore quoted text from others and marked post-discussion edits/updates. Otherwise 0."
+    },
+    {
+      "name": "distant_third_person_observation",
+      "dtype": "binary",
+      "definition": "Whether the OP's title/argument contains detached third-person observations about others or the world, without personal involvement, as the comparator framing.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument. Output 1 if the post contains distant observations about other people, groups, or society framed in third person (they/people/he/she) and not tied to the OP's own experience. Ignore quoted material attributed to others and marked post-discussion edits. Otherwise 0. Scored independently of first_person_vulnerable_admission."
+    }
+  ]
+}

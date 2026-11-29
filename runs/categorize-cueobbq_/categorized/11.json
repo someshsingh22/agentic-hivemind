@@ -1,0 +1,63 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counterarguments by other users",
+      "measured, logical reasoning",
+      "emotional aggression",
+      "original poster changing their mind",
+      "ChangeMyView"
+    ],
+    "theoretical_construct": "Counterargument style: measured logical reasoning versus emotional aggression",
+    "secondary_constructs": [],
+    "domain": "ChangeMyView (Reddit) discussions",
+    "queries": [
+      "rational argumentation versus hostility persuasion online deliberation view change",
+      "logical reasoning incivility aggression attitude change counterarguments",
+      "ChangeMyView counterargument tone and original poster delta",
+      "civility, reasoned argument, and flaming in persuasion on Reddit",
+      "logical reasoning aggression persuasion ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_measured_logical_comment",
+      "dtype": "binary",
+      "definition": "1 if any counter-argument in OC_comments uses measured, logical reasoning in a calm tone.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. Judge each comment: 1 if it presents reasoned, structured argument (premises/inferences, evidence, or logical rebuttal) in a calm, measured, non-hostile tone. Row value = 1 if any comment qualifies, else 0. Do not use conversation or delta."
+    },
+    {
+      "name": "has_emotionally_aggressive_comment",
+      "dtype": "binary",
+      "definition": "1 if any counter-argument in OC_comments contains emotional aggression toward the OP or view.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. Judge each comment: 1 if it shows emotionally charged aggression (insults, hostility, anger, contempt, personal attacks). Row value = 1 if any comment qualifies, else 0. Do not use conversation or delta."
+    },
+    {
+      "name": "share_measured_logical_comments",
+      "dtype": "numeric",
+      "definition": "Proportion of counter-arguments in OC_comments that are measured and logical.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments list. For each comment label 1 if measured, logical reasoning in calm tone, else 0. Output mean across comments (0-1); empty list = missing."
+    },
+    {
+      "name": "share_emotionally_aggressive_comments",
+      "dtype": "numeric",
+      "definition": "Proportion of counter-arguments in OC_comments that show emotional aggression.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments list. For each comment label 1 if it contains emotional aggression (insults, hostility, anger, personal attacks), else 0. Output mean across comments (0-1); empty list = missing."
+    }
+  ]
+}

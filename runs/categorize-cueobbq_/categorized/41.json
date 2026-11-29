@@ -1,0 +1,35 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument text",
+      "explicit self-referential meta-commentary",
+      "platform mechanics (e.g., deltas, karma, subreddit rules, moderation, voting)",
+      "author status (e.g., OP's own account, credentials, newness, reputation)"
+    ],
+    "theoretical_construct": "Self-referential meta-commentary in the original argument",
+    "secondary_constructs": [
+      "platform mechanics references",
+      "author status references"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "meta-commentary self-reference original post persuasion view change online debate",
+      "platform-aware rhetoric author identity statements and attitude change in online discussions",
+      "r/ChangeMyView original poster meta-discussion delta likelihood",
+      "self-presentation, status claims, and metadiscourse as predictors of persuasion in Reddit",
+      "meta-commentary author status view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_platform_or_author_status_meta_commentary",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument explicitly comments on platform mechanics or on the author's own status; else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument (not title, OC_comments, or conversation). Ignore quoted text attributed to others and explicitly marked post-discussion edits/updates. Output 1 if the OP's own text explicitly refers to the platform's mechanics (e.g., deltas, karma/votes, subreddit rules, moderation, posting/removal, how CMV works) or to the OP's own status as author (e.g., being a new/throwaway account, OP reputation, credentials, 'as the OP'), as self-referential commentary about the post/posting rather than as part of the substantive argument. Otherwise 0. Ordinary first-person opinions or experiences do not count."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument text",
+      "specific counter-question markers",
+      "view change probability"
+    ],
+    "theoretical_construct": "Counter-question markers in the OP's argument (rhetorical/questioning style)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "question asking in persuasive argument and attitude change online",
+      "interrogative markers in original post and persuasion success",
+      "ChangeMyView original poster questions and view change delta",
+      "rhetorical questions, self-questioning, and openness to persuasion in online debate",
+      "counter-question markers view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_argument_has_counter_question_marker",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument contains a specific counter-question marker, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, comments, or conversation). Ignore quoted text attributed to others and marked post-discussion edits/updates. Output 1 if the OP's own text poses a question that anticipates or challenges a counter-position or invites counterargument (e.g. 'what would change my mind?', 'how could anyone argue otherwise?', 'but what about X?', 'why would someone disagree?'). Output 0 for no questions or only generic/unrelated questions. Output 0/1 only."
+    }
+  ]
+}

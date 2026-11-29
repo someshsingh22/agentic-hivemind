@@ -1,0 +1,57 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "explicit quantification of harm",
+      "systemic material harms",
+      "harms to third parties",
+      "versus asserting propositional falsity",
+      "view change"
+    ],
+    "theoretical_construct": "Quantified systemic material harm to third parties as counter-argument style (consequence-based vs. factual-falsity rebuttal)",
+    "secondary_constructs": [
+      "third-party harm",
+      "propositional falsity assertion"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "quantified harm arguments persuasion attitude change online debate",
+      "consequentialist versus factual rebuttal counter-argument persuasion",
+      "r/ChangeMyView counter-arguments third-party harm view change",
+      "statistical evidence of societal harm versus claim falsification persuasion",
+      "harm quantification counterarguments opinion change"
+    ]
+  },
+  "features": [
+    {
+      "name": "quantified_systemic_harm_to_third_parties",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment explicitly quantifies systemic material harm to third parties.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; read each comment (other users only). Comment qualifies only if it jointly (a) gives an explicit quantity (numbers, rates, counts, amounts, costs) of (b) systemic/structural material harm (e.g. economic, health, physical, resource loss) (c) to third parties (people other than the OP and commenter). Vague harm claims without quantification do not count. Output 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "asserts_propositional_falsity",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment mainly rebuts by asserting the OP's claim is factually or logically false, without quantifying third-party harm.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; judge each comment. Comment qualifies if its main rebuttal asserts that the OP's proposition or premise is false/incorrect/illogical and it does not quantify systemic material harm to third parties. Output 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "harm_quantification_rather_than_falsity",
+      "dtype": "binary",
+      "definition": "1 if the discussion has a quantified third-party harm counter-argument and no counter-argument framed mainly as asserting falsity.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "df['quantified_systemic_harm_to_third_parties']==1 and df['asserts_propositional_falsity']==0 -> 1 else 0."
+    }
+  ]
+}

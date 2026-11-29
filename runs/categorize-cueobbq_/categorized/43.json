@@ -1,0 +1,44 @@
+{
+  "constructs": {
+    "surface_features": [
+      "post observed score",
+      "below the median",
+      "higher-scored posts",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Post score (community reception/visibility) as a correlate of OP view change",
+    "secondary_constructs": [
+      "median-split score group"
+    ],
+    "domain": "Reddit r/ChangeMyView original posts",
+    "queries": [
+      "post score community endorsement and opinion change in online persuasion",
+      "low-score versus high-score posts probability of delta award r/ChangeMyView",
+      "Reddit ChangeMyView original poster view change post popularity",
+      "post upvotes visibility engagement and persuasion success online debate",
+      "post score view change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "post_score_value",
+      "dtype": "numeric",
+      "definition": "Observed Reddit score of the original post at collection.",
+      "source_columns": [
+        "post_score"
+      ],
+      "kind": "code",
+      "spec": "Use post_score as numeric, unchanged; missing stays missing."
+    },
+    {
+      "name": "post_score_below_median",
+      "dtype": "binary",
+      "definition": "1 if the post's score is below the median post_score of all rows, 0 if at or above the median (higher-scored comparator).",
+      "source_columns": [
+        "post_score"
+      ],
+      "kind": "code",
+      "spec": "m = df['post_score'].median(); feature = (df['post_score'] < m).astype(int); rows with missing post_score get missing. Median computed over the supplied rows."
+    }
+  ]
+}

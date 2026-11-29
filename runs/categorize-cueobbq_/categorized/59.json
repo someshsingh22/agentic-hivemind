@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "specific empirical evidence in counter-arguments",
+      "only logical refutations",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Evidence-based versus logic-only counter-argumentation",
+    "secondary_constructs": [
+      "specific empirical evidence",
+      "logical refutation"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "empirical evidence versus logical refutation counter-arguments persuasion view change",
+      "evidence-based argumentation effectiveness in online debate attitude change",
+      "r/ChangeMyView counter-argument evidence original poster delta",
+      "argument quality evidence types persuasion online deliberation",
+      "empirical evidence logical refutation view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_comment_specific_empirical_evidence",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment offers specific empirical evidence (e.g., data, studies, statistics, concrete documented facts or cases) against the OP's view.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list; read each comment. Output 1 if any comment supports its counter-argument with specific, checkable empirical evidence (named study, statistic, data, concrete documented case/fact). Vague appeals to general knowledge or anecdotes without specifics do not count. Else 0."
+    },
+    {
+      "name": "counterargs_only_logical_refutation",
+      "dtype": "binary",
+      "definition": "1 if the counter-arguments rely only on logical refutation (reasoning, inconsistency, implication) and none contain specific empirical evidence.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; read all comments. Output 1 if at least one comment refutes the OP's view through logical reasoning (contradiction, flawed inference, counterexample by reasoning) AND no comment contains specific empirical evidence (per any_comment_specific_empirical_evidence rubric). Output 0 otherwise (including when evidence is present or neither type is present)."
+    }
+  ]
+}

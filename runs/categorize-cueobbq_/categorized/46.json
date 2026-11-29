@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument text",
+      "explicit first-person singular pronouns",
+      "probability of view change"
+    ],
+    "theoretical_construct": "First-person singular pronoun use (self-referential language) in the original poster's argument",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "first-person singular pronouns persuasion view change online debate",
+      "self-referential language and opinion change in ChangeMyView",
+      "Reddit ChangeMyView original post I-pronouns delta probability",
+      "personal experience language, self-focus, and persuadability in argumentation",
+      "first-person pronouns argument view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_first_person_singular_pronoun",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text contains at least one explicit first-person singular pronoun, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "code",
+      "spec": "Using only the argument column (not title, OC_comments, or conversation); treat missing as empty string. Lowercase and regex search with word boundaries for \\b(i|me|my|mine|myself|i'm|i've|i'll|i'd|i’m|i’ve|i’ll|i’d)\\b (also accept curly apostrophes). Output 1 if any match, else 0. Limitation: does not exclude quoted text or marked edits."
+    }
+  ]
+}

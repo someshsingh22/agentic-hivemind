@@ -1,0 +1,44 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument length",
+      "exceeds one hundred words",
+      "shorter arguments",
+      "view change"
+    ],
+    "theoretical_construct": "Original argument length (long vs short)",
+    "secondary_constructs": [
+      "one-hundred-word threshold"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "argument length persuasion view change ChangeMyView",
+      "effect of original post length on likelihood of persuasion online debate",
+      "Reddit ChangeMyView post length delta success",
+      "message length elaboration likelihood attitude change online argumentation",
+      "long versus short argument persuasion outcome"
+    ]
+  },
+  "features": [
+    {
+      "name": "argument_word_count",
+      "dtype": "numeric",
+      "definition": "Number of words in the original poster's argument body.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "code",
+      "spec": "Fill missing argument with ''; count whitespace-delimited tokens: len(str(argument).split()). Title excluded."
+    },
+    {
+      "name": "argument_exceeds_100_words",
+      "dtype": "binary",
+      "definition": "1 if the original argument has more than 100 words, 0 if 100 or fewer (shorter comparator).",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "code",
+      "spec": "1 if argument_word_count > 100 else 0, where argument_word_count = len(str(argument).split())."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "constructs": {
+    "surface_features": [
+      "engagement with a counterargument",
+      "well-reasoned counterargument",
+      "logical concession statements by the original poster",
+      "frequency of concessions"
+    ],
+    "theoretical_construct": "Counterargument quality and OP's logical concession (argumentative reasoning quality and concessive responsiveness)",
+    "secondary_constructs": [
+      "counterargument reasoning quality",
+      "original poster concession frequency"
+    ],
+    "domain": "Online discussions (Reddit r/ChangeMyView)",
+    "queries": [
+      "argument quality and concession in online debate original poster",
+      "well-reasoned counterargument elicits concession acknowledgment in persuasion",
+      "ChangeMyView counterargument reasoning quality and original poster concessions",
+      "rebuttal quality, conceding points, and receptiveness in online argumentation",
+      "counterargument quality concession frequency discussions"
+    ]
+  },
+  "features": [
+    {
+      "name": "counterargument_well_reasoned",
+      "dtype": "binary",
+      "definition": "Whether at least one OTHER user's comment in OC_comments is well-reasoned (logically structured, supported, addresses the OP's claim).",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. Read each comment alongside the OP argument. A comment is well-reasoned if it gives explicit premises/evidence linked to a conclusion that directly addresses the OP's claim, with no major fallacies. Output 1 if any comment is well-reasoned, else 0."
+    },
+    {
+      "name": "op_concession_statement_count",
+      "dtype": "numeric",
+      "definition": "Count of distinct statements in the OP's argument (title and argument text) that logically concede a point to opposing considerations.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument as the OP's own text; exclude quoted text attributed to others and marked edits/updates. Count statements where the OP explicitly grants a point, admits a counterpoint is valid, or acknowledges a limitation/exception in their own reasoning (e.g., 'admittedly X', 'I concede'). Do not count mere hedging or politeness. Output integer >= 0."
+    },
+    {
+      "name": "argument_word_count",
+      "dtype": "numeric",
+      "definition": "Word count of OP title plus argument, used to express concession frequency per length.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "code",
+      "spec": "len((title + ' ' + argument).split()), treating missing as empty string."
+    },
+    {
+      "name": "op_concession_frequency",
+      "dtype": "numeric",
+      "definition": "OP concession statements per 100 words of title plus argument.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "code",
+      "spec": "100 * op_concession_statement_count / argument_word_count; NaN if word count is 0."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "explicit reference to specific concrete examples or real-world instances",
+      "provided comments (OC_comments)",
+      "view change"
+    ],
+    "theoretical_construct": "Use of concrete examples (exemplification) in counter-arguments",
+    "secondary_constructs": [
+      "specificity of evidence",
+      "real-world instances"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concrete examples in counter-arguments and persuasion view change",
+      "exemplification evidence specificity persuasive effectiveness online debate",
+      "ChangeMyView counter-arguments specific real-world examples opinion change",
+      "anecdotal evidence illustrative cases argument quality attitude change Reddit",
+      "concrete examples counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_counterarg_cites_concrete_example",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment explicitly references a specific, concrete example or real-world instance as part of its counter-argument.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list (comments by other users). Read each comment; mark it 1 if it explicitly cites a specific named/identifiable case, event, person, study instance, or concrete real-world scenario to support its counter-argument; generic claims, hypotheticals without specifics, or vague 'some people' = 0. Output 1 if any comment is 1, else 0. Do not use outcome announcements."
+    }
+  ]
+}

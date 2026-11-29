@@ -1,0 +1,48 @@
+{
+  "constructs": {
+    "surface_features": [
+      "at least three distinct counter-arguments",
+      "posted comments",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Number of distinct counter-arguments (counter-argument multiplicity)",
+    "secondary_constructs": [
+      "distinctness of counter-arguments",
+      "posted comments by other users"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "number of counter-arguments persuasion attitude change online debate",
+      "exposure to multiple opposing arguments and opinion change",
+      "r/ChangeMyView counter-argument count original poster view change delta",
+      "argument quantity versus persuasion, multiple dissenting viewpoints, belief updating",
+      "distinct counter-arguments change my view likelihood"
+    ]
+  },
+  "features": [
+    {
+      "name": "distinct_counterargument_count",
+      "dtype": "numeric",
+      "definition": "Number of distinct counter-arguments against the OP's view across the comments in OC_comments.",
+      "source_columns": [
+        "OC_comments",
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list; comments are by other users). Read the OP's title and argument to know the view. Count the distinct counter-arguments: each separate line of argument against the OP's view counts once; comments that repeat the same argument, are agreement, questions, or off-topic add 0; one comment with several different arguments counts each. Do not use any OP replies or delta announcements. Output a non-negative integer."
+    },
+    {
+      "name": "has_three_or_more_distinct_counterarguments",
+      "dtype": "binary",
+      "definition": "1 if the distinct counter-argument count is at least 3, else 0.",
+      "source_columns": [
+        "OC_comments",
+        "title",
+        "argument"
+      ],
+      "kind": "code",
+      "spec": "df['distinct_counterargument_count'] >= 3 -> 1 else 0."
+    }
+  ]
+}

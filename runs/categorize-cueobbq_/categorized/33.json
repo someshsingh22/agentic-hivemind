@@ -1,0 +1,35 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original-post score above 50",
+      "observed original-post score",
+      "view change likelihood",
+      "lower-score comparison group"
+    ],
+    "theoretical_construct": "Original-post score (observed post popularity/endorsement level) threshold",
+    "secondary_constructs": [
+      "score threshold of 50",
+      "lower-score comparator"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "post score popularity and likelihood of opinion change online discussion",
+      "Reddit post upvote score and persuasion success in ChangeMyView",
+      "ChangeMyView original post score view change delta",
+      "social endorsement, popularity cues and attitude change in online debate",
+      "post score above 50 view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "post_score_above_50",
+      "dtype": "binary",
+      "definition": "1 if the observed original-post score exceeds 50, else 0 (comparator: score of 50 or lower).",
+      "source_columns": [
+        "post_score"
+      ],
+      "kind": "code",
+      "spec": "df['post_score_above_50'] = (pd.to_numeric(df['post_score'], errors='coerce') > 50).astype(int); keep missing scores as missing/NaN."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original poster's argument",
+      "personal anecdotes",
+      "first-person experiential narratives",
+      "view change"
+    ],
+    "theoretical_construct": "Personal experience-based (anecdotal) argumentation by the original poster",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "anecdotal evidence personal experience argument persuasion view change online debate",
+      "first-person narrative storytelling openness to opinion change",
+      "r/ChangeMyView original poster personal experience delta likelihood",
+      "narrative versus statistical evidence persuasion resistance attitude change",
+      "personal anecdotes original post view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_argument_has_personal_anecdote",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument body contains a personal anecdote or first-person experiential narrative asserted by the OP as their own experience.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only 'argument' (not title, not OC_comments). Output 1 if the OP recounts their own specific experiences, events, or first-person narrative (e.g., 'when I worked at...', 'my friend and I...' about the OP's own life) as part of the argument. Output 0 if only abstract claims, general statements, or others' quoted experiences. Ignore quoted text attributed to others and marked post-discussion edits/updates (e.g., 'EDIT:'). Bare opinion statements like 'I think' do not count."
+    }
+  ]
+}

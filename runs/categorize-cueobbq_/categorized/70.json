@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument text",
+      "explicit hedging or self-doubt markers",
+      "unwavering certainty comparator",
+      "poster view change"
+    ],
+    "theoretical_construct": "Epistemic hedging (expressed uncertainty) versus certainty in the original poster's argument",
+    "secondary_constructs": [
+      "self-doubt markers",
+      "unwavering certainty presentation"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "epistemic hedging uncertainty expression persuasion attitude change online debate",
+      "hedges self-doubt versus certainty in original poster argument and openness to changing view",
+      "r/ChangeMyView original poster hedging language and delta view change",
+      "linguistic certainty, tentativeness, and receptiveness to counter-arguments in online argumentation",
+      "hedging certainty poster view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_explicit_hedging_or_self_doubt",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument contains explicit hedging or self-doubt markers asserted by the OP, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read argument only (not title, OC_comments, or conversation). Ignore quoted text attributed to others and marked post-discussion edits/updates. Output 1 if the OP explicitly hedges or voices doubt about their own view (e.g., 'I might be wrong', 'not sure', 'maybe', 'I could be mistaken', 'it seems to me'), applied to their own claims; else 0."
+    },
+    {
+      "name": "op_unwavering_certainty",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument is presented with unwavering certainty and no explicit hedging or self-doubt, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read argument only; ignore attributed quotes and marked edits/updates. Output 1 if the OP states their view assertively/confidently throughout with no explicit hedging or self-doubt markers (and not merely lacking them through brevity without confident assertion); else 0. Arguments with hedging get 0."
+    }
+  ]
+}

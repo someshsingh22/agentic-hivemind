@@ -1,0 +1,59 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "frequently challenging",
+      "multiple distinct factual premises",
+      "within the argument",
+      "view change"
+    ],
+    "theoretical_construct": "Breadth of factual premise challenges in counter-arguments",
+    "secondary_constructs": [
+      "factual premise challenge",
+      "premise distinctness",
+      "frequency across counter-arguments"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "counter-argument factual premise rebuttal persuasion opinion change",
+      "multi-point refutation of premises in argument and attitude change",
+      "ChangeMyView counter-arguments challenging premises delta persuasion",
+      "argument attack on multiple premises, critical questions, rebuttal breadth, persuasion",
+      "multiple premise challenges view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "n_comments_challenging_multiple_factual_premises",
+      "dtype": "numeric",
+      "definition": "Number of OC_comments that each challenge two or more distinct factual premises stated in the OP's argument.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. For each comment, read it against the OP's argument (title for context). Output 1 if the comment explicitly challenges (disputes, contradicts, or questions the accuracy of) at least two distinct factual premises (empirical claims, not values or logic) from the OP's argument; else 0. Distinct = different factual claims. Judge each comment jointly. Return the sum across comments; 0 if list empty."
+    },
+    {
+      "name": "n_oc_comments",
+      "dtype": "numeric",
+      "definition": "Number of counter-argument comments in OC_comments.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "import json; len(json.loads(OC_comments)); 0 if missing or empty."
+    },
+    {
+      "name": "prop_comments_challenging_multiple_factual_premises",
+      "dtype": "numeric",
+      "definition": "Proportion of OC_comments that challenge multiple distinct factual premises of the argument, capturing 'frequently'.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "n_comments_challenging_multiple_factual_premises / n_oc_comments; NaN if n_oc_comments == 0."
+    }
+  ]
+}

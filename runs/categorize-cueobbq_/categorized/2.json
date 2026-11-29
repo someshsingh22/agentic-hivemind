@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "cite specific functioning institutional precedents",
+      "abstract normative principles",
+      "view change"
+    ],
+    "theoretical_construct": "Concrete institutional precedent evidence versus abstract normative principle in counter-arguments",
+    "secondary_constructs": [
+      "specificity of evidence",
+      "abstract normative reasoning"
+    ],
+    "domain": "unspecified (counter-arguments to a view; online persuasion context)",
+    "queries": [
+      "institutional precedent evidence versus normative argument persuasion view change",
+      "concrete examples versus abstract principles in counter-argument persuasiveness",
+      "ChangeMyView counter-arguments precedent citation attitude change",
+      "empirical precedent policy analogy versus moral principle argument persuasion",
+      "precedent-based versus normative arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "cites_functioning_institutional_precedent",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment cites a specific, real, functioning institutional precedent (e.g., a named country/law/policy/organization in operation) as support.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments list. Read each comment separately. Output 1 if any single comment cites a specific, named or clearly identified institution, law, policy or system that actually operates or has operated, used as evidence for its argument. Output 0 if none do (vague generic references, hypotheticals, or purely principled claims do not count)."
+    },
+    {
+      "name": "relies_on_abstract_normative_principles",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment argues mainly from abstract normative principles (rights, fairness, justice, morality) without specific institutional precedents.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments list. Read each comment separately. Output 1 if any single comment's main argument rests on abstract moral/normative principles (e.g., fairness, rights, justice, what ought to be) and that comment cites no specific institutional precedent. Otherwise 0. Not the complement of the precedent feature; both may be 1 or both 0 across different comments."
+    }
+  ]
+}

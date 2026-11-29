@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "posts containing direct counterarguments",
+      "original poster upvoting the reply",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Direct counterargument presence in replies",
+    "secondary_constructs": [],
+    "domain": "unspecified",
+    "queries": [
+      "direct counterargument persuasion attitude change online debate",
+      "rebuttal versus non-confrontational replies and opinion change in online forums",
+      "ChangeMyView counterarguments original poster view change",
+      "refutation, counter-attitudinal messages and persuasion in online discussion",
+      "direct counterargument persuasion view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_direct_counterargument",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments directly argues against the OP's stated view or claims in argument/title.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list). Read title+argument for the OP's claim. For each comment judge: does it explicitly rebut, contradict, or challenge the OP's claim or reasoning (direct counterargument) rather than only asking questions, agreeing, adding neutral info, or going off-topic? Output 1 if any comment qualifies, else 0. Empty list -> 0."
+    },
+    {
+      "name": "direct_counterargument_comment_count",
+      "dtype": "numeric",
+      "definition": "Number of comments in OC_comments judged to be direct counterarguments to the OP's view.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. For each comment apply the same direct-counterargument rubric (explicitly rebuts or challenges the OP's claim/reasoning in title+argument). Output the integer count of qualifying comments; 0 if list is empty."
+    }
+  ]
+}

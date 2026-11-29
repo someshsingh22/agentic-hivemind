@@ -1,0 +1,43 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments with specific numerical data or statistics",
+      "counter-arguments relying on general assertions",
+      "original-poster view change"
+    ],
+    "theoretical_construct": "Use of quantitative evidence (statistics) in counter-arguments",
+    "secondary_constructs": [
+      "general assertion-based argumentation as comparator"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "statistical evidence in counter-arguments and persuasion view change online debate",
+      "numerical data versus general assertions persuasiveness argumentation",
+      "r/ChangeMyView counter-argument evidence quantitative statistics original poster delta",
+      "evidence type, statistical evidence, anecdotal vs. quantitative, attitude change in online discussions",
+      "statistics counter-arguments opinion change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_counterarg_has_specific_numerical_data",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment cites specific numerical data or statistics as support, else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (comments by other users). Read each comment. Output 1 if any comment presents specific quantitative data or statistics (e.g., percentages, counts, rates, study figures) used as evidence for its argument; numbers merely incidental (dates, list numbering, usernames, hypothetical examples) do not count. Else 0."
+    },
+    {
+      "name": "counterargs_rely_on_general_assertions_only",
+      "dtype": "binary",
+      "definition": "1 if the counter-arguments make claims only through general assertions or reasoning without specific numerical data, else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Output 1 if no comment contains specific numerical data or statistics as support and the comments argue through general assertions, reasoning, or non-numerical examples; output 0 if any comment uses specific numerical data. Comparator to any_counterarg_has_specific_numerical_data, assessed on the same comments."
+    }
+  ]
+}

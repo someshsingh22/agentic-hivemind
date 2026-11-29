@@ -1,0 +1,34 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original poster's initial argument",
+      "explicit acknowledgement of a counter-argument or limitation",
+      "probability of view change"
+    ],
+    "theoretical_construct": "Two-sided argumentation (explicit acknowledgement of counter-arguments or limitations by the original poster)",
+    "secondary_constructs": [
+      "original poster's initial argument",
+      "limitations acknowledgement"
+    ],
+    "domain": "Online persuasion discussions (Reddit r/ChangeMyView)",
+    "queries": [
+      "two-sided argumentation counterargument acknowledgement attitude change online debate",
+      "refutational two-sided messages versus one-sided messages persuasion openness",
+      "r/ChangeMyView original poster acknowledging limitations view change delta",
+      "intellectual humility hedging concession open-mindedness belief updating online discussion",
+      "OP acknowledges counterargument view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_acknowledges_counterargument_or_limitation",
+      "dtype": "binary",
+      "definition": "Whether the OP's initial argument text explicitly acknowledges a counter-argument or a limitation of their own view.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, not OC_comments). Output 1 if the OP's own words explicitly recognize a possible objection, opposing view, weakness, exception, or limitation of their position (e.g., 'a counterargument is...', 'I admit this may not hold when...'). Output 0 otherwise. Ignore quoted text attributed to others unless the OP adopts it as their own acknowledgement, and ignore explicitly marked post-discussion edits/updates. Mere hedging without reference to an objection or limitation = 0."
+    }
+  ]
+}

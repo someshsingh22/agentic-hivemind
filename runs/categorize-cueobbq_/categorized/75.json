@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "citing specific real-world examples",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Concrete real-world exemplification in counter-arguments",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concrete examples in counter-arguments and persuasion in online debate",
+      "exemplification evidence type and opinion change in online discussions",
+      "ChangeMyView counter-arguments specific examples original poster view change",
+      "anecdotal vs. statistical evidence, illustrative cases, and attitude change in argumentation",
+      "specific examples counter-arguments persuasion delta"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_comment_cites_specific_real_world_example",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment in OC_comments cites a specific real-world example in support of its argument, else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of comments by other users. Judge each comment individually. A comment counts if it supports its counter-argument with a specific, concrete real-world example (named person, event, case, place, product, study instance, or identifiable real situation). Generic hypotheticals, vague claims ('many people'), and purely abstract reasoning do not count. Output 1 if any comment counts, else 0. Empty list = 0. Do not use delta-award language."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments from other users",
+      "cite specific, localized examples",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Concrete, specific example use in counter-arguments (argument specificity / exemplification)",
+    "secondary_constructs": [],
+    "domain": "Online discussion (Reddit r/ChangeMyView)",
+    "queries": [
+      "specific examples in counter-arguments persuasion opinion change",
+      "concrete exemplification evidence type and attitude change in online debate",
+      "ChangeMyView counter-arguments examples original poster view change",
+      "anecdotal case-based evidence versus abstract argument persuasion online forums",
+      "specific examples counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_specific_local_example_counterarg",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments cites a specific, localized example in its counter-argument, else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list; read each comment (other users only). A comment qualifies if it cites a particular, concrete, localized instance (named person, place, event, case, or specific situation) as support for its counter-argument, not merely generic or hypothetical claims. Do not use the conversation field. Output 1 if any comment qualifies, else 0."
+    }
+  ]
+}

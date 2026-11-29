@@ -1,0 +1,37 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments explicitly acknowledge validity of OP's initial premise",
+      "acknowledgment precedes introduction of divergence",
+      "view change (outcome)"
+    ],
+    "theoretical_construct": "Concession-before-disagreement (validation prior to divergence) in counter-arguments",
+    "secondary_constructs": [
+      "explicit acknowledgment of premise validity",
+      "ordering of acknowledgment before divergence",
+      "original post's initial premise"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concession acknowledgment of validity before disagreement persuasion view change online debate",
+      "face-saving validation prior to counter-argument and attitude change",
+      "r/ChangeMyView counter-arguments acknowledging original poster premise delta",
+      "politeness, concessive rebuttal, and two-sided messages in persuasion",
+      "acknowledging validity before disagreement view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "premise_acknowledged_before_divergence",
+      "dtype": "binary",
+      "definition": "Whether at least one OTHER user's counter-argument in OC_comments explicitly acknowledges the validity of the OP's initial premise before introducing its disagreement.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; read title+argument to identify the OP's initial premise. For each comment, judge jointly: (a) it explicitly states the OP's premise (or part of it) is valid/reasonable/correct (e.g., 'you're right that...', 'I agree that...'), AND (b) this acknowledgment comes before the comment introduces its divergent or opposing point. Generic politeness or acknowledging the OP's feelings without addressing premise validity does not count; acknowledgment after the divergence does not count. Output 1 if any comment meets (a) and (b); else 0. Ignore any delta/view-change announcements."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument",
+      "second-person direct address to the reader",
+      "impersonal phrasing",
+      "view change"
+    ],
+    "theoretical_construct": "Direct reader address (second-person) versus impersonal phrasing in the original poster's argument",
+    "secondary_constructs": [
+      "impersonal phrasing as comparator"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "second-person direct address persuasion attitude change online",
+      "direct address versus impersonal language in argumentation and persuasion outcomes",
+      "r/ChangeMyView original post second-person pronouns view change",
+      "you-address, reader engagement, and impersonal style in persuasive text",
+      "direct address impersonal phrasing view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_uses_second_person_address",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text directly addresses the reader with second-person address, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read the argument only (not title, OC_comments, conversation). Exclude quoted text attributed to others and marked edits/updates. Output 1 if the OP addresses the reader/audience directly as 'you/your/yours' (e.g., 'you may think', 'if you believe', 'CMV, convince me you...'), referring to the reader. Output 0 if 'you' is absent or only generic/quoted/attributed to others. Otherwise 0."
+    },
+    {
+      "name": "op_uses_impersonal_phrasing",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument frames its claims impersonally without addressing the reader directly, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read the argument only; exclude quotes attributed to others and marked edits. Output 1 if the argument has no second-person direct address to the reader and is phrased impersonally (e.g., passive voice, third-person/general statements, 'one', 'people', 'it is the case that'). Output 0 if it contains direct reader address. If it has neither direct address nor identifiable impersonal framing (e.g., purely first-person narrative), output 0."
+    }
+  ]
+}

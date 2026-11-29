@@ -1,0 +1,46 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments engage with specific examples or premises cited in the original argument",
+      "original argument text",
+      "view change"
+    ],
+    "theoretical_construct": "Specific engagement of counter-arguments with the original argument's examples or premises",
+    "secondary_constructs": [
+      "original argument's cited examples",
+      "original argument's premises"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "argument engagement counter-arguments specific premises examples persuasion view change",
+      "responsiveness of rebuttals to original argument content and attitude change online",
+      "ChangeMyView counter-argument addressing OP examples premises delta",
+      "direct rebuttal, point-by-point refutation, dialogic engagement, and persuasion in online debate",
+      "counter-argument premise engagement view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_counterarg_engages_op_examples_or_premises",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's comment in OC_comments explicitly engages a specific example or premise stated in the OP's argument.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Read argument (OP's initial claim text) and each comment in the parsed OC_comments list. For each comment judge: does it explicitly refer to, quote, paraphrase and respond to a specific example or premise the OP cited in argument (not just the general conclusion or off-topic/new points)? Output 1 if any comment does, else 0. Generic disagreement or introducing only new unrelated points = not engagement."
+    },
+    {
+      "name": "share_counterargs_engaging_op_examples_or_premises",
+      "dtype": "numeric",
+      "definition": "Proportion of OC_comments comments that explicitly engage a specific example or premise from the OP's argument.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. For each comment, judge as in the binary rubric (explicit engagement with a specific OP example or premise = 1, else 0). Output the number of engaging comments divided by total comments; 0 if list empty. Comments are not assumed to be distinct commenters."
+    }
+  ]
+}

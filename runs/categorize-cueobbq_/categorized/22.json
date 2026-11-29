@@ -1,0 +1,33 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments containing direct URLs or external links",
+      "counter-arguments using only internal text",
+      "view change"
+    ],
+    "theoretical_construct": "External source linking (citation of external evidence) in counter-arguments",
+    "secondary_constructs": [
+      "internal-text-only counter-arguments as comparator"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "external links in counter-arguments and persuasion view change online debate",
+      "evidence citation hyperlinks persuasion effectiveness Reddit ChangeMyView",
+      "URL inclusion in replies and opinion change in online discussions",
+      "source citation, hyperlink use, and attitude change in argumentation",
+      "links counter-arguments view change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_any_comment_has_url",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments counter-argument contains a direct URL or external link, else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "Parse OC_comments as JSON list (empty/invalid -> empty list). Regex per comment: r'(https?://|www\\.)\\S+' or markdown link '\\]\\(https?://' (case-insensitive). Return 1 if any comment matches, else 0 (solely internal text). Rows with no comments get 0."
+    }
+  ]
+}

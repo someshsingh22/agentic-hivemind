@@ -1,0 +1,43 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "explicit citation of specific real-world examples",
+      "original view change"
+    ],
+    "theoretical_construct": "Concrete example-based evidence in counter-arguments",
+    "secondary_constructs": [
+      "counter-argument comments from other users"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concrete examples evidence in counter-arguments persuasion attitude change online debate",
+      "exemplification and anecdotal versus statistical evidence persuasion change my view",
+      "r/ChangeMyView counter-arguments specific examples original poster view change",
+      "illustrative case evidence, exemplars, and argument quality in online persuasion",
+      "specific real-world examples counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "cites_specific_real_world_example_any_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's counter-argument in OC_comments explicitly cites a specific real-world example.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list; read each comment separately. A comment qualifies if it explicitly names or describes a specific real-world instance (particular event, person, case, place, organization, study or situation that actually occurred) as support for its counter-argument. Generic claims, hypotheticals, and vague references ('studies show', 'many people') do not count. Output 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "num_comments_citing_specific_real_world_example",
+      "dtype": "numeric",
+      "definition": "Count of OC_comments comments that explicitly cite a specific real-world example.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments; for each comment apply the same rubric (explicit, specific, real-world, actual instance; not hypothetical or vague). Return the integer count of qualifying comments (0 if none or list empty)."
+    }
+  ]
+}
