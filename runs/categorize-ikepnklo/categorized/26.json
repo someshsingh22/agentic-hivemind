@@ -1,0 +1,16 @@
+{
+  "features": [
+    {
+      "name": "oc_comment_acknowledges_op_premise_then_diverges",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments, judged jointly within that single comment, explicitly acknowledges the validity of the OP's initial premise and then introduces divergence afterward; else 0.",
+      "source_columns": [
+        "argument",
+        "title",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of other users' comments). Read the OP's title and argument to identify the OP's initial premise (ignore explicitly marked post-discussion edits/updates). For each comment, decide jointly whether BOTH hold: (a) it explicitly acknowledges that the OP's premise (or a core part of it) is valid/reasonable/correct (e.g. 'you're right that...', 'I agree that X is true'), stated about the OP's premise and not merely about a side point or generic politeness; and (b) AFTER that acknowledgement, the same comment introduces a divergent point, counter-claim, or disagreement. Acknowledgement without subsequent divergence, divergence without prior acknowledgement, or divergence placed before the acknowledgement does not count. Do not use the conversation column or delta. Output 1 if any comment qualifies, else 0. Comparator: 0 includes comments that diverge directly without acknowledgement."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "has_named_analogy_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) contains a named, real-world analogy (specific historical event/person, scientific example, or concrete real case used as a parallel to the OP's view); else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment. A comment qualifies if it draws an analogy or comparison to a specifically named real-world case (e.g., a named historical event, person, country, law, scientific experiment/phenomenon, company) and uses it to support its rebuttal. Generic hypotheticals, unnamed examples, or mere passing mentions not used as a parallel do not count. Output 1 if any comment qualifies, else 0. Do not use delta or conversation."
+    },
+    {
+      "name": "has_abstract_logical_rebuttal_only",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments is a rebuttal based on abstract logical reasoning (premises, inference, definitions, consistency) and NO comment contains a named real-world analogy; else 0. Serves as comparator.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Output 1 only if (a) at least one comment rebuts the OP's view mainly through abstract logical argument (e.g., pointing out logical flaws, contradictions, definitional issues, inference gaps) without relying on a named real-world example, and (b) no comment contains a named real-world analogy (i.e., has_named_analogy_comment would be 0). Otherwise 0. Do not use delta or conversation."
+    }
+  ]
+}

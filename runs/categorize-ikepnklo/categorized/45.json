@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "op_argument_direct_plea_nonviolence",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument body (not title, not OC_comments) contains a direct plea for non-violence (hypothesis term garbled as 'non-violация'; interpreted as non-violence), else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' text. Output 1 if the OP, in their own voice, explicitly and directly urges, requests, or appeals that people/groups/governments/the reader refrain from violence or choose non-violent means (e.g., 'violence is never the answer, people should stop using force', 'we must resolve this peacefully'). Output 0 if the argument merely discusses violence, describes it, argues for or against it analytically without an explicit appeal for non-violence, or if the appeal appears only in a quoted third-party text not adopted by the OP, or in a marked post-discussion edit/update (EDIT/UPDATE). Keyword presence alone (e.g., 'violence', 'peaceful') is not sufficient; an explicit plea directed at others is required. Output only 0 or 1. Note: the hypothesis wording is partially garbled; the interpretation as non-violence is disclosed."
+    }
+  ]
+}

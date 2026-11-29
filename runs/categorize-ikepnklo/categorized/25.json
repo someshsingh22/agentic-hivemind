@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "op_argument_has_personal_anecdote",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument text contains a personal anecdote or first-person experiential narrative asserted by the OP; else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' field (not title, OC_comments, conversation). Ignore text clearly marked as post-discussion edits/updates (e.g., 'EDIT:', 'Update:'). Output 1 if the OP describes their own (or their own first-hand) specific experiences, events, or episodes from their life (e.g., 'when I worked at...', 'my friend and I once...'), told as a narrative or concrete anecdote used in the post. Output 0 if the argument contains only general claims, hypotheticals, opinions, third-party/quoted experiences attributed to others, or statistics/news without the OP's own experience. Quotation marks alone do not mean another speaker; judge by attribution. Merely stating a stance ('I think') or generic first-person opinion is not an anecdote. If uncertain, output 0."
+    }
+  ]
+}

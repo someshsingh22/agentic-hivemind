@@ -1,0 +1,15 @@
+{
+  "features": [
+    {
+      "name": "op_acknowledges_counterargument_or_limitation",
+      "dtype": "binary",
+      "definition": "Whether the OP's initial argument text explicitly acknowledges a counter-argument, opposing view, weakness, or limitation of their own position.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read the OP's own text in title and argument. Exclude text clearly marked as post-discussion edits/updates (e.g., 'EDIT:', 'Update:'; if the edit scope is uncertain, judge only the clearly pre-edit text). Output 1 if the OP, in their own voice, explicitly acknowledges that a counter-argument, opposing view, exception, weakness, or limitation of their own position exists or may be valid (e.g., 'I know some would argue...', 'a weakness in my view is...', 'admittedly...', 'I may be wrong because...'). Attributed quotations of others count only if the OP uses them to concede or engage with a counterpoint to their own view, not merely as background. Merely inviting disagreement ('CMV', 'change my view'), generic hedging without a named counterpoint or limitation, and rebutting an opposing view without conceding it exists as a valid consideration do not count; rhetorical mention of an opposing view the OP then dismisses counts as acknowledgment only if the OP explicitly recognizes the counter-argument. Otherwise output 0. Do not use OC_comments or conversation."
+    }
+  ]
+}

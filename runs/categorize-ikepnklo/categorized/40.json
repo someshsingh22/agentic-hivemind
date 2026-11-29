@@ -1,0 +1,34 @@
+{
+  "features": [
+    {
+      "name": "oc_comment_count",
+      "dtype": "numeric",
+      "definition": "Number of counter-argument comments by other users in OC_comments.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "import json; lst=json.loads(row['OC_comments']); value=len(lst) (0 if null/empty). Counts comments, not distinct commenters."
+    },
+    {
+      "name": "has_single_counterargument",
+      "dtype": "binary",
+      "definition": "1 if the post has exactly one available counter-argument comment in OC_comments, else 0. The 'highly-rated' qualifier cannot be measured: no comment score/rating is supplied, and post_score is the OP's post score, not used as a proxy.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "1 if len(json.loads(OC_comments))==1 else 0."
+    },
+    {
+      "name": "op_attribution_reply_count",
+      "dtype": "numeric",
+      "definition": "Number of OP turns in conversation that explicitly attribute a point, idea, or quote to another user's comment (e.g., 'as you said', 'your point about X', quoting and crediting a commenter). Excludes view-change/delta announcements.",
+      "source_columns": [
+        "conversation"
+      ],
+      "kind": "prompt",
+      "spec": "Read conversation; identify turns written by the original poster (OP), not other users. Count OP turns that explicitly attribute a claim, argument, or information to a specific commenter (referring to what the commenter said/argued/pointed out, or quoting and crediting it). Do NOT count turns that only announce a changed view, award a delta, or thank without referencing the content; ignore text such as delta announcements. If OP turns cannot be identified in the conversation format, output 0 and treat as uncertain. Output a non-negative integer count."
+    }
+  ]
+}

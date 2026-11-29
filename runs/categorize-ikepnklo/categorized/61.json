@@ -1,0 +1,54 @@
+{
+  "features": [
+    {
+      "name": "second_person_address_comment_count",
+      "dtype": "numeric",
+      "definition": "Number of OC_comments (other users' counter-arguments) that use second-person direct address toward the OP.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, judge whether it directly addresses the OP/reader in the second person (e.g., 'you', 'your', 'you're' referring to the OP, imperatives aimed at the OP such as 'consider...'). Generic 'you' meaning 'one/people in general' does not count; quoted text from others does not count. Output per comment 1/0, then the row value is the sum of 1s (0 if the list is empty)."
+    },
+    {
+      "name": "third_person_analysis_comment_count",
+      "dtype": "numeric",
+      "definition": "Number of OC_comments that frame their counter-argument as third-person analysis (about the topic, people, or groups in the third person) without directly addressing the OP.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, judge whether its argumentation is predominantly third-person analysis (discussing the issue, people, or groups as 'they/it/people/the policy') AND contains no direct second-person address to the OP (generic 'you' meaning 'one' is not address). Output 1/0 per comment; row value is the sum of 1s (0 if empty)."
+    },
+    {
+      "name": "oc_comment_count",
+      "dtype": "numeric",
+      "definition": "Total number of comments in OC_comments, used as the denominator/control for the counts.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "import json; n = len(json.loads(row['OC_comments'])) if row['OC_comments'] else 0"
+    },
+    {
+      "name": "second_person_address_comment_share",
+      "dtype": "numeric",
+      "definition": "Proportion of OC_comments using second-person direct address.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "second_person_address_comment_count / oc_comment_count; 0 if oc_comment_count == 0."
+    },
+    {
+      "name": "any_second_person_address",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument uses second-person direct address toward the OP.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "int(second_person_address_comment_count >= 1)"
+    }
+  ]
+}

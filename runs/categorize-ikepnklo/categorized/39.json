@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "conversation_turn_count",
+      "dtype": "numeric",
+      "definition": "Number of speaker-tagged turns in conversation text.",
+      "source_columns": [
+        "conversation"
+      ],
+      "kind": "code",
+      "spec": "import re; turns = re.findall(r'(?m)^\\[([^\\]\\n]+)\\]: ', conversation or ''); value = len(turns). Turns are lines beginning with '[username]: '. Does not use delta; text may include later replies (scope limitation: turn timing/order beyond text order unknown)."
+    },
+    {
+      "name": "has_multi_turn_reply_interaction",
+      "dtype": "binary",
+      "definition": "1 if conversation shows a back-and-forth exchange: at least two distinct speakers and some speaker's turn recurs after a different speaker's turn (pattern A ... B ... A); else 0.",
+      "source_columns": [
+        "conversation"
+      ],
+      "kind": "code",
+      "spec": "Extract speaker list in order via regex r'(?m)^\\[([^\\]\\n]+)\\]: '. Collapse consecutive identical speakers to get sequence s. Value = 1 if len(set(s))>=2 and there exist i<j<k with s[i]==s[k] and s[j]!=s[i] (equivalently, after collapsing, some speaker appears at least twice); otherwise 0. Empty/unparseable conversation -> 0. Note OP name is not supplied, so OP participation is not verified; this is a proxy for multi-turn reply interaction."
+    }
+  ]
+}

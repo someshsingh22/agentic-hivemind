@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "argument_uses_hedging_language",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument body (initial text, excluding marked edits/updates and quoted text attributed to others) contains hedging or qualifying language asserted by the OP; else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' field. Ignore explicitly marked edits/updates (e.g., 'EDIT:', 'Update:') and text quoted from other people. Output 1 if the OP uses hedging or qualifying language in their own assertions (e.g., 'might', 'perhaps', 'I think', 'in some cases', 'tends to', 'usually', 'seems', 'to some extent', 'mostly') that softens the strength of a claim, judged by function in context rather than keyword presence alone. Output 0 otherwise. If uncertain about scope, judge visible text only."
+    },
+    {
+      "name": "argument_uses_absolute_declaratives",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument body states its central claims in absolute, unqualified declarative terms; else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' field. Ignore marked edits/updates and quotations attributed to others. Output 1 if the OP's main claims are asserted as absolutes without qualification (e.g., 'always', 'never', 'everyone', 'obviously', 'undeniably', flat categorical statements of fact), judged by function in context. Output 0 otherwise. This is judged independently of hedging presence; do not infer it from absence of hedges."
+    }
+  ]
+}

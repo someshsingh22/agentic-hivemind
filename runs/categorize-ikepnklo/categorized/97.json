@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "any_counterargument_with_specific_empirical_evidence",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in the parsed OC_comments list (written by other users) contains specific empirical evidence offered in support of its counter-argument, else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment separately. A comment counts as containing specific empirical evidence if it uses concrete, checkable factual support for its argument: named studies, statistics/numbers, data, cited sources or reports, documented historical/real-world cases with identifiable details. Do NOT count: general opinions, logical reasoning without facts, vague appeals ('studies show' with no specifics, common sense), hypotheticals, or personal anecdote without concrete verifiable detail. Evidence quoted only as background or for rebuttal and not used to support the commenter's counter-argument does not count. Output 1 if any comment qualifies, else 0 (also 0 if list is empty). Do not use delta or conversation outcome announcements."
+    },
+    {
+      "name": "count_counterarguments_with_specific_empirical_evidence",
+      "dtype": "numeric",
+      "definition": "Number of comments in parsed OC_comments that each contain specific empirical evidence supporting the counter-argument.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, apply the same rubric: specific, checkable empirical evidence (named studies, statistics, data, cited sources, documented cases with identifiable detail) used as support; exclude opinion, pure reasoning, vague 'studies show', hypotheticals, non-specific anecdotes. Output the integer count of qualifying comments (0 if none or list empty)."
+    }
+  ]
+}

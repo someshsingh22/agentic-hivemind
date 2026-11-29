@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "post_score_above_50",
+      "dtype": "binary",
+      "definition": "1 if the observed original-post score (post_score) is strictly greater than 50, else 0.",
+      "source_columns": [
+        "post_score"
+      ],
+      "kind": "code",
+      "spec": "df['post_score_above_50'] = (pd.to_numeric(df['post_score'], errors='coerce') > 50).astype(int). Missing post_score yields missing value. Note: score measurement time relative to the outcome is unknown; post_score is the original post's score, not a commenter score."
+    }
+  ]
+}

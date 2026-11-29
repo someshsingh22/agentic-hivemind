@@ -1,0 +1,15 @@
+{
+  "features": [
+    {
+      "name": "redrafting_comment_present",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) restates the OP's viewpoint in a reworded, nuanced form before refuting it; else 0.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read OP's argument (and the comment) for reference. For each comment, judge jointly: (a) the comment rewrites/reformulates the OP's view in its own words (not a verbatim quote or mere agreement), (b) the reformulation is nuanced (refines, qualifies, or recasts the view more precisely or charitably, e.g. 'a stronger version of your view is...'), and (c) it precedes a refutation or challenge of that reformulated view within the same comment. All three must hold in the same comment. Output 1 if any comment qualifies, else 0. Do not use conversation or delta-related announcements; list order does not imply rank."
+    }
+  ]
+}

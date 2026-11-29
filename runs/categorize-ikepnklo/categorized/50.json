@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "oc_names_specific_program_or_location",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) references a specific, named external program or location as support; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment (not the OP text, not conversation). For each comment decide whether it explicitly names a specific external program (e.g., a named government/social/educational program, software program, initiative, or organization-run program) or a specific named location (e.g., a named country, city, state, institution site, landmark) and uses it as an example or support for its counter-argument. Generic references (e.g., 'some countries', 'a program', 'my city') do not count; named entities mentioned only incidentally off-topic do not count. Output 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "oc_only_abstract_logical_refutation",
+      "dtype": "binary",
+      "definition": "1 if the counter-arguments in OC_comments rely only on abstract logical refutation, with no specific named external program or location; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Output 1 only if, across all comments, the counter-arguments consist of abstract reasoning/logical refutation (premises, logic, definitions, hypotheticals, general principles) AND no comment names a specific external program or location (i.e., oc_names_specific_program_or_location would be 0) and at least one comment contains substantive argument. Output 0 if any comment names a specific program or location, or if the comments contain no argumentative refutation (empty list, or only non-argument content such as jokes or questions). This comparator is defined explicitly, not as mere absence of named references."
+    }
+  ]
+}

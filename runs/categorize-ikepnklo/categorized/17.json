@@ -1,0 +1,26 @@
+{
+  "features": [
+    {
+      "name": "cc_quantifies_systemic_material_harm_third_parties",
+      "dtype": "binary",
+      "definition": "Parsed OC_comments: 1 if at least one counter-argument comment explicitly quantifies systemic material harms to third parties (not the OP, not the commenter).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list (other users only). Read each comment individually. Output 1 if at least one comment jointly satisfies all of: (a) it gives an explicit quantity (numbers, rates, percentages, counts, dollar amounts, or stated magnitudes) ; (b) the quantity describes a material harm (e.g., death, illness, poverty, lost income, housing loss, cost, injury); (c) the harm is systemic (arises from policies, institutions, or structural patterns rather than a single isolated event); (d) the harmed party is third parties (people other than the OP and commenter). All conditions must hold in the same comment; separate comments cannot combine. Purely qualitative harm claims, harms to the OP, or quantities not about harm give 0. Otherwise 0. Do not use conversation or delta."
+    },
+    {
+      "name": "cc_asserts_propositional_falsity",
+      "dtype": "binary",
+      "definition": "Parsed OC_comments: 1 if at least one counter-argument comment primarily asserts that a claim/premise of the OP is factually or logically false or incorrect.",
+      "source_columns": [
+        "OC_comments",
+        "argument",
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (other users only). Output 1 if at least one comment explicitly asserts that a specific proposition in the OP's title/argument is false, incorrect, unsupported, or logically invalid (e.g., 'that's not true', 'your premise is wrong', pointing out a factual error or fallacy), as opposed to arguing about harms. Judge on comment text with title/argument as context. Otherwise 0. Scored independently of the harm-quantification feature; absence of one does not imply the other."
+    }
+  ]
+}

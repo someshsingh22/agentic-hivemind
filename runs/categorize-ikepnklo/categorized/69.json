@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "any_oc_comment_cites_specific_localized_example",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) cites a specific, localized example; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment separately (not the OP's text, not conversation). A comment counts if it supports its counter-argument with at least one specific, localized example: a concrete named or bounded instance (particular person, place, event, case, time, study instance, or personal episode, e.g. 'In Norway in 2010...' or 'my friend X when he...'), as opposed to general statements, hypotheticals, abstract categories, or broad generalizations about groups. Examples merely mentioned in passing without being used as support in the counter-argument do not count. Output 1 if any comment counts, else 0. If list is empty, output 0."
+    },
+    {
+      "name": "count_oc_comments_with_specific_localized_example",
+      "dtype": "numeric",
+      "definition": "Number of comments in OC_comments that cite a specific, localized example.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as JSON list. For each comment independently apply the rubric: does it use a specific, localized example (concrete named or bounded instance of a person, place, event, case, time, or personal episode) as support, rather than general claims, hypotheticals, or abstract categories? Output the integer count of comments meeting this; 0 if list empty."
+    }
+  ]
+}

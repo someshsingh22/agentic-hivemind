@@ -1,0 +1,34 @@
+{
+  "features": [
+    {
+      "name": "has_concrete_external_analogy_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) introduces a concrete, external factual analogy or real-world example/comparison; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment. A comment qualifies if it draws an analogy or comparison to a specific, concrete, real-world external case, fact, event, or domain (e.g., a named historical event, a different real situation, statistic-backed comparison) to support its point. Purely abstract reasoning, hypotheticals without concrete real-world referent, or generic logical argument do not qualify. Quoting the OP does not count. Output 1 if any comment qualifies, else 0."
+    },
+    {
+      "name": "has_abstract_logical_refutation_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments relies on abstract logical refutation (reasoning about the OP's premises/logic/definitions); else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. For each comment, judge whether it contains abstract logical refutation: challenging OP's premises, inference, consistency, or definitions through general reasoning. Output 1 if any comment does, else 0."
+    },
+    {
+      "name": "counterarguments_solely_abstract_logical",
+      "dtype": "binary",
+      "definition": "1 if the row's counter-arguments rely solely on abstract logical refutation with no concrete external factual analogy (comparator group).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "counterarguments_solely_abstract_logical = int(has_abstract_logical_refutation_comment==1 and has_concrete_external_analogy_comment==0)"
+    }
+  ]
+}

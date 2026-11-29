@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "log_length_supplied",
+      "dtype": "numeric",
+      "definition": "Supplied log_length column value for the row, used as-is (construction, source text and log base undocumented).",
+      "source_columns": [
+        "log_length"
+      ],
+      "kind": "code",
+      "spec": "df['log_length_supplied'] = pd.to_numeric(df['log_length'], errors='coerce'). Use the supplied value unchanged; do not rescale, reconstruct, or equate with argument word count."
+    }
+  ]
+}

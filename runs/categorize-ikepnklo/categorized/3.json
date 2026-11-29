@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "log_length_value",
+      "dtype": "numeric",
+      "definition": "Supplied precomputed log-transformed length value from the log_length column, used as-is.",
+      "source_columns": [
+        "log_length"
+      ],
+      "kind": "code",
+      "spec": "df['log_length'].astype(float); use the supplied value unchanged. Limitation: construction, source text and log base are undocumented; do not equate with word count or reconstruct."
+    }
+  ]
+}

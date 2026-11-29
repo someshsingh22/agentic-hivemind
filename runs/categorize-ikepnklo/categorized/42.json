@@ -1,0 +1,15 @@
+{
+  "features": [
+    {
+      "name": "any_oc_comment_quotes_op_argument",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments directly quotes text from the OP's argument; else 0.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of other users' comments). For each comment, compare with the OP's argument text (not title, not conversation). A direct quote is a comment reproducing a verbatim or near-verbatim span of the OP's argument, typically in quotation marks or a Reddit '>' blockquote, in order to respond to it. Exclude quotes of the title only, quotes of other commenters, quotes from external sources, and mere paraphrases or topical references. Output 1 if at least one comment contains such a quote, else 0 (also 0 if no comments). Do not use delta or any outcome language."
+    }
+  ]
+}

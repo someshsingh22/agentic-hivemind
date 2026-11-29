@@ -1,0 +1,28 @@
+{
+  "features": [
+    {
+      "name": "quotes_and_refutes_op_phrase_any",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) explicitly quotes a specific phrase from the OP's title/argument AND refutes/disputes that quoted phrase within the same comment; else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read title and argument as the OP's original text. For each comment, judge jointly: (a) it explicitly quotes (quotation marks or blockquote '>' markup) or verbatim reproduces a specific phrase/sentence from the OP's title or argument (not generic paraphrase, not quoting some other source), AND (b) the same comment argues against, disputes or rebuts that quoted phrase. Quote without refutation (e.g., agreement or neutral clarification) does not count; refutation without explicit quote does not count. Output 1 if any comment satisfies both, else 0. Do not use delta or view-change announcements. List position implies no rank."
+    },
+    {
+      "name": "num_comments_quoting_and_refuting_op_phrase",
+      "dtype": "numeric",
+      "definition": "Count of comments in OC_comments that both explicitly quote a specific phrase from the OP's title/argument and refute it.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment apply the same joint criterion: explicitly quotes/verbatim reproduces a specific phrase from the OP's title or argument AND refutes/disputes that phrase in the same comment. Return the integer count of comments meeting both conditions (0 if none). Ignore view-change announcements."
+    }
+  ]
+}

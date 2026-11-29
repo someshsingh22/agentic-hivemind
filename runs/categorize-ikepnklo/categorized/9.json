@@ -1,0 +1,48 @@
+{
+  "features": [
+    {
+      "name": "op_explicitly_invites_critique",
+      "dtype": "binary",
+      "definition": "1 if the OP's title or argument explicitly asks readers to challenge, critique, or counter the view, as asserted by the OP.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument (OP's own wording; ignore quoted text attributed to others and explicitly marked edits/updates such as 'EDIT:'). Output 1 if the OP explicitly invites critique, disagreement, counterarguments, or attempts to change their view (e.g., 'please challenge this', 'tell me why I'm wrong', 'I'd love to be proven wrong'). Generic CMV boilerplate counts if it is an explicit invitation by the OP. Output 0 otherwise. Do not infer from tentative language alone."
+    },
+    {
+      "name": "op_tentative_language_present",
+      "dtype": "binary",
+      "definition": "1 if the OP's title or argument uses tentative/hedged language about its own claims (e.g., uncertainty, openness to being wrong, qualified claims).",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument (OP's own assertions only; exclude quoted others' text and marked edits/updates). Output 1 if the OP expresses its position tentatively: hedges applied to the main claims such as 'I think', 'maybe', 'I might be wrong', 'it seems', 'I'm not sure', 'perhaps', expressed uncertainty. Judge by function in context, not mere keyword presence (e.g., 'I think' as filler in a categorical statement does not count). Output 0 otherwise."
+    },
+    {
+      "name": "op_absolute_definitive_language_present",
+      "dtype": "binary",
+      "definition": "1 if the OP's title or argument makes absolute, definitive declarations about its view (certainty, universal claims, no room for doubt).",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument (OP's own assertions only; exclude quoted others' text and marked edits/updates). Output 1 if the OP states its main position in absolute or definitive terms (e.g., 'always', 'never', 'undeniably', 'there is no way', 'objectively', 'everyone knows', stated as certain fact without qualification). Judge in context. Output 0 otherwise. This is scored independently of the tentative feature; both may be 1 or 0."
+    },
+    {
+      "name": "op_critique_invite_or_tentative",
+      "dtype": "binary",
+      "definition": "1 if the OP invites critique or uses tentative language (the hypothesis's focal group).",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "code",
+      "spec": "op_critique_invite_or_tentative = int(op_explicitly_invites_critique == 1 or op_tentative_language_present == 1)."
+    }
+  ]
+}

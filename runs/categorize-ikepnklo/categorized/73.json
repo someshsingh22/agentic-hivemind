@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "has_explicit_conditional_outcome_antecedent",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument (argument column only) contains at least one explicit conditional statement linking an outcome/consequence to a specific antecedent condition.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' text (not title, comments, or conversation). Consider only the OP's own assertions; ignore attributed quotations of others and explicitly marked post-discussion edits/updates (e.g., 'EDIT:'). Output 1 if the OP states at least one explicit conditional (if/when/unless/provided that/in case/as long as/only if, or equivalent 'if X then Y' construction) in which a specific, identifiable antecedent condition is linked to a stated outcome or consequence (e.g., 'If a person is unemployed for years, they will lose skills'). Output 0 if there are no conditionals, or conditionals are only vague, rhetorical questions, requests ('if you can change my view'), polite hedges, or lack a specific antecedent-outcome link. Output only 0 or 1."
+    }
+  ]
+}

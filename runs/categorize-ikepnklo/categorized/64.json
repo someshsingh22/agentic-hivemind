@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "acknowledges_alternative_perspectives",
+      "dtype": "binary",
+      "definition": "Whether the OP's initial argument text explicitly acknowledges that alternative viewpoints or perspectives exist.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read the 'argument' field only (OP's own assertions; exclude quoted text attributed to others as not the OP's own acknowledgment unless the OP adopts it, and ignore sections explicitly marked as edits/updates after discussion). Output 1 if the OP explicitly states that other reasonable views, perspectives, or opposing positions exist or may be valid (e.g., 'I know some people think...', 'I can see the other side', 'reasonable people disagree', 'there are other ways to look at this'). Output 0 if there is no such explicit acknowledgment, including when the OP merely mentions an opposing view only to dismiss it as wrong without acknowledging it as a perspective. Do not infer from tone alone; require explicit statement."
+    },
+    {
+      "name": "presents_argument_as_deterministic",
+      "dtype": "binary",
+      "definition": "Whether the OP's initial argument frames its position as singular, absolute, or the only possible conclusion, leaving no room for alternatives.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read the 'argument' field only (OP's own assertions; exclude attributed quotations and marked post-discussion edits). Output 1 if the OP presents the view as the only possible/necessary conclusion or as undeniable fact with no room for alternatives (e.g., 'there is no other way to see this', 'objectively the only answer', 'anyone who disagrees is simply wrong'). Output 0 otherwise. This is judged independently of acknowledges_alternative_perspectives; absence of one does not imply the other."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "features": [
+    {
+      "name": "oc_any_concrete_example",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment in OC_comments (other users) contains a concrete real-world example; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment separately. A comment qualifies if it offers a concrete real-world example as support: a specific named or identifiable real event, case, person, institution, statistic tied to a real instance, or a specific described real-life situation/anecdote (including the commenter's own experience). Hypothetical or generic illustrations ('imagine someone who...'), abstract principles, definitions, and purely logical reasoning do not qualify. Output 1 if any comment qualifies, 0 otherwise (also 0 if the list is empty). Judge only OC_comments, not title, argument or conversation."
+    },
+    {
+      "name": "oc_concrete_example_comment_count",
+      "dtype": "numeric",
+      "definition": "Number of comments in OC_comments containing a concrete real-world example.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, judge independently using the same rule as oc_any_concrete_example (specific real event, case, entity, or described real-life situation used as support; hypothetical or abstract reasoning does not count). Output the integer count of qualifying comments (0 if the list is empty)."
+    },
+    {
+      "name": "oc_only_abstract_logic",
+      "dtype": "binary",
+      "definition": "1 if the counter-arguments rely solely on abstract logic, with no concrete real-world example in any comment (explicit comparator); else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Output 1 only if the list is non-empty, no comment contains a concrete real-world example (specific real event, case, entity, or real-life situation used as support), and the comments' argumentation is made up of abstract reasoning, principles, definitions or logical argument. Output 0 if any comment has a concrete real-world example, or if the comments are non-argumentative (e.g., only questions, jokes, or clarification requests) or the list is empty. This is not simply the complement of oc_any_concrete_example."
+    }
+  ]
+}

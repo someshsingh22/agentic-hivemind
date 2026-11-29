@@ -1,0 +1,34 @@
+{
+  "features": [
+    {
+      "name": "any_counter_comment_concrete_personal_anecdote",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) uses a concrete personal anecdote as its main support; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment by another user. A comment counts as a concrete personal anecdote if the commenter recounts a specific first-person experience or event (specific situation, people, time or place, or outcome) and uses it to support their counter-argument. Generic hypotheticals, general claims, statistics, and quoted third-party stories do not count. Output 1 if any comment qualifies, else 0. If OC_comments is empty or unparseable, output 0."
+    },
+    {
+      "name": "any_counter_comment_abstract_reasoning",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments argues mainly through abstract reasoning with no concrete personal anecdote; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Judge each comment on its own. A comment counts as abstract reasoning if its main support is general principles, logical argument, definitions, hypotheticals, or general claims, and it contains no concrete personal anecdote of the commenter. A comment with a personal anecdote does not count, even if it also contains some reasoning. Output 1 if any comment qualifies, else 0. Empty or unparseable list gives 0."
+    },
+    {
+      "name": "n_counter_comments_with_personal_anecdote",
+      "dtype": "numeric",
+      "definition": "Count of comments in OC_comments that use a concrete personal anecdote, using the same rubric as the binary anecdote feature.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, apply this rule: it counts if the commenter recounts a specific first-person experience or event and uses it as support for their counter-argument. Generic hypotheticals, general claims, statistics, and third-party stories do not count. Output the integer number of comments that count. Output 0 for an empty or unparseable list."
+    }
+  ]
+}

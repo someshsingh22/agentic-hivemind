@@ -1,0 +1,26 @@
+{
+  "features": [
+    {
+      "name": "has_acknowledge_then_discrepancy_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments explicitly acknowledges the OP's underlying valid point and then introduces a discrepancy/counterpoint after it; else 0.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of comments by other users; read each comment jointly with the OP's argument. Output 1 if any single comment (a) explicitly concedes that some underlying point, concern, or premise of the OP is valid/reasonable/understandable (e.g. 'you're right that...', 'I agree that X is a fair point'), AND (b) THEN introduces a disagreement, exception, or discrepancy, with the acknowledgement coming before the discrepancy. Both conditions must be in the same comment. A mere pleasantry, a restatement of the OP's view without validation, or acknowledgement after the counterpoint does not count. Otherwise 0. List order does not imply rank or chronology."
+    },
+    {
+      "name": "has_pure_refutation_comment_only",
+      "dtype": "binary",
+      "definition": "1 if OC_comments contains at least one counter-argument and none of the comments acknowledges any valid OP point (all are pure refutations); else 0.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of comments by other users; read with the OP's argument. Output 1 if the list is non-empty, every comment challenges or refutes the OP's view, and NO comment explicitly acknowledges any underlying valid point of the OP (per the acknowledgement definition: explicit concession that part of the OP's view is valid/reasonable). Output 0 if any comment has such an acknowledgement or if the list is empty/unparseable. This is the pure-refutation comparator, defined explicitly rather than as the mere absence of acknowledgement-before-discrepancy."
+    }
+  ]
+}

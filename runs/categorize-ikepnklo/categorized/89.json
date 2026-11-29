@@ -1,0 +1,40 @@
+{
+  "features": [
+    {
+      "name": "has_substantive_counterargument",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) is a substantive counterargument to the OP's view, else 0.",
+      "source_columns": [
+        "OC_comments",
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment alongside the OP's title and argument. A comment is a substantive counterargument if it disagrees with or challenges the OP's view AND gives reasoning, evidence, examples, or alternative perspectives that address the claim (not just a bare assertion of disagreement). Output 1 if any comment qualifies, else 0. Do not use conversation or delta."
+    },
+    {
+      "name": "has_supportive_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments is supportive of the OP's view (agrees, endorses, or reinforces it), else 0.",
+      "source_columns": [
+        "OC_comments",
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. For each comment judge relative to the OP's view in title/argument whether it expresses agreement or support. Output 1 if any comment is supportive, else 0."
+    },
+    {
+      "name": "only_supportive_comments",
+      "dtype": "binary",
+      "definition": "1 if the row has at least one comment and all OC_comments are supportive with none being a substantive counterargument (the comparator group), else 0.",
+      "source_columns": [
+        "OC_comments",
+        "title",
+        "argument"
+      ],
+      "kind": "code",
+      "spec": "Computed from the prompt features: only_supportive_comments = 1 if the OC_comments list parsed with json.loads has length >= 1 and has_supportive_comment==1 and has_substantive_counterargument==0, else 0. Rows with no comments or with only non-substantive non-supportive comments get 0."
+    }
+  ]
+}

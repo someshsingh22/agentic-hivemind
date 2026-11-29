@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "any_counterarg_uses_familiar_analogy",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in the parsed OC_comments list (other users' counter-arguments) uses an analogy to a familiar/everyday scenario, else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment (written by users other than the OP). A comment qualifies if it explicitly draws an analogy, i.e. compares the issue under discussion to a different, familiar or everyday situation (e.g. 'it's like when you...', 'imagine if a restaurant...', 'that's similar to...') in order to support its argument. Do not count mere examples of the same issue, hypothetical cases of the same topic, or literal comparisons within the same domain as analogies. Do not use the conversation field or any delta-award language. Output 1 if at least one comment qualifies; output 0 if none do or the list is empty. Judge only the text; don't infer from the outcome."
+    }
+  ]
+}

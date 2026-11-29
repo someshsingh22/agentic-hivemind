@@ -1,0 +1,34 @@
+{
+  "features": [
+    {
+      "name": "has_validity_then_narrow_caveat_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) explicitly acknowledges the OP's point/view as valid and then introduces a narrower, specific caveat, exception or limitation within the same comment.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment jointly. Output 1 if at least one comment BOTH (a) explicitly acknowledges that the OP's view, or part of it, has validity/merit (e.g. 'you're right that...', 'fair point', 'I agree that X is true') AND (b) afterwards introduces a specific, narrowly scoped caveat, exception, or qualification (targeting a particular case/aspect rather than rejecting the whole view). Both must be in the same comment and (a) must precede (b). Mere politeness, greetings, or acknowledgment without a following narrow caveat does not count. Otherwise 0. Do not use conversation or delta."
+    },
+    {
+      "name": "has_immediate_blanket_contradiction_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments opens by directly contradicting the OP's view as a whole, without first acknowledging any validity.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Output 1 if at least one comment immediately (from its opening) rejects or contradicts the OP's overall view in broad, general terms (e.g. 'No, this is wrong', 'That's completely false') with no prior explicit acknowledgment of validity and no narrowing to a specific caveat. Otherwise 0. This is judged independently of the validity-then-caveat feature; both may be 1 for different comments, or both 0."
+    },
+    {
+      "name": "n_validity_then_caveat_comments",
+      "dtype": "numeric",
+      "definition": "Count of comments in OC_comments that jointly acknowledge OP validity and then add a narrow specific caveat.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as JSON list. For each comment apply the rubric: explicit acknowledgment of OP validity followed by a narrower specific caveat in the same comment. Return the integer count of comments meeting it (0 if none or list empty)."
+    }
+  ]
+}

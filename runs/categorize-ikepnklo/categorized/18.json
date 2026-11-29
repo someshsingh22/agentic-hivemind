@@ -1,0 +1,50 @@
+{
+  "features": [
+    {
+      "name": "has_internal_contradiction_counterarg",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) argues that the OP's own stated premises (in title/argument) are logically contradictory or inconsistent with each other; else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list). Read OP title+argument for the OP's premises (ignore explicitly marked post-discussion edits/updates; do not treat quoted third-party text as the OP's premise). Output 1 if any single comment explicitly points out a logical contradiction/inconsistency between two or more premises or claims the OP themselves asserted (internal inconsistency, self-undermining). Output 0 if none do. Pointing out disagreement with external facts, or simply disagreeing with a premise, does not count. Do not use conversation or delta."
+    },
+    {
+      "name": "has_external_evidence_counterarg",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments cites external evidence (statistics, studies, data, named sources, documented facts/examples from outside the OP's post) to counter the OP's view; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of other users' comments). Output 1 if any comment uses external evidence as support against the OP's view: cited studies, statistics, data, links to sources, named authorities, or specific verifiable factual/historical information. Bare assertions, personal opinion, hypotheticals, or pointing out inconsistency in the OP's own premises do not count. Judge independently of the contradiction feature (both can be 1). Do not use conversation or delta."
+    },
+    {
+      "name": "counterarg_type_contradiction_only",
+      "dtype": "binary",
+      "definition": "1 if discussion has internal-contradiction counter-arguments and no external-evidence counter-arguments (the comparator group).",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "df['counterarg_type_contradiction_only'] = ((df['has_internal_contradiction_counterarg']==1) & (df['has_external_evidence_counterarg']==0)).astype(int)"
+    },
+    {
+      "name": "counterarg_type_evidence_only",
+      "dtype": "binary",
+      "definition": "1 if discussion has external-evidence counter-arguments and no internal-contradiction counter-arguments (the comparator group).",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "df['counterarg_type_evidence_only'] = ((df['has_external_evidence_counterarg']==1) & (df['has_internal_contradiction_counterarg']==0)).astype(int)"
+    }
+  ]
+}

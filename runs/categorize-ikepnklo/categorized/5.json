@@ -1,0 +1,37 @@
+{
+  "features": [
+    {
+      "name": "n_comments_challenging_factual_premise",
+      "dtype": "numeric",
+      "definition": "Per-row count of OC_comments (other users' counter-arguments) that challenge at least one factual premise stated in the OP's argument.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, read it alongside the OP's argument (title for context only). Output 1 if the comment disputes, contradicts, or questions the truth/accuracy of at least one factual (empirical, descriptive) premise asserted by the OP in the argument; 0 if it only challenges values, logic, conclusions, or makes no challenge. Do not count challenges to quoted material not adopted by OP or to marked post-discussion edits. Return the sum across comments (0 if the list is empty)."
+    },
+    {
+      "name": "max_distinct_factual_premises_challenged_in_one_comment",
+      "dtype": "numeric",
+      "definition": "Maximum, over OC_comments, of the number of distinct factual premises from the OP's argument that a single comment challenges.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, count the number of distinct factual premises in the OP's argument (empirical or descriptive claims, not values or inferences) that this comment explicitly challenges, disputes, or contradicts. Distinct means different claims, not rephrasings of one claim. Return an integer: the maximum count over all comments (0 if no comments or none challenge factual premises). Exclude marked post-discussion edits and non-adopted quotations."
+    },
+    {
+      "name": "has_comment_challenging_multiple_factual_premises",
+      "dtype": "binary",
+      "definition": "1 if at least one single comment in OC_comments challenges two or more distinct factual premises of the OP's argument, else 0.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "df['has_comment_challenging_multiple_factual_premises'] = (df['max_distinct_factual_premises_challenged_in_one_comment'] >= 2).astype(int)"
+    }
+  ]
+}

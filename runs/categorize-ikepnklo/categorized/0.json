@@ -1,0 +1,14 @@
+{
+  "features": [
+    {
+      "name": "op_explicit_comparison_to_scientific_or_historical_norm",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument (initial text) explicitly compares the view, situation or claim to an established scientific or historical norm/standard/precedent.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the 'argument' field (OP's own text). Exclude text that is explicitly marked as an edit/update after discussion (e.g., 'EDIT:', 'Update:'); distinguish OP's own assertions from quotations attributed to others. Output 1 if the OP explicitly draws a comparison (analogy, contrast, benchmark, or appeal to precedent) between their topic and an established scientific finding/consensus/standard/law or an established historical norm, event, or precedent (e.g., 'just as in the Roman Empire...', 'unlike what physics/evolutionary biology establishes...', 'compared to the historical norm of...'). The comparison must be explicit, not merely a mention of science or history without comparing. Output 0 otherwise (including when no such comparison is present). If uncertain, output 0. Output only 0 or 1."
+    }
+  ]
+}

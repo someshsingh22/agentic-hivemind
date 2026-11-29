@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "has_concrete_verifiable_example_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users) contains a concrete, locally verifiable example as support for its counter-argument; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Judge each comment separately. A comment qualifies if it offers a specific, concrete example (named person, event, place, case, statistic, dated instance, or specific scenario) that the reader could check or verify against observable facts, and uses it to support its counter-argument. Not qualifying: purely abstract principles, general moral/logical claims, vague generalities (e.g., 'people often...'), hypotheticals with no specifics. Output 1 if any comment qualifies, else 0. If the list is empty, output 0."
+    },
+    {
+      "name": "has_abstract_principle_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments relies on abstract principles/general reasoning as its main support without concrete examples; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. A comment qualifies if its main support consists of abstract principles, general rules, philosophical or definitional arguments, with no concrete specific example. Judge per comment, then output 1 if any comment qualifies, else 0. Empty list gives 0. This is judged independently of the concrete-example feature (both can be 1)."
+    }
+  ]
+}

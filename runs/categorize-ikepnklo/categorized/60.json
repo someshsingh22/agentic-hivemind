@@ -1,0 +1,15 @@
+{
+  "features": [
+    {
+      "name": "has_concession_then_counterexample_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one comment in OC_comments (other users' counter-arguments) both explicitly acknowledges the validity of a specific component of the OP's argument AND, after that acknowledgment, presents a counter-example; else 0.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Read each comment jointly alongside the OP's argument (argument field only). For each comment, judge whether it satisfies ALL of: (a) explicitly acknowledges that a specific, identifiable component (a particular claim, premise, or point) of the OP's argument is valid/correct/reasonable (generic politeness or vague agreement such as 'good point' without naming a component does not count); (b) then presents a counter-example (a specific case, instance, or scenario that challenges the OP's view); (c) the acknowledgment precedes the counter-example in the same comment. Do not infer from delta or from delta-award language. Output 1 if any comment meets all three, else 0 (also 0 if the list is empty)."
+    }
+  ]
+}

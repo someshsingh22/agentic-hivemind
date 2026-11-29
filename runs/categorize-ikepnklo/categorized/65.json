@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "multiple_oc_comments",
+      "dtype": "binary",
+      "definition": "1 if the parsed OC_comments list contains two or more comments, 0 if it contains exactly one comment.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "import json; lst=json.loads(OC_comments); n=len(lst); feature = 1 if n>=2 else 0 if n==1 else NaN (rows with zero comments left missing/excluded since the comparator is a single comment). Counts comments, not necessarily distinct commenters; distinctness of commenters is not available."
+    },
+    {
+      "name": "oc_comment_count",
+      "dtype": "numeric",
+      "definition": "Number of comments in the parsed OC_comments list (comments by users other than the OP).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "import json; len(json.loads(OC_comments)); empty/unparseable -> 0 or NaN. Count of list entries; list position implies no rank."
+    }
+  ]
+}
