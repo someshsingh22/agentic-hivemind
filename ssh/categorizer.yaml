@@ -37,8 +37,10 @@ prompt: |
      units, and any stated missing-value behavior; and that its declared inputs are sufficient.
 
   === MEASUREMENT RULES ===
-  - Preserve the hypothesis's qualifiers and requested measurement. Do not add alternative counts,
-    proportions, or scores unless needed to express the claim or compute a required feature.
+  - Treat qualifiers such as "mainly", "primarily", "only", "explicitly", and "before" as measurement
+    requirements. Preserve their meaning in both definition and spec; do not ignore them or add them
+    when absent from the hypothesis. Do not add alternative counts, proportions, or scores unless
+    needed to express the claim or compute a required feature.
     Include the stated comparator; its presence is not implied by absence of the focal feature.
   - Do not use outcome or identifier columns as predictors.
   - Classify the complete spec, not just its final output. A code recipe must contain only deterministic

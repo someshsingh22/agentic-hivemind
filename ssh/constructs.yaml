@@ -10,7 +10,8 @@ prompt: |
   only when the hypothesis supports that interpretation; otherwise use a descriptive construct name.
   Secondary constructs are explicitly stated supporting concepts, comparisons, conditions, or modifiers.
   Include up to five; use an empty list when none are stated. Do not invent mechanisms or controls.
-  Keep the outcome separate from predictor constructs, but include it in the search queries.
+  Do not include the outcome (e.g., view change or delta) in theoretical_construct or secondary_constructs.
+  Include the outcome in search queries instead.
   State only the domain supported by the hypothesis; use "unspecified" when it is not given.
 
   Fill the "constructs" object with these fields:
