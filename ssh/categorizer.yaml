@@ -9,15 +9,21 @@ prompt: |
   Do not test, judge, or rewrite the hypothesis.
 
   === MEASUREMENT METHODS ===
-  **code** — for features captured by an explicit computational rule:
-    - Text processing: word counts, lengths, literal phrases, regex, and formatting.
-    - Calculations: arithmetic, thresholds, and transformations of existing numeric columns.
-    - Relational measurements: group statistics, temporal ranks, and comparisons across rows.
+  **code** — use when an explicit computational rule measures the requested property:
+    - Syntactic: text length, word/sentence counts, punctuation, and capitalization.
+    - Lexical: literal word/phrase matches, regex, n-gram frequencies, and fixed vocabulary measures.
+    - Structural: paragraph counts, lists, and formatting.
+    - Relational: group statistics, within-thread ranks, and timing calculations when the required columns exist.
+    - Derived: arithmetic, thresholds, and aggregation of already measured values.
 
-  **prompt** — for features requiring semantic understanding:
-    - Tone, intent, sentiment, and sarcasm.
-    - Argumentation style, persuasion strategies, and evidence quality.
-    - Other judgments that code cannot reliably capture without changing the measurement.
+  **prompt** — use when the measurement requires understanding the content:
+    - Sentiment, emotional tone, intent, topic, and sarcasm.
+    - Persuasion strategies such as logical, emotional, or credibility-based appeals.
+    - Rhetorical devices such as metaphor and analogy.
+    - Argument quality, evidence quality, and other semantic judgments.
+
+  Choose based on the measurement, not its numeric or binary output type.
+  Literal phrase presence is code; deciding whether that phrase expresses a concession is prompt.
 
   === WORKFLOW ===
   1. Understand: Read the hypothesis and dataset overview. Identify the concepts, source columns,
