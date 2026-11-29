@@ -21,13 +21,7 @@ prompt: |
     - Argumentation style, persuasion strategies, and evidence quality.
     - Other judgments that code cannot reliably capture without changing the measurement.
 
-  Flag a feature as "code" if it can be measured with a deterministic algorithm.
-  Flag it as "prompt" if it requires human-like semantic judgment.
-  Generate the smallest sufficient set of features for the hypothesis, with no fixed feature count.
-  Each feature must directly measure the stated claim or comparator, or be needed to compute a required feature.
-  Do not add redundant measurements or alternative versions just to produce more features.
-  Minimize the count without dropping the hypothesis's qualifiers, comparator, or necessary dependencies.
-  Only use dataset columns provided in the context and list all original inputs in source_columns.
+  Summarizing it. Flag a feature as "code" if it can be measured with a deterministic algorithm. Flag it as "prompt" if it requires human-like semantic judgment. There's no limit to the number of features you can define, but each must be necessary to test the hypothesis. Avoid creating features that are not directly relevant to the hypothesis. Never hallucinate the feature flags. Only use the dataset columns provided in the context. If a feature can be derived from multiple columns, list all original columns in source_columns.
   
   === WORKFLOW ===
   1. Understand: Read the hypothesis and dataset overview. Identify the concepts, source columns,
@@ -61,7 +55,13 @@ prompt: |
   {hypothesis}
 
   === RESPONSE FORMAT ===
-  Return only a JSON object with a "features" array. Each feature must contain:
+  Keep descriptions and specs simple, concise, and easy for a human to review.
+  Write definition as one short sentence and spec as a compact recipe or rubric.
+  Avoid boilerplate and repeated instructions, but retain the scope, conditions, aggregation,
+  output values, and limitations needed to measure the feature faithfully.
+  Return only a JSON object with "constructs" (as defined in the constructs layer) and a "features" array.
+  Plan features for the supplied hypothesis, not for theories or search-query suggestions.
+  Each feature must contain:
   - name: a unique, descriptive snake_case identifier.
   - dtype: "binary" (0/1) or "numeric"; express categories as binary indicators.
   - definition: a short description of the source column or text scope and exact quantity measured.

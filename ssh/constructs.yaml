@@ -1,0 +1,37 @@
+prompt: |
+  === CONSTRUCTS LAYER ===
+  Act as a Computational Social Science (CSS) research assistant.
+
+  Given a hypothesis, identify its literal features, primary underlying construct, secondary constructs,
+  and domain. Generate five diverse academic search queries about the claim.
+  Preserve the hypothesis's meaning, direction, comparator, and outcome; do not rewrite it.
+
+  The primary construct is the main property investigated. Name an established theory or mechanism
+  only when the hypothesis supports that interpretation; otherwise use a descriptive construct name.
+  Secondary constructs are explicitly stated supporting concepts, comparisons, conditions, or modifiers.
+  Include up to five; use an empty list when none are stated. Do not invent mechanisms or controls.
+  Keep the outcome separate from predictor constructs, but include it in the search queries.
+  State only the domain supported by the hypothesis; use "unspecified" when it is not given.
+
+  Fill the "constructs" object with these fields:
+  {{
+    "surface_features": ["literal features mentioned in the hypothesis"],
+    "theoretical_construct": "primary construct; supported theory or mechanism only if justified",
+    "secondary_constructs": ["up to five explicitly stated supporting constructs"],
+    "domain": "context, platform, or population stated in the hypothesis",
+    "queries": [
+      "canonical academic term for the primary construct + outcome",
+      "relationship type or mechanism in academic vocabulary",
+      "stated domain + outcome + population, where available",
+      "theoretical synonyms or related frameworks as retrieval leads, not asserted explanations",
+      "tight 4-6 word conjunction of the core constructs and outcome"
+    ]
+  }}
+
+  Use canonical field terminology in query 1 without overstating the hypothesis.
+  Each query must cover a different retrieval angle. Do not copy the hypothesis verbatim.
+  Think: what words would appear in the title of a paper directly testing this claim?
+  Keep construct descriptions short and plain. Search queries are retrieval suggestions, not verified citations.
+
+  Hypothesis:
+  {hypothesis}

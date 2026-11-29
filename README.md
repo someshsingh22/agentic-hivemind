@@ -37,6 +37,13 @@ Five hypotheses are sampled using `config.yaml`'s seed by default. Agent session
 (`agent.workers: 1`); `--n` changes the sample size, not concurrency.
 Each invocation creates a new `runs/categorize-*/` directory containing the input snapshot,
 per-hypothesis JSON, pi sessions, and aggregate `categorized.json`. There is no cache reuse.
+The input snapshot includes both prompts. This integrated output is a new prompt version; earlier
+feature-only runs remain unchanged. To process the entire supplied bank, use `--n=100`:
+
+```bash
+uv run python -m ssh categorize data/ssh_100.json data/cmv_random_balanced_2000.csv configs/cmv/cmv_balanced_2000.yaml --n=100
+```
+
 Both feature-planning prompts require `source_columns`, retained in canonical features and their members.
 Older outputs without this field cannot be deduplicated under the source-column gate; source columns are
 not inferred or backfilled. Preserve old outputs and use a separate run for newly generated plans.

@@ -26,7 +26,7 @@ def write(path, obj):
 
 
 def categorize(hypotheses, csv, overview, n=5, config="config.yaml", out=None):
-    """Plan features only, using a dataset config's overview; no extraction or tests."""
+    """Identify constructs and plan features in one session per hypothesis; no extraction or tests."""
     from .categorize import run
 
     load_dotenv()

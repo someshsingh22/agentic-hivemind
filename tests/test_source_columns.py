@@ -79,10 +79,17 @@ class SourceColumnTests(unittest.TestCase):
             }))
 
             def submit(task, system, home, cfg, schema, out):
-                feature_schema = json.loads(schema.read_text())['properties']['features']['items']
+                response_schema = json.loads(schema.read_text())
+                feature_schema = response_schema['properties']['features']['items']
                 self.assertIn('source_columns', feature_schema['required'])
                 self.assertEqual(feature_schema['properties']['source_columns']['items']['type'], 'string')
-                out.write_text(json.dumps({'features': [{'name': 'word_count', 'dtype': 'numeric',
+                constructs = {'surface_features': ['argument length'], 'theoretical_construct': 'Argument length',
+                              'secondary_constructs': [], 'domain': 'unspecified',
+                              'queries': ['argument length view change'] * 5}
+                self.assertEqual(set(response_schema['required']), {'constructs', 'features'})
+                self.assertEqual(set(response_schema['properties']['constructs']['required']), set(constructs))
+                self.assertIn('Argument length predicts change.', system)
+                out.write_text(json.dumps({'constructs': constructs, 'features': [{'name': 'word_count', 'dtype': 'numeric',
                     'definition': 'argument: word count', 'source_columns': ['argument'],
                     'kind': 'code', 'spec': 'Count words in argument.'}]}))
 
@@ -91,6 +98,9 @@ class SourceColumnTests(unittest.TestCase):
                                     {'seed': 0, 'agent': {'workers': 1}}, 1, root / 'output')
             saved = json.loads((Path(result['out']) / 'categorized.json').read_text())
             self.assertEqual(saved['categorized'][0]['features'][0]['source_columns'], ['argument'])
+            self.assertEqual(saved['categorized'][0]['constructs']['theoretical_construct'], 'Argument length')
+            self.assertEqual(saved['categorized'][0]['hypothesis'], 'Argument length predicts change.')
+            self.assertEqual(saved['categorized'][0]['id'], 0)
 
 
 if __name__ == '__main__':
