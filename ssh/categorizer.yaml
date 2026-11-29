@@ -7,6 +7,8 @@ prompt: |
   Identify the features needed to test the hypothesis. Give each a clear name, a short description,
   and a precise measurement specification. Decide whether it should be measured through code or LLM annotation.
   Do not test, judge, or rewrite the hypothesis.
+  Stay strictly within the supplied hypothesis. Suggest only features and measurements necessary
+  to test its stated claim and comparator; do not drift into related but different claims.
 
   === MEASUREMENT METHODS ===
   **code** — for features captured by an explicit computational rule:
