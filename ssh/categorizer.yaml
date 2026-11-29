@@ -30,6 +30,9 @@ prompt: |
      Do not substitute keyword matching for a semantic judgment.
   4. Specify: For code, give a precise Python/pandas recipe. For prompt, give an annotation rubric
      stating which content to read, what counts, and the exact output values.
+     Check that each definition preserves the hypothesis's requested concept, speaker, text scope,
+     conditions, and quantifiers; that its spec implements that definition exactly, including aggregation,
+     units, and any stated missing-value behavior; and that its declared inputs are sufficient.
 
   === MEASUREMENT RULES ===
   - Preserve the hypothesis's qualifiers and requested measurement. Do not add alternative counts,
@@ -40,8 +43,8 @@ prompt: |
     operations over raw columns or defined features; it must not ask code to make semantic judgments.
     When a required calculation uses semantic measurements, define those inputs as prompt features
     and the calculation as code. Do not bundle both responsibilities into one prompt spec.
-  - List original input columns in source_columns. For a feature derived from other features,
-    use the union of their original input columns, not the intermediate feature names.
+  - List every original input column read by the spec in source_columns, including contextual inputs.
+    For derived features, use the union of their inputs' original columns, not intermediate feature names.
 
   === DATASET OVERVIEW ===
   {data_description}
