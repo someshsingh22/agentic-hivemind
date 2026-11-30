@@ -1,0 +1,46 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments identifying logical contradictions within the original post's own premises",
+      "counter-arguments citing external evidence",
+      "view-change rates"
+    ],
+    "theoretical_construct": "Internal-consistency critique versus external-evidence critique in counter-arguments",
+    "secondary_constructs": [
+      "original post's stated premises",
+      "external evidence citation"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "internal contradiction rebuttal versus evidence-based rebuttal persuasion view change",
+      "immanent critique logical inconsistency argument versus empirical evidence attitude change",
+      "ChangeMyView counter-argument type logical contradiction external evidence delta",
+      "logical inconsistency vs evidence-based refutation belief revision online debate",
+      "contradiction versus evidence view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_identifies_op_premise_contradiction",
+      "dtype": "binary",
+      "definition": "Whether at least one counter-argument comment points out a logical contradiction within the OP's own stated premises.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (comments by other users). Using title and argument as the OP's stated premises, judge each comment individually: does it argue that the OP's own stated claims/premises contradict or are logically inconsistent with each other (or with the OP's conclusion)? Value 1 if any comment does so, else 0. Criticism based on outside facts or the commenter's own opposing premises does not count. Do not use delta or conversation. Comment order is not informative; OP's initial text scope may include edits (uncertain)."
+    },
+    {
+      "name": "oc_cites_external_evidence",
+      "dtype": "binary",
+      "definition": "Whether at least one counter-argument comment cites external evidence (data, studies, sources, documented facts) to counter the OP.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (comments by other users). Judge each comment: does it appeal to external evidence such as statistics, studies, named sources, links, or documented real-world facts as support against the OP's view? Value 1 if any comment does, else 0. Pure logical argument, personal opinion, or anecdote without verifiable evidence is not counted. Do not use delta or conversation. Absence does not imply a contradiction-type argument."
+    }
+  ]
+}

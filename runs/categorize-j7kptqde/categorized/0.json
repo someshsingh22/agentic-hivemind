@@ -1,0 +1,37 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument text",
+      "explicit comparisons to established scientific norms",
+      "explicit comparisons to established historical norms",
+      "comparison present vs absent",
+      "view change"
+    ],
+    "theoretical_construct": "Appeal to established scientific or historical norms via explicit comparison in the original argument",
+    "secondary_constructs": [
+      "explicit comparison",
+      "scientific norms",
+      "historical norms"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "appeals to scientific and historical precedent in arguments and persuasion outcomes",
+      "analogical comparison to established norms and attitude change in online debate",
+      "r/ChangeMyView original post argument comparison to science or history and view change delta",
+      "argument from precedent, authority, and analogy related to persuasion resistance",
+      "scientific historical comparison argument view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "argument_explicit_sci_hist_norm_comparison",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument body explicitly compares the topic or claim to an established scientific or historical norm; else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, OC_comments, conversation). Output 1 if the OP, in their own assertions, explicitly compares their position, the subject, or a practice to an established scientific norm/consensus/standard or an established historical norm/precedent/practice (e.g., 'like in the history of medicine', 'by scientific standards', 'as in ancient Rome'). The comparison must be explicit, not a mere mention of science or history. Do not count comparisons only in quoted text from others that the OP does not adopt as their own, and ignore explicitly marked post-discussion edits/updates. Output 0 otherwise (absence of such comparison; no other comparator type is coded). Limitation: the field may not be a pre-outcome snapshot and edit scope can be uncertain."
+    }
+  ]
+}

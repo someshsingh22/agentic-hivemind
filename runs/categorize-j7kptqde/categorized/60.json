@@ -1,0 +1,37 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "explicitly acknowledge validity of a specific component of the original argument",
+      "before presenting a counter-example",
+      "view change rates"
+    ],
+    "theoretical_construct": "Concession-then-counter-example rhetorical sequencing in counter-arguments (acknowledgment of partial validity)",
+    "secondary_constructs": [
+      "specific component acknowledgment",
+      "counter-example use",
+      "ordering of concession before counter-example"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concession before counterargument persuasion attitude change online debate",
+      "acknowledging validity of opponent's point then counterexample, view change",
+      "ChangeMyView counter-argument acknowledgment counterexample delta persuasion",
+      "partial agreement, two-sided refutation, concessive rebuttal and persuasion success",
+      "concession counter-example view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "concede_then_counterexample",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comment explicitly acknowledges the validity of a specific component of the OP's argument and then, later in the same comment, presents a counter-example; else 0.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of other users' comments). Judge each comment jointly: (a) it explicitly states that a specific identifiable part of the OP's argument (read from argument for reference) is valid/correct/fair (not mere generic politeness or vague 'good point'), AND (b) AFTER that acknowledgment in the same comment it presents a counter-example (a specific case, instance or example that challenges the OP's view). Both conditions must be met in the same comment and in that order. Row value is 1 if any comment qualifies, else 0. Separate comments cannot jointly satisfy the conjunction. Do not use conversation or delta; list position gives no rank. Quoted text attributed to others is not the commenter's own acknowledgment. Comparator is rows with no such comment (0). Limitation: OC_comments may not include all comments; row-level association only."
+    }
+  ]
+}

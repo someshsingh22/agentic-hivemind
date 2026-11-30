@@ -1,0 +1,37 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "direct textual quotations from the original post",
+      "explicit text reuse",
+      "view change"
+    ],
+    "theoretical_construct": "Explicit quotation of the original post in counter-arguments (direct text reuse)",
+    "secondary_constructs": [
+      "counter-arguments by other users",
+      "original post text"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "quotation of original post in counter-arguments and persuasion view change",
+      "explicit text reuse in rebuttals and attitude change online debate",
+      "r/ChangeMyView counter-argument quoting original poster delta",
+      "quote-reply, lexical overlap, and conversational uptake in argumentation persuasion",
+      "quoting original post counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_quotes_original_post",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comment directly quotes text from the original post (title/argument), else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of comments by other users. For each comment, judge whether it contains a direct verbatim (or near-verbatim) textual quotation of wording from the OP's title or argument, e.g. in quotation marks or Reddit '>' blockquote format, that matches text in the post. Quotes of other commenters or external sources do not count; quotation marks alone do not suffice unless the quoted text is from the original post. Row-level aggregation: 1 if any comment qualifies, 0 if none. Use only title, argument and OC_comments; do not use conversation or delta. Limitation: argument may contain post-discussion edits, so initial text scope is uncertain; the OP's text is compared as supplied."
+    }
+  ]
+}

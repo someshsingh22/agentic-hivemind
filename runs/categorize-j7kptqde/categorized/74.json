@@ -1,0 +1,50 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments with concrete personal anecdotes",
+      "anecdotes illustrating the original claim's real-world consequences",
+      "abstract theoretical rebuttals",
+      "view-change rates"
+    ],
+    "theoretical_construct": "Narrative/anecdotal versus abstract theoretical counter-argument style",
+    "secondary_constructs": [
+      "concrete personal anecdotes",
+      "abstract theoretical rebuttal",
+      "real-world consequences of the original claim"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "personal anecdote versus abstract argument persuasion view change online debate",
+      "narrative evidence versus statistical or theoretical arguments persuasiveness",
+      "ChangeMyView counter-arguments personal experience anecdotes opinion change",
+      "anecdotal evidence, storytelling, exemplars, and abstract reasoning in persuasion",
+      "anecdotes versus abstract rebuttals view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "anecdotal_counterargument_present",
+      "dtype": "binary",
+      "definition": "Whether any counter-argument comment gives a concrete personal anecdote illustrating real-world consequences of the OP's claim.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (comments by other users). Using title and argument to identify the OP's original claim, judge each comment: 1 if the same comment recounts a concrete first-person (commenter's own or close-personal) experience/anecdote that illustrates real-world consequences of the claim's subject (what happens in practice if the claim holds or is applied). Aggregation: row=1 if any comment qualifies, else 0. Abstract principles, hypotheticals, generic examples, or others' statistics do not count. Do not use delta or conversation. Limitation: OC_comments may not include all comments, and list order is not chronology."
+    },
+    {
+      "name": "abstract_theoretical_rebuttal_only",
+      "dtype": "binary",
+      "definition": "Whether the counter-arguments rely on abstract theoretical rebuttal and contain no concrete personal anecdote.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Using title and argument for the original claim, judge each comment as abstract theoretical rebuttal (general principles, logic, definitions, theory, hypothetical reasoning, without concrete personal anecdote). Row=1 if at least one comment is an abstract theoretical rebuttal and no comment contains a concrete personal anecdote (as defined for anecdotal_counterargument_present); else 0. Rows with neither type (e.g., empty list or other styles) get 0. Do not use delta or conversation."
+    }
+  ]
+}

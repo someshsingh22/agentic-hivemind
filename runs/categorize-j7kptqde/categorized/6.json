@@ -1,0 +1,35 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument",
+      "number of counter-argument responses",
+      "fewer counter-arguments",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Volume of counter-argument exposure",
+    "secondary_constructs": [
+      "original poster's argument",
+      "counter-argument responses from other users"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "number of counter-arguments and persuasion in online debate view change",
+      "amount of opposing responses association with opinion change likelihood",
+      "ChangeMyView counter-argument count original poster delta",
+      "exposure to counterarguments attitude change online discussion forums",
+      "counter-argument count OP view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "counter_argument_comment_count",
+      "dtype": "numeric",
+      "definition": "Number of available counter-argument comments by other users in the discussion row.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "Parse OC_comments as a JSON list and return its length (count of comments, not necessarily distinct commenters). If the list is empty return 0. If unparseable, treat as missing. Do not use delta, conversation, or comment ranking. Limitation: the list contains only available counter-argument comments, and the hypothesis's wording 'original argument contains' is interpreted as the discussion of that argument receiving these responses; the argument text itself is not used."
+    }
+  ]
+}

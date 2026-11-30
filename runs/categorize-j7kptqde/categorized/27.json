@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "concrete personal anecdotes",
+      "abstract reasoning",
+      "original poster changing view"
+    ],
+    "theoretical_construct": "Anecdotal (narrative, experiential) versus abstract argumentation style in counter-arguments",
+    "secondary_constructs": [
+      "concrete personal anecdote",
+      "abstract reasoning"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "personal anecdotes versus abstract reasoning persuasion view change online debate",
+      "narrative evidence versus statistical or logical argument persuasiveness",
+      "ChangeMyView counter-argument style anecdote and opinion change",
+      "storytelling, personal experience, and argument quality in online persuasion",
+      "anecdotes abstract reasoning persuasion delta"
+    ]
+  },
+  "features": [
+    {
+      "name": "anecdote_counterarg_present",
+      "dtype": "binary",
+      "definition": "Whether any counter-argument comment by another user uses a concrete personal anecdote (commenter's own specific experience).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. For each comment, judge whether the commenter (not the OP, not a quoted other) recounts a concrete, specific personal experience or event from their own life as part of the argument. Row value = 1 if any comment does, else 0. Do not use delta or conversation. Hypothetical examples, generic claims and third-party stories do not count. List position carries no rank meaning."
+    },
+    {
+      "name": "abstract_reasoning_counterarg_present",
+      "dtype": "binary",
+      "definition": "Whether any counter-argument comment by another user uses abstract reasoning (general principles, logic, or conceptual argument) without relying on a personal anecdote.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments JSON list. For each comment, judge whether it argues mainly through abstract or general reasoning (principles, logical inference, definitions, general claims) and contains no concrete personal anecdote. Row value = 1 if any comment does, else 0. This is a separate measure from anecdote presence, not its negation; the comparison is between the two features. Do not use delta or conversation."
+    }
+  ]
+}

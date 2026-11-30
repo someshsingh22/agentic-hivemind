@@ -1,0 +1,35 @@
+{
+  "constructs": {
+    "surface_features": [
+      "discussions with counter-arguments",
+      "specific real-world examples cited in counter-arguments",
+      "original poster view change",
+      "comparison with discussions lacking such citations"
+    ],
+    "theoretical_construct": "Use of concrete real-world examples in counter-arguments (exemplification / evidence specificity)",
+    "secondary_constructs": [
+      "counter-arguments by other users",
+      "absence of example citations as comparator"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concrete examples in counter-arguments and persuasion attitude change online",
+      "exemplification evidence specificity effect on opinion change in debate",
+      "ChangeMyView counter-arguments real-world examples original poster delta",
+      "anecdotal versus statistical evidence exemplars persuasive argumentation online forums",
+      "specific examples counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_has_specific_real_world_example",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment in OC_comments cites a specific real-world example in support of its counter-argument; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of comments by users other than the OP. Judge each comment individually: does it cite a specific, concrete real-world example (named person, event, case, place, study, statistic tied to a particular instance, or identifiable historical/current instance) used to support its counter-argument? Generic hypotheticals, vague appeals ('many people', 'studies show') with no identifiable instance, and examples that are only the OP's are not counted. Aggregation: row value is 1 if any comment qualifies, 0 if none qualifies (including an empty list). The comparator is the absence of such citations; do not infer rhetorical appeal from absence. Limitations: list position gives no rank or chronology; examples cannot be verified as real beyond what the text states; delta must not be used."
+    }
+  ]
+}

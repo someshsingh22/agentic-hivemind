@@ -1,0 +1,38 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "redrafting strategy",
+      "rewriting the original poster's viewpoint from a nuanced perspective",
+      "before refutation",
+      "view change"
+    ],
+    "theoretical_construct": "Redrafting (reframing/restating the OP's view in a nuanced form before rebuttal) in counter-arguments",
+    "secondary_constructs": [
+      "nuanced reformulation of OP's viewpoint",
+      "refutation following restatement"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "redrafting opponent's argument before rebuttal persuasion view change",
+      "steelmanning charitable restatement of opposing view in counter-argument and attitude change",
+      "r/ChangeMyView counter-argument restating original poster's view nuanced delta",
+      "rapoport rules reformulation reframing argument rebuttal online persuasion",
+      "restating then refuting argument changes minds"
+    ]
+  },
+  "features": [
+    {
+      "name": "redraft_before_refutation_any",
+      "dtype": "binary",
+      "definition": "1 if any OTHER user's counter-argument comment rewrites the OP's viewpoint in a more nuanced form and then refutes it.",
+      "source_columns": [
+        "argument",
+        "title",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of other users' comments). Judge each comment jointly against the OP's title and argument (initial OP view only; ignore OP updates). A comment qualifies only if it BOTH (a) explicitly restates/reframes the OP's viewpoint in its own words in a more nuanced, refined or qualified version than the OP stated (not a mere verbatim quote or simple paraphrase, and not merely a new position of its own), AND (b) afterwards proceeds to dispute or refute that (re)stated view or the OP's position. Both elements must occur within the same comment, with the restatement preceding the refutation. Row value = 1 if at least one comment qualifies, else 0. Do not use conversation or delta. Limitation: the restatement's nuance relative to the OP is a semantic judgment; comment order/rank is unknown, so any-comment aggregation is used."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original poster's argument",
+      "explicit uncertainty markers",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Epistemic uncertainty expression (hedging) in the OP's argument",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "hedging epistemic uncertainty markers original poster view change online persuasion",
+      "linguistic uncertainty expression and persuadability in argumentative discussions",
+      "r/ChangeMyView original poster language uncertainty delta",
+      "tentative language, epistemic modality, open-mindedness and belief change in online debate",
+      "uncertainty markers predict opinion change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_argument_has_explicit_uncertainty",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument text contains at least one explicit expression of the OP's own uncertainty.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, OC_comments, conversation). Return 1 if the OP's own assertions contain at least one explicit uncertainty marker expressing the OP's own uncertainty or tentativeness about their view or claims (e.g., 'I'm not sure', 'I might be wrong', 'maybe', 'I guess', 'I'm unsure', 'perhaps', 'I could be mistaken', 'not certain'). Judge by meaning in context: exclude uncertainty words in quoted or attributed text from others, uncertainty about unrelated facts not tied to the OP's argument stance is still counted only if it is the OP's own expressed uncertainty in the argument; exclude explicitly marked post-discussion edits/updates (e.g., 'EDIT:'), noting that the initial-text scope cannot be fully reconstructed. Return 0 otherwise. Do not use delta."
+    }
+  ]
+}

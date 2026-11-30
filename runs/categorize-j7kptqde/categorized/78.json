@@ -1,0 +1,35 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original poster's argument text",
+      "explicit request for audience restraint",
+      "explicit request for karma building",
+      "probability of OP changing view"
+    ],
+    "theoretical_construct": "OP explicit meta-requests regulating audience behavior (restraint or karma/upvote solicitation)",
+    "secondary_constructs": [
+      "audience restraint request",
+      "karma building request"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "audience-directed meta-requests in online argument posts and persuasion outcome",
+      "explicit solicitation of civility or upvotes by original poster and opinion change",
+      "r/ChangeMyView original poster request for restraint karma and view change",
+      "norm-setting requests, vote solicitation, and persuadability in online debate forums",
+      "poster karma requests restraint view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "argument_requests_audience_restraint_or_karma",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument text explicitly asks the audience to show restraint or to build/give karma.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, OC_comments, or conversation). Return 1 if the OP's own wording explicitly requests that readers/commenters exercise restraint (e.g., be civil, not downvote, go easy, hold back, not pile on) or requests karma building (e.g., asks for upvotes, karma, or mentions needing karma to post/comment and asks for it). Return 0 otherwise, including merely mentioning karma or votes without a request. Do not count quoted text attributed to others or explicitly marked post-discussion edits/updates. Only the OP's explicit requests count; implied tone does not. Limitation: argument may include edits whose timing is unknown, so initial-text scope is uncertain. Do not use delta."
+    }
+  ]
+}

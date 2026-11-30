@@ -1,0 +1,34 @@
+{
+  "constructs": {
+    "surface_features": [
+      "observed original-post score",
+      "score exceeds 50",
+      "lower observed scores as comparator",
+      "view change likelihood"
+    ],
+    "theoretical_construct": "Original-post score (observed Reddit post score level)",
+    "secondary_constructs": [
+      "high score (>50) versus lower score comparison"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "post score and opinion change in online persuasion discussions",
+      "high-scoring original posts and likelihood of persuasion in ChangeMyView",
+      "Reddit r/ChangeMyView post score view change delta",
+      "post popularity, community endorsement, and attitude change in online debate",
+      "post score view change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "post_score_over_50",
+      "dtype": "binary",
+      "definition": "Whether the observed original-post score is greater than 50 (1) versus 50 or lower (0).",
+      "source_columns": [
+        "post_score"
+      ],
+      "kind": "code",
+      "spec": "Read post_score as numeric. Output 1 if post_score > 50, else 0. Exactly 50 gives 0. Missing or non-numeric values stay missing. Limitation: score measurement time relative to the discussion outcome is not supplied; post_score is the observed score at collection, not initial endorsement. Do not use delta."
+    }
+  ]
+}

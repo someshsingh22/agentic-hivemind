@@ -1,0 +1,37 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments quote the original post",
+      "refute specific factual claims",
+      "original post",
+      "view change"
+    ],
+    "theoretical_construct": "Explicit quote-and-rebuttal of specific factual claims (direct factual refutation)",
+    "secondary_constructs": [
+      "quoting of original post text by counter-arguments",
+      "factual claims in the original post"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "explicit factual rebuttal of quoted claims persuasion attitude change online debate",
+      "quotation and point-by-point refutation in counter-arguments and opinion change",
+      "ChangeMyView counter-argument quoting original poster factual claims delta",
+      "argument engagement, direct refutation, and persuasion in online deliberation",
+      "quoting and refuting factual claims view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "quotes_and_refutes_factual_claim",
+      "dtype": "binary",
+      "definition": "1 if at least one other user's counter-argument comment both explicitly quotes a specific factual claim from the original post and refutes it.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of comments by other users). Use title and argument as the OP's initial post text for reference. Judge each comment jointly: a comment qualifies only if the same comment (a) explicitly quotes or closely reproduces a specific factual claim (empirical/factual assertion, not an opinion or value judgment) made by the OP in title/argument, and (b) argues that this claim is false, inaccurate or unsupported, offering a rebuttal. Quoting and refuting in separate comments do not count together. Quotation marks alone do not prove the quoted text is from the OP; verify it matches the OP's post. Row-level aggregation: 1 if any comment qualifies, else 0. Do not use delta or conversation. Limitation: OC_comments may include only a subset of comments, and the post text may include later edits that cannot be reliably separated."
+    }
+  ]
+}

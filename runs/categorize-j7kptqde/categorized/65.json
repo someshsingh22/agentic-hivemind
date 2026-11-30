@@ -1,0 +1,34 @@
+{
+  "constructs": {
+    "surface_features": [
+      "multiple distinct counter-argument comments",
+      "single comment only",
+      "view change likelihood"
+    ],
+    "theoretical_construct": "Number of counter-argument comments (multiplicity of opposing input)",
+    "secondary_constructs": [
+      "distinctness of counter-arguments",
+      "single-comment comparator"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "number of counter-arguments and persuasion in online debate view change",
+      "multiple opposing perspectives exposure attitude change online discussion",
+      "ChangeMyView number of replies and original poster delta",
+      "argument diversity and persuasion success in online deliberation",
+      "multiple counterarguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "multiple_distinct_counterargs",
+      "dtype": "binary",
+      "definition": "1 if the row's OC_comments contains two or more distinct counter-argument comments; 0 if it contains exactly one.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of comments by other users. Judge each comment: does it present a counter-argument to the OP's view? Count comments that are counter-arguments and make distinct points (a comment that substantially repeats another's argument counts once). Output 1 if the distinct counter-argument count is >=2, 0 if exactly 1. Limitations: list length counts comments, not necessarily distinct commenters; list position gives no chronology or rank. If the list is empty or has no counter-argument, output 0 (comparator is a single comment only; such rows are not in the stated comparison but no exclusion is imposed here). Do not use delta, conversation, or other columns."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "reference to specific, named external programs or locations",
+      "abstract logical refutation only",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Concrete named-referent specificity in counter-arguments versus purely abstract logical refutation",
+    "secondary_constructs": [
+      "named external programs",
+      "named locations",
+      "abstract logical refutation"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concrete specificity in counter-arguments and persuasion in online debate view change",
+      "named examples versus abstract logical reasoning persuasion change my view",
+      "Reddit ChangeMyView counter-arguments named programs locations opinion change",
+      "concrete exemplars versus abstract argumentation persuasive effectiveness attitude change",
+      "named references abstract refutation view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "cites_named_program_or_location",
+      "dtype": "binary",
+      "definition": "Whether any counter-argument comment references a specific, named external program or location.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of comments by other users, not OP). Judge each comment individually. Return 1 if at least one comment explicitly references a specific, named external program (e.g., a named government/social/educational program, initiative, or service) or a specific named location (e.g., a named country, city, institution site) as part of its counter-argument. Generic unnamed references (e.g., 'some programs', 'other countries') do not count. Return 0 otherwise. Do not use delta, conversation, or list position. Limitation: named software/products/people/organizations that are not programs or locations do not count unless they are a named program or location."
+    },
+    {
+      "name": "only_abstract_logical_refutation",
+      "dtype": "binary",
+      "definition": "Whether the counter-arguments rely only on abstract logical refutation with no named external program or location.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Return 1 if across all comments the counter-arguments consist of abstract logical refutation (reasoning, logical critique of premises or inferences) and no comment references a specific named external program or location. Return 0 if any comment references a named external program or location. If comments contain neither a named referent nor logical refutation (e.g., only anecdotes, unnamed examples, or other content), return 0, since absence of named referents is not equated with abstract logical refutation. Do not use delta or conversation."
+    }
+  ]
+}

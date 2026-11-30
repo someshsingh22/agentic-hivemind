@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "cite specific functioning institutional precedents",
+      "rely on abstract normative principles",
+      "probability of view change"
+    ],
+    "theoretical_construct": "Concrete institutional precedent evidence versus abstract normative principle argumentation",
+    "secondary_constructs": [
+      "specific functioning institutional precedents",
+      "abstract normative principles"
+    ],
+    "domain": "unspecified",
+    "queries": [
+      "precedent-based evidence versus normative argument persuasion view change",
+      "concrete empirical examples versus abstract principles argument persuasiveness",
+      "counter-arguments institutional precedents abstract principles opinion change online debate",
+      "evidence-based versus principle-based argumentation attitude change ChangeMyView",
+      "institutional precedent normative principle persuasion"
+    ]
+  },
+  "features": [
+    {
+      "name": "cites_functioning_institutional_precedent",
+      "dtype": "binary",
+      "definition": "Whether any counter-argument comment cites a specific, functioning institutional precedent (a named real-world institution, law, policy, or system that operates or operated, offered as an example).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of comments by other users). For each comment, judge whether it cites a specific, concrete institutional precedent, e.g. a named country, state, court, law, agency, or policy shown as actually functioning in practice, used to support the counter-argument. Generic hypotheticals, vague references, or purely principled claims do not count. Row value = 1 if at least one comment meets this, else 0. Do not use delta, conversation, or other columns. Limitation: whether the precedent is truly functioning is judged from the comment's own description, not externally verified."
+    },
+    {
+      "name": "relies_on_abstract_normative_principles",
+      "dtype": "binary",
+      "definition": "Whether any counter-argument comment relies on abstract normative principles (e.g. rights, fairness, justice, moral duty) as its argument basis rather than concrete precedents.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. For each comment, judge whether its argument is grounded in abstract normative or moral principles (e.g. rights, fairness, autonomy, justice, ought-claims stated in general terms) without anchoring in a specific institutional precedent. Row value = 1 if at least one comment meets this, else 0. Measured independently from the precedent feature; absence of precedent is not automatically scored as normative reliance. Do not use delta or conversation. Rows with both features at 1 are possible and retained for the comparison."
+    }
+  ]
+}

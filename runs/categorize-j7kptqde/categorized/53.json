@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument",
+      "hedging or qualifying language",
+      "absolute declarative statements",
+      "likelihood of view change"
+    ],
+    "theoretical_construct": "Epistemic hedging versus assertive certainty in the OP's argument",
+    "secondary_constructs": [
+      "qualifying language",
+      "absolute declarative statements"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "hedging language original poster persuasion attitude change online debate",
+      "epistemic modality certainty markers and likelihood of view change",
+      "r/ChangeMyView argument hedging absolute statements delta",
+      "tentative language versus assertive language persuasion openness to change",
+      "hedging, certainty, and view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_argument_hedging_present",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument body contains hedging or qualifying language in the OP's own assertions.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, OC_comments, or conversation). Return 1 if the OP's own assertions contain hedging or qualifying language that softens or limits claim strength (e.g., 'I think', 'maybe', 'perhaps', 'in most cases', 'it seems', 'might', 'generally', 'to some extent'), judged by meaning in context, not by keyword alone. Ignore hedges inside quotations attributed to others and ignore explicitly marked post-discussion edits/updates (initial-text scope may be uncertain). Return 0 otherwise."
+    },
+    {
+      "name": "op_argument_absolute_declarative_dominant",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument body states its claims as absolute declaratives without hedging or qualification.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field. Return 1 if the OP's own main claims are stated as absolute, unqualified declarative statements (e.g., 'always', 'never', 'obviously', flat assertions) and the text contains no hedging or qualifying language on those claims. Return 0 if hedging or qualifying language is present or claims are not stated absolutely. This is defined as the comparator and is not simply the absence of hedging: texts with neither hedges nor absolute assertions (e.g., purely questions) get 0. Exclude quoted others' text and marked post-discussion edits; note uncertain initial-text scope."
+    }
+  ]
+}

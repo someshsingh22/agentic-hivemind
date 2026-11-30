@@ -1,0 +1,35 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-argument comments",
+      "direct quotes from the original argument",
+      "changed view versus no changed view"
+    ],
+    "theoretical_construct": "Direct quotation of the original argument in counter-arguments",
+    "secondary_constructs": [
+      "Counter-argument comments by other users",
+      "Original argument text"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "direct quotation of original post in counter-arguments and persuasion view change",
+      "quoting and explicit engagement with the original argument in online debate persuasion",
+      "r/ChangeMyView reply quoting original poster text and delta outcome",
+      "conversational uptake, quote-reply, and argument engagement in online persuasion success",
+      "quotation counter-argument changed view ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_quotes_original_argument",
+      "dtype": "binary",
+      "definition": "Whether at least one counter-argument comment directly quotes text from the original argument.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of comments by other users. Compare each comment with the OP's argument text (argument field only; title not included). Return 1 if at least one comment contains a direct quote of the OP's argument, i.e. verbatim or near-verbatim wording reproduced from argument, typically in quotation marks or Reddit '>' blockquote format and attributed to the OP. Quotation marks alone do not suffice: the quoted text must come from the argument, not from other sources or other speakers. Return 0 if no comment does, or if OC_comments is empty. Aggregation: any comment. Limitation: argument may include post-discussion edits and the initial snapshot is not guaranteed; do not use delta or conversation."
+    }
+  ]
+}

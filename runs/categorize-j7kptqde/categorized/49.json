@@ -1,0 +1,47 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments explicitly acknowledge OP's underlying valid point",
+      "acknowledgment precedes introducing the discrepancy",
+      "comparator: pure refutations",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Concession-before-disagreement (acknowledgment of the other's valid point) in counter-arguments",
+    "secondary_constructs": [
+      "pure refutation as comparator",
+      "ordering of acknowledgment before discrepancy"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "acknowledging validity before disagreement persuasion attitude change online debate",
+      "concession and refutation rhetorical structure in counter-argument persuasion",
+      "ChangeMyView counter-arguments acknowledging original poster point view change",
+      "face-saving, validation, and two-sided refutational messages in persuasion",
+      "acknowledgment before rebuttal view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "ack_valid_point_before_discrepancy",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's counter-argument comment explicitly acknowledges a valid point of the OP and only afterwards introduces a discrepancy/disagreement.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of comments by other users. Use argument as context for the OP's point. Judge each comment individually and jointly: it qualifies only if it (a) explicitly acknowledges that some underlying point/part of the OP's view is valid or reasonable (not mere politeness, greeting, or restating) AND (b) then introduces a discrepancy, counterpoint or disagreement, with the acknowledgment appearing before the discrepancy in the same comment. Row value = 1 if any comment qualifies, else 0. Do not use conversation or delta. List order does not imply rank or chronology. Separate comments cannot jointly satisfy the conjunction."
+    },
+    {
+      "name": "pure_refutation_only",
+      "dtype": "binary",
+      "definition": "1 if the counter-arguments contain refutation/disagreement with the OP's view but no comment explicitly acknowledges a valid point of the OP (comparator).",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (other users only); use argument as context. Value = 1 if at least one comment refutes or disputes the OP's view and no comment explicitly acknowledges any valid point of the OP before or while disagreeing. Value = 0 if any comment contains such an acknowledgment, or if no comment refutes (e.g., only questions or agreement). Do not use conversation or delta. Limitation: view-change rate is analysed at row level via delta outside this measurement; per-comment outcomes are unavailable."
+    }
+  ]
+}

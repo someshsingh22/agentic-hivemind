@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "disclosures of personal emotional vulnerability",
+      "original argument (OP text)",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Emotional self-disclosure of vulnerability by the original poster",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView original posters' arguments",
+    "queries": [
+      "emotional self-disclosure vulnerability persuasion attitude change online",
+      "personal vulnerability disclosure and openness to view change in argumentation",
+      "r/ChangeMyView original poster emotional disclosure delta view change",
+      "self-disclosure, emotional expression, and receptiveness to counter-argument in online debate",
+      "vulnerability disclosure original poster view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_emotional_vulnerability_disclosure",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument text discloses personal emotional vulnerability of the OP themself.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (OP's initial argument body; title not included). Return 1 if the OP's own assertions disclose their personal emotional vulnerability, e.g. admitting own fear, shame, insecurity, anxiety, grief, loneliness, hurt, depression or feeling emotionally exposed or struggling, about themselves. Return 0 otherwise. Do not count emotions merely attributed to others, quoted text from other sources, general opinions about emotions, or the OP's anger/opinion without vulnerability. Exclude explicitly marked post-discussion edits/updates (e.g. 'EDIT:'); note that an edit marker does not prove when the edit was made, so the initial-text scope is uncertain. Do not use delta, OC_comments or conversation."
+    }
+  ]
+}

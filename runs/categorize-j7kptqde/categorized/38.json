@@ -1,0 +1,52 @@
+{
+  "constructs": {
+    "surface_features": [
+      "discussion post titles",
+      "explicit emotional identifiers in title",
+      "explicit personal identifiers in title",
+      "original poster changing view (delta)"
+    ],
+    "theoretical_construct": "Emotional and personal self-disclosure in post titles",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussion posts",
+    "queries": [
+      "emotional self-disclosure in post titles and opinion change",
+      "personal framing of arguments and persuasion success in online debate",
+      "ChangeMyView title emotional personal language original poster delta",
+      "affective language and personal experience framing versus view change in online forums",
+      "title emotion personal identifiers view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "title_explicit_emotional_identifier",
+      "dtype": "binary",
+      "definition": "Title contains an explicit emotional identifier (OP names an emotion or feeling state).",
+      "source_columns": [
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Read only title. Return 1 if the title explicitly expresses or names an emotional state or feeling of the poster (e.g., 'I hate', 'I'm angry', 'frustrated', 'I feel sad', 'scared'); otherwise 0. Judge semantically; do not rely on keywords alone. Do not count emotional words merely describing others or quoted/attributed material unless the OP adopts them. Body text not used."
+    },
+    {
+      "name": "title_explicit_personal_identifier",
+      "dtype": "binary",
+      "definition": "Title contains an explicit personal identifier (OP refers to themselves, their own identity, experience, or personal attributes).",
+      "source_columns": [
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Read only title. Return 1 if the title explicitly marks personal information about the OP, such as first-person self-reference with personal experience or identity (e.g., 'As a woman', 'I am a veteran', 'my mother', 'in my experience', 'I'm a student'); otherwise 0. Generic first-person opinion framing without personal attribute/experience (e.g., plain 'CMV: I think X') does not count unless it states personal identity, experience, or circumstance. Do not count attributed quotations. Judge semantically. Identity demographics are only read as stated in the title, not inferred."
+    },
+    {
+      "name": "title_emotional_or_personal_identifier",
+      "dtype": "binary",
+      "definition": "Title contains an explicit emotional or personal identifier (either type).",
+      "source_columns": [
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Read only title. Return 1 if the title contains an explicit emotional identifier (poster names an emotion or feeling state) OR an explicit personal identifier (poster states personal identity, experience, or circumstance); otherwise 0. Apply the same rubrics as the emotional and personal title features: semantic judgment, OP's own assertions, no inference from the body. Delta is not used."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument",
+      "second-person direct address of the reader (you/your)",
+      "impersonal phrasing",
+      "view change"
+    ],
+    "theoretical_construct": "Second-person direct address to the reader (reader-directed language) versus impersonal phrasing in the OP's argument",
+    "secondary_constructs": [
+      "impersonal phrasing as comparator"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "second-person address persuasion attitude change online debate",
+      "direct reader address versus impersonal language persuasive argument",
+      "ChangeMyView original post you-address view change delta",
+      "engagement markers reader pronouns interpersonal metadiscourse persuasion",
+      "second-person pronouns view change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "argument_second_person_address",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument body addresses the reader with second-person direct address.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, OC_comments, conversation). Exclude explicitly marked post-discussion edits/updates and text inside quotations attributed to others; note that edit marker alone does not establish edit timing so initial-text scope is uncertain. Return 1 if the OP's own text directly addresses the reader/audience using second-person forms (you, your, yours, yourself, you're, etc.) in a way that refers to the reader or addressee (including imperatives like 'consider...' directed at the reader, and requests such as 'change my view' do not count unless they use second person). Generic 'you' meaning people in general (impersonal) does not count as direct address. Return 0 otherwise."
+    },
+    {
+      "name": "argument_impersonal_phrasing",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument is phrased impersonally without second-person direct address to the reader.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field, same scope and exclusions as direct address (exclude marked edits and attributed quotations; initial-text scope uncertain). Return 1 if the argument contains no second-person direct address to the reader and states its claims in impersonal/third-person/general phrasing (e.g., 'one', 'people', passive, or 'it is' constructions). Return 0 if it contains direct address to the reader. Defined as the comparator category explicitly; absence of address is judged on the text, not inferred solely from missing keywords. Text that has neither address nor any claims is 0."
+    }
+  ]
+}

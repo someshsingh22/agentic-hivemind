@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument",
+      "explicit request for community feedback or advice",
+      "view change"
+    ],
+    "theoretical_construct": "OP explicit solicitation of feedback or advice",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "feedback solicitation in original post and opinion change online",
+      "help-seeking requests and persuasion success in online debate",
+      "r/ChangeMyView original poster request for advice view change",
+      "openness to persuasion explicit invitation for input argumentation forums",
+      "feedback request and view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "argument_requests_feedback_or_advice",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument text explicitly asks the community for feedback or advice.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, OC_comments, conversation). Return 1 if the OP's own initial text explicitly asks readers/the community for feedback, input, advice, or opinions (e.g., 'I'd appreciate your advice', 'please give me feedback', 'what should I do?'). Return 0 otherwise. The standard CMV invitation to 'change my view' alone, without a distinct request for feedback or advice, is not sufficient unless it explicitly asks for feedback/advice. Ignore quoted text attributed to others and explicitly marked post-discussion edits/updates. Implicit hints do not count. Initial-text scope may be uncertain where edits are unmarked; disclose this."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counterargument",
+      "specific empirical evidence",
+      "original poster awarding a delta"
+    ],
+    "theoretical_construct": "Evidence-based persuasion (specific empirical evidence in counterarguments)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "empirical evidence in counterarguments and persuasion success online debate delta",
+      "evidence-based argumentation effect on opinion change likelihood",
+      "ChangeMyView counterarguments specific evidence original poster view change",
+      "factual evidence versus anecdote persuasive argument quality attitude change",
+      "specific evidence counterargument delta likelihood"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_any_specific_empirical_evidence",
+      "dtype": "binary",
+      "definition": "Whether at least one counter-argument comment contains specific empirical evidence.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of comments by users other than the OP). For each comment, judge whether it contains specific empirical evidence offered as support: concrete data, statistics, named studies or research findings, documented historical/factual cases, or cited sources with specifics. Vague appeals ('studies show', general assertions), pure opinion, logic-only reasoning, and hypotheticals do not count. Row value = 1 if any comment meets this, else 0 (also 0 if list is empty/unparseable). Do not use delta or conversation. Note: list order and comment identity of the delta-winning comment are not available, so the measure is row-level 'any comment', not necessarily the comment that earned the delta. Absence of evidence is not coded as any other rhetorical type."
+    },
+    {
+      "name": "oc_specific_evidence_comment_count",
+      "dtype": "numeric",
+      "definition": "Number of counter-argument comments containing specific empirical evidence.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. For each comment apply the same rubric: 1 if it contains specific empirical evidence (concrete data, statistics, named studies/findings, documented specific factual cases, specific cited sources), 0 otherwise (vague references, opinion, pure reasoning excluded). Row value = sum across comments (0 if empty). Counts comments, not distinct commenters. Do not use delta or conversation."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "constructs": {
+    "surface_features": [
+      "title explicitly contains absolute universal quantifier such as 'all' or 'never'",
+      "comparator: title using variable or probabilistic terms",
+      "view change"
+    ],
+    "theoretical_construct": "Absolute (universal) quantifier language versus variable/probabilistic hedging language in titles",
+    "secondary_constructs": [
+      "variable or probabilistic terms as comparator"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions (post titles)",
+    "queries": [
+      "absolute universal quantifiers in titles and attitude change in online debate",
+      "categorical versus probabilistic language persuasion view change",
+      "ChangeMyView title wording absolutist language delta",
+      "hedging, epistemic modality, and overgeneralization in argument framing and persuasion",
+      "universal quantifier title view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "title_absolute_quantifier",
+      "dtype": "binary",
+      "definition": "Title explicitly contains an absolute universal quantifier (e.g., all, never, always, none, every, no one).",
+      "source_columns": [
+        "title"
+      ],
+      "kind": "code",
+      "spec": "Using title only, return 1 if the title contains, as a whole word case-insensitively, an absolute universal quantifier from: all, never, always, every, everyone, everybody, none, nobody, no one, nothing, everything, any-and-all, entirely, completely not applicable excluded. Otherwise 0. Literal matching on the title text only; does not check semantic scope or quoted use. Argument body is not read."
+    },
+    {
+      "name": "title_variable_probabilistic_term",
+      "dtype": "binary",
+      "definition": "Title contains variable or probabilistic terms (e.g., some, most, often, sometimes, usually, generally, many, may, might, can, probably, likely, rarely).",
+      "source_columns": [
+        "title"
+      ],
+      "kind": "code",
+      "spec": "Using title only, return 1 if the title contains as a whole word case-insensitively any of: some, most, many, often, sometimes, usually, generally, typically, mostly, frequently, occasionally, rarely, seldom, may, might, could, probably, likely, perhaps, tend, tends, few. Otherwise 0. Comparator group is titles with this flag =1 and title_absolute_quantifier =0; titles with neither term are neither group, and this limitation is noted: absence of absolute terms is not treated as presence of variable terms. Titles with both terms are flagged by both features; no resolution is imposed."
+    }
+  ]
+}

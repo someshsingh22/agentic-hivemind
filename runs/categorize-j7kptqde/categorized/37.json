@@ -1,0 +1,38 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "explicit contrast with the original poster's view",
+      "relatable real-world personal experience",
+      "view change"
+    ],
+    "theoretical_construct": "Personal experience-based counter-argument contrasting with the OP's view (anecdotal evidence)",
+    "secondary_constructs": [
+      "explicit contrast with OP's view",
+      "relatability of the experience",
+      "real-world personal experience"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "anecdotal personal experience counter-arguments persuasion view change online debate",
+      "narrative evidence versus statistical evidence persuasion attitude change ChangeMyView",
+      "r/ChangeMyView counter-arguments personal experience OP delta",
+      "personal storytelling, lived experience, and perspective-taking in online argumentation persuasion",
+      "personal experience counter-argument view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "contrasting_personal_experience_counter",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment explicitly contrasts the OP's view with a relatable real-world personal experience of the commenter (or someone they know), else 0.",
+      "source_columns": [
+        "argument",
+        "OC_comments",
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (comments by other users). Judge each comment jointly: it qualifies only if (a) it recounts a real-world personal experience (the commenter's own or first-hand of someone close), not hypotheticals or cited studies/news, (b) the experience is relatable (ordinary, concrete situation that a general reader could identify with), and (c) the comment explicitly sets that experience against the OP's stated view (from title/argument), e.g. showing it differs from or contradicts the OP's claim. All three must hold within the same comment; separate comments cannot satisfy the conjunction. Row value = 1 if any comment qualifies, else 0. Do not use delta or conversation. Relatability is a subjective judgment; comment order is not informative. Ignore quoted OP text attributed to the OP when judging experience."
+    }
+  ]
+}

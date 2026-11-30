@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "concrete external factual analogies",
+      "abstract logical refutation only",
+      "view-change rates"
+    ],
+    "theoretical_construct": "Concrete analogical evidence versus purely abstract logical refutation in counter-arguments",
+    "secondary_constructs": [
+      "concrete external factual analogy",
+      "abstract logical refutation"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "analogical reasoning in counter-arguments and persuasion view change online debate",
+      "concrete examples versus abstract logical argument persuasiveness attitude change",
+      "r/ChangeMyView counter-argument analogy delta persuasion",
+      "analogy, exemplars, and abstract reasoning in argumentation and opinion change",
+      "analogy versus logical refutation persuasion"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_has_concrete_external_analogy",
+      "dtype": "binary",
+      "definition": "Whether at least one counter-argument comment introduces a concrete, external factual analogy.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of comments by other users, not the OP). Judge each comment: 1 if it introduces an analogy to a concrete, real-world case, event, or situation external to the OP's topic or post that is presented as factual (not a purely hypothetical abstract principle) and used to argue against the OP's view. Row value = 1 if any comment qualifies, else 0. Do not use conversation or delta. List order carries no meaning; unparseable lists give 0 with limitation noted."
+    },
+    {
+      "name": "oc_only_abstract_logical_refutation",
+      "dtype": "binary",
+      "definition": "Whether the counter-arguments rely solely on abstract logical refutation with no concrete external factual analogy.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Value 1 only if no comment introduces a concrete external factual analogy (as defined for the analogy feature) and the counter-arguments' refutation is made through abstract reasoning (logical critique, conceptual distinctions, inconsistency, definitions). Otherwise 0 (including rows with any concrete external factual analogy). Rows with counter-arguments that are neither analogical nor logical refutation (e.g. only questions or off-topic) get 0, since absence of analogies does not itself equal abstract logical refutation. Do not use conversation or delta."
+    }
+  ]
+}

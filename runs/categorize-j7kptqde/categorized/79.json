@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original poster's argument",
+      "explicit personal experience narrative",
+      "view change (likelihood)"
+    ],
+    "theoretical_construct": "Personal experience narrative in the OP's argument (narrative/anecdotal evidence)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "personal narrative anecdotal evidence persuasion attitude change online debate",
+      "storytelling first-person experience and likelihood of view change in ChangeMyView",
+      "r/ChangeMyView original poster personal experience delta persuasion",
+      "narrative persuasion self-disclosure anecdote online argument opinion change",
+      "personal experience narrative view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_argument_has_personal_experience_narrative",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument body contains an explicit narrative of the OP's own personal experience, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, OC_comments, conversation). Return 1 if the OP's own assertions include an explicit personal experience narrative: a description of specific events or experiences that happened to the OP (first-person account, e.g. 'when I worked at X, I saw...'), not merely opinions, hypotheticals, general statements, or generic 'I think/I believe'. Experiences of others, or quoted/attributed text from other sources, do not count unless the OP recounts them as own experience. Exclude explicitly marked post-discussion edits/updates (e.g. 'EDIT:'); note that the original snapshot scope cannot be guaranteed, as an edit marker does not establish when the edit occurred. Return 0 otherwise, including for empty argument. Do not use delta."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "direct quotations from the original post",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Quoting the original post in counter-arguments (explicit engagement with the OP's wording)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "direct quotation of original post in counter-arguments persuasion view change",
+      "quoting and explicit engagement with the original poster's claims in online argumentation",
+      "ChangeMyView counter-argument quotation of original post and opinion change delta",
+      "quote-reply, textual reuse, and conversational uptake in persuasive online discussion",
+      "quoting original post counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_quotes_original_post",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment directly quotes wording from the original post (title or argument), else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of comments by other users, not the OP). For each comment, judge whether it directly quotes text from the OP's initial post (title or argument), e.g. reproduced OP wording in quotation marks or Reddit '>' blockquote that matches or closely reproduces a passage in title/argument. Quotation marks alone do not suffice: the quoted text must be attributable to the OP's post, not to an external source or a third party, or the commenter's own words. Paraphrase without reproduced wording does not count. Aggregation: row value is 1 if ANY comment qualifies, otherwise 0. Limitation: OC_comments are only the available counter-arguments, and argument may contain post-discussion edits that cannot be reliably separated; do not count quotes only matching explicitly marked edit/update text. Do not use delta or conversation."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument",
+      "explicit hedging markers",
+      "self-doubt markers",
+      "unwavering certainty",
+      "poster view change"
+    ],
+    "theoretical_construct": "Epistemic hedging versus certainty in the original poster's argument",
+    "secondary_constructs": [
+      "self-doubt expressions",
+      "assertive certainty"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "hedging and uncertainty language in persuasive arguments and attitude change",
+      "epistemic modality self-doubt markers openness to persuasion online debate",
+      "r/ChangeMyView original poster hedging view change delta",
+      "linguistic certainty, tentativeness, and belief updating in online argumentation",
+      "hedging certainty poster view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "argument_has_hedging_or_self_doubt",
+      "dtype": "binary",
+      "definition": "1 if the OP's original argument contains explicit hedging or self-doubt markers, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, OC_comments, conversation). Judge the OP's own assertions; ignore hedges in quoted text attributed to others and explicitly marked post-discussion edits/updates (initial-text scope may be uncertain; note this limitation). Return 1 if the OP explicitly hedges or expresses self-doubt about their own view or claims (e.g. 'I might be wrong', 'I'm not sure', 'maybe', 'perhaps', 'it seems', 'I could be mistaken', admitting uncertainty). Return 0 otherwise. Judge by meaning, not mere keyword presence (e.g. 'maybe' in a rhetorical or unrelated use does not count)."
+    },
+    {
+      "name": "argument_unwavering_certainty",
+      "dtype": "binary",
+      "definition": "1 if the OP's original argument is presented with unwavering certainty (no hedging or self-doubt), else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field. Judge the OP's own assertions; ignore quoted others' text and marked post-discussion edits (initial-text scope uncertain). Return 1 only if the argument is stated assertively with no explicit hedging or self-doubt markers anywhere in it. Return 0 if any explicit hedging or self-doubt by the OP is present. Arguments with neither hedges nor strong certainty cues are still 1 only if they contain no hedging/self-doubt; this is the comparator defined as absence of hedging with assertive presentation, and the delta outcome is not used."
+    }
+  ]
+}

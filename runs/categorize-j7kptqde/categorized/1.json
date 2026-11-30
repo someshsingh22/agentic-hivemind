@@ -1,0 +1,43 @@
+{
+  "constructs": {
+    "surface_features": [
+      "explicit fear of social rejection or isolation",
+      "arguments stating beliefs without emotional self-defense",
+      "view-change rates"
+    ],
+    "theoretical_construct": "Expressed fear of social rejection or isolation (emotional self-defense) in the original poster's argument",
+    "secondary_constructs": [
+      "beliefs stated without emotional self-defense (comparator)"
+    ],
+    "domain": "Reddit r/ChangeMyView original poster arguments",
+    "queries": [
+      "fear of social rejection in argumentation and persuasion view change",
+      "emotional self-defense and resistance to attitude change",
+      "r/ChangeMyView social isolation fear original poster delta",
+      "social exclusion threat belief defensiveness opinion updating",
+      "rejection fear argument view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "expresses_fear_of_rejection_or_isolation",
+      "dtype": "binary",
+      "definition": "OP's argument explicitly expresses fear of social rejection or isolation as emotional self-defense.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read the argument body only (not title, OC_comments, conversation, or delta). Score 1 if the OP, in their own voice, explicitly expresses fear, worry, or anxiety about being socially rejected, ostracized, judged by others, excluded, or isolated, as a reason for holding or defending their view. Score 0 otherwise. Ignore quoted text attributed to others and explicitly marked post-discussion edits/updates; marked-edit timing is uncertain, so initial-text scope cannot be fully reconstructed. Implicit hints without explicit statement score 0."
+    },
+    {
+      "name": "states_belief_without_emotional_self_defense",
+      "dtype": "binary",
+      "definition": "OP's argument states beliefs without any emotional self-defense, serving as the comparator.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read the argument body only. Score 1 if the OP states their beliefs/reasoning and contains no emotional self-defense, meaning no expressed fear of rejection or isolation and no other emotional self-protective language. Score 0 if emotional self-defense of any kind is present. This is a defined comparator, not simply the absence of the fear feature: rows with other emotional self-defense score 0 on both features. Ignore quoted text attributed to others and explicitly marked post-discussion edits; initial-text scope is uncertain."
+    }
+  ]
+}

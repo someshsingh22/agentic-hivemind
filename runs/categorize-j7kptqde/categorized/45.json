@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original poster's argument",
+      "direct plea for non-violence (the hypothesis text has a garbled token 'non-violация')",
+      "discussion view change (delta)"
+    ],
+    "theoretical_construct": "Direct plea for non-violence in the OP's argument",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "nonviolence appeal persuasion attitude change online debate",
+      "explicit plea against violence in argument and likelihood of opinion change",
+      "r/ChangeMyView original poster non-violence appeal view change delta",
+      "moral appeal pacifism rhetoric persuasion receptiveness online argumentation",
+      "non-violence plea view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_direct_nonviolence_plea",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument contains a direct plea for non-violence, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (OP's initial argument body; not title, OC_comments, conversation). Output 1 if the OP, in their own voice, explicitly urges, asks or pleads that violence not be used (e.g., calls for peaceful or non-violent means, or against violent acts). Output 0 if there is no such direct plea; mere discussion of violence, describing violence, or merely implying a stance does not count. Do not count quoted text attributed to others unless the OP adopts it as their own plea. Exclude explicitly marked post-discussion edits/updates where identifiable. Limitation: the hypothesis wording 'non-violация' is garbled and is interpreted as 'non-violence'; initial-text scope cannot be fully verified."
+    }
+  ]
+}

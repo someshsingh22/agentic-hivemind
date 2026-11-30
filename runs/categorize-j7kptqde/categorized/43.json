@@ -1,0 +1,33 @@
+{
+  "constructs": {
+    "surface_features": [
+      "posts with observed score below the median",
+      "higher-scored posts",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Original post score (observed Reddit score) as a correlate of OP view change",
+    "secondary_constructs": [
+      "below-median versus higher post score comparison"
+    ],
+    "domain": "Reddit r/ChangeMyView",
+    "queries": [
+      "post score and opinion change in online persuasion r/ChangeMyView",
+      "low versus high voting score association with probability of persuasion delta",
+      "Reddit ChangeMyView post popularity and original poster view change",
+      "community endorsement, upvote score, and persuasion success in online debate forums",
+      "post score view change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "post_score_below_median",
+      "dtype": "binary",
+      "definition": "1 if the original post's observed score is below the median post_score in the supplied CSV, else 0.",
+      "source_columns": [
+        "post_score"
+      ],
+      "kind": "code",
+      "spec": "Compute the median of post_score over all rows of the supplied CSV only. Output 1 if post_score is strictly less than that median, 0 otherwise (rows at or above the median are the higher-scored comparator). If post_score is missing, output missing. Limitation: the timing of score measurement relative to the discussion outcome is not supplied; the score is the original post's score, not initial endorsement. Do not use delta."
+    }
+  ]
+}

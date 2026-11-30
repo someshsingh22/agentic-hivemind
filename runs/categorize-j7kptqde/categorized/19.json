@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "specific factual data",
+      "verifiable citations",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Evidential support in counter-arguments (factual specificity and citation)",
+    "secondary_constructs": [
+      "specific factual data",
+      "verifiable citations"
+    ],
+    "domain": "Online persuasion in Reddit r/ChangeMyView discussions",
+    "queries": [
+      "evidence quality in counter-arguments and persuasion success online debate",
+      "factual evidence and citations as predictors of opinion change in argumentation",
+      "r/ChangeMyView counter-arguments evidence sources original poster view change delta",
+      "evidence-based argumentation, source citation, and attitude change in online forums",
+      "factual evidence citations persuasion ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_has_specific_data_or_citation",
+      "dtype": "binary",
+      "definition": "Whether any counter-argument comment provides specific factual data or a verifiable citation.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of comments by other users, not the OP). Judge each comment individually: 1 if it contains specific factual data (e.g., concrete statistics, numbers, dates, named studies or events) or a verifiable citation (link, named source/author/publication that could be checked) offered as support. Vague appeals, unsourced generalities, opinions, and anecdotes without checkable specifics do not count. Row value = 1 if any comment qualifies, else 0. If the list is empty or unparsable, 0. Do not use delta or conversation. Limitation: verifiability is judged from the text only; links are not checked, and list order carries no meaning."
+    },
+    {
+      "name": "oc_share_comments_with_data_or_citation",
+      "dtype": "numeric",
+      "definition": "Proportion of counter-argument comments providing specific factual data or verifiable citations.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. For each comment apply the same rubric: 1 if it provides specific factual data or a verifiable citation as support, otherwise 0 (vague claims, opinions, and uncheckable anecdotes are 0). Row value = number of qualifying comments divided by total number of comments in the list. If the list is empty or unparsable, leave the value missing. Does not use delta or conversation. Limitation: counts comments, not distinct commenters; verifiability is not checked externally."
+    }
+  ]
+}

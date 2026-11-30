@@ -1,0 +1,48 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments explicitly challenge the original poster's underlying assumptions",
+      "versus challenging only factual conclusions",
+      "view-change rates"
+    ],
+    "theoretical_construct": "Assumption-challenging versus conclusion-only rebuttal in counter-arguments",
+    "secondary_constructs": [
+      "original poster's underlying assumptions",
+      "factual conclusions"
+    ],
+    "domain": "Online persuasion discussions (Reddit r/ChangeMyView)",
+    "queries": [
+      "assumption-challenging counter-arguments persuasion attitude change online debate",
+      "rebutting premises versus conclusions argumentation view change",
+      "ChangeMyView counter-arguments challenge assumptions opinion change delta",
+      "critical questioning of premises, underlying assumptions, and persuasion success in online forums",
+      "challenging assumptions counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "challenges_op_assumptions",
+      "dtype": "binary",
+      "definition": "Whether any counter-argument comment explicitly challenges the OP's underlying assumptions (premises), not just their factual conclusions.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (list of other users' comments). Using title and argument as the OP's initial position (ignore marked post-discussion edits where identifiable), judge each comment individually: does it explicitly question, reject, or call into doubt an underlying assumption, premise, value, or framing that the OP's view rests on (not merely disputing a stated fact or the conclusion)? Aggregation: 1 if at least one comment does so, else 0. Comments only disputing facts/conclusions, or merely agreeing, give 0. Limitation: list order gives no rank or chronology; conversation and delta are not used."
+    },
+    {
+      "name": "challenges_only_factual_conclusions",
+      "dtype": "binary",
+      "definition": "Whether counter-arguments challenge the OP's factual claims or conclusions but none explicitly challenge underlying assumptions (the comparator).",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Using title and argument as the OP's initial position, judge each comment: does it dispute the OP's factual claims or stated conclusions? Also judge whether any comment explicitly challenges an underlying assumption or premise. Return 1 if at least one comment disputes factual claims/conclusions AND no comment explicitly challenges underlying assumptions; else 0 (including rows where no comment does either). Do not treat absence of assumption challenge alone as the comparator. Limitation: list order gives no rank; delta and conversation are not used."
+    }
+  ]
+}

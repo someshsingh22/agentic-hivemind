@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original poster's initial argument",
+      "explicit acknowledgment of a counter-argument or limitation",
+      "view change (higher probability)"
+    ],
+    "theoretical_construct": "OP explicit acknowledgment of counter-arguments or limitations (two-sided argumentation / epistemic openness)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "two-sided argumentation counterargument acknowledgment persuasion attitude change",
+      "refutational two-sided messages and opinion change online debate",
+      "r/ChangeMyView original poster acknowledges limitations and view change delta",
+      "intellectual humility open-mindedness hedging concession and persuasion receptivity",
+      "OP counterargument acknowledgment view change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_acknowledges_counterargument_or_limitation",
+      "dtype": "binary",
+      "definition": "Whether the OP's initial argument explicitly acknowledges a counter-argument or a limitation of their own view.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read the argument field only (the OP's initial argument body; title not included). Return 1 if the OP, in their own voice, explicitly states a possible counter-argument, objection, opposing consideration, exception, or limitation/weakness of their own view or reasoning (e.g., 'I know some would argue...', 'a weakness of my view is...'). Return 0 otherwise. Do not count mere hedges without a stated counterpoint, counter-arguments only attributed to others and then not acknowledged as relevant (pure rebuttal setup still counts only if the OP concedes it as a consideration; if merely presented to dismiss, return 0), or generic invitations to 'change my view'. Exclude text in explicitly marked edits/updates after discussion (EDIT, UPDATE, delta mentions). Quotation marks alone do not establish another speaker. Do not use OC_comments, conversation, or delta. Limitation: the argument field may not be a pre-outcome snapshot, so edit scope may be uncertain."
+    }
+  ]
+}

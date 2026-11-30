@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument",
+      "explicit first-person singular pronouns",
+      "view change"
+    ],
+    "theoretical_construct": "First-person singular pronoun use in the original argument (self-referential language)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "first-person singular pronouns persuasion view change online debate",
+      "self-referential language and opinion change in argumentation",
+      "r/ChangeMyView original post language use and delta success",
+      "personal pronoun use, self-focus, and persuadability in online discussion",
+      "first-person pronouns argument view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "argument_has_first_person_singular",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument body contains at least one explicit first-person singular pronoun asserted by the OP.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "code",
+      "spec": "Use only the argument field (not title, OC_comments, or conversation). Case-insensitive regex with word boundaries for: I, I'm, I've, I'll, I'd, me, my, mine, myself (including curly apostrophes). Return 1 if at least one match occurs, else 0. Limitations: quoted text and marked edits/updates (e.g., 'EDIT:') cannot be reliably attributed or excluded by regex; the original pre-discussion snapshot is not guaranteed. Matches are counted as-is, including inside quotations. Do not use delta."
+    }
+  ]
+}

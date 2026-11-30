@@ -1,0 +1,36 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "explicitly introduce verifiable external facts",
+      "distinct from the original argument",
+      "probability of view change"
+    ],
+    "theoretical_construct": "Introduction of new verifiable factual evidence in counter-arguments",
+    "secondary_constructs": [
+      "novelty relative to the original argument",
+      "verifiability of facts"
+    ],
+    "domain": "Online persuasion discussions (Reddit r/ChangeMyView)",
+    "queries": [
+      "factual evidence in counter-arguments and persuasion view change",
+      "new information introduction in argumentation and attitude change",
+      "ChangeMyView counter-arguments external facts opinion change delta",
+      "evidence-based rebuttal, novel information, and persuasion success online",
+      "counter-argument external facts view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "counter_introduces_new_verifiable_facts",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER-user counter-argument explicitly introduces a verifiable external fact not already present in the OP's argument; else 0.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of other users' comments) and read argument (OP body; title not used). Judge each comment individually: does it explicitly state a verifiable external fact (e.g., statistic, study, documented event, law, checkable empirical claim, or cited source) that is distinct from, and not merely a restatement of, content in the OP's argument? Opinions, hypotheticals, personal reasoning, logic-only arguments, and unverifiable anecdotes do not count. Facts only quoted from the OP do not count. Row aggregation: 1 if ANY comment qualifies, else 0. List position implies no rank or chronology. Do not use delta or conversation. Limitation: verifiability is judged from the text only; facts are not actually checked against external sources, and the comments available may not be all comments."
+    }
+  ]
+}

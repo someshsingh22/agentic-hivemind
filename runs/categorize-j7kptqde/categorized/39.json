@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "multi-turn reply interactions",
+      "conversation text",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Multi-turn conversational interaction (back-and-forth reply exchange)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "multi-turn dialogue interaction persuasion opinion change online debate",
+      "back-and-forth reply exchange and attitude change in online discussion",
+      "ChangeMyView conversation structure original poster view change delta",
+      "sustained engagement, interactivity, and persuasion success in Reddit threads",
+      "multi-turn replies and OP view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_multi_turn_reply_interaction",
+      "dtype": "binary",
+      "definition": "Whether the conversation text contains a multi-turn reply interaction (a back-and-forth exchange of at least two successive turns between speakers beyond a single comment).",
+      "source_columns": [
+        "conversation"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the conversation field. Output 1 if it shows a multi-turn reply interaction: a commenter's comment followed by at least one reply responding to it (e.g., OP reply to a commenter, or a commenter reply nested under another comment), forming two or more consecutive turns of exchange. Output 0 if the text contains only standalone top-level counter-argument comment(s) with no replies. Judge from the turn structure/formatting in the text. Ignore explicit view-change announcements and delta award language: do not count a turn solely because it announces a changed view. Limitation: the conversation may not reliably mark nesting or speaker, and its temporal scope is unclear; if structure cannot be identified, judge from content cues of one turn responding to another. Do not use delta or any other column."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "explicit quantification of harms",
+      "systemic material harms",
+      "harms to third parties",
+      "versus asserting propositional falsity",
+      "view change"
+    ],
+    "theoretical_construct": "Consequence-based (harm-quantifying) counter-argument framing versus factual-falsity framing",
+    "secondary_constructs": [
+      "explicit quantification",
+      "systemic material harm",
+      "third-party affected",
+      "propositional falsity assertion"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "quantified harm appeals counter-argument persuasion attitude change",
+      "consequentialist versus factual rebuttal framing persuasion online debate",
+      "ChangeMyView counter-arguments third-party harm view change",
+      "harm framing, statistical impact evidence, and refutation in persuasion",
+      "quantified systemic harm counter-argument view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "cmv_quantified_third_party_harm",
+      "dtype": "binary",
+      "definition": "Whether any OTHER user's counter-argument explicitly quantifies systemic material harms to third parties.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of other users' comments). Judge each comment individually; row value is 1 if at least one comment explicitly gives a quantity, magnitude, or numeric estimate (e.g., counts, percentages, costs, deaths, dollars) of systemic material harm (economic, health, physical, resource-related, structural) borne by third parties (people other than the OP and the commenter, not merely the debate participants). Else 0. Do not use conversation or delta. Limitation: list order and per-comment outcomes unavailable; harm quantification is judged only from comment text, not verified for accuracy."
+    },
+    {
+      "name": "cmv_falsity_assertion_rebuttal",
+      "dtype": "binary",
+      "definition": "Whether any OTHER user's counter-argument mainly asserts that the OP's proposition is false, rather than quantifying harms.",
+      "source_columns": [
+        "OC_comments",
+        "argument",
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Using title and argument only to identify the OP's claim, judge each comment: 1 if the comment's central rebuttal asserts the OP's claim or premise is factually or logically false/incorrect (propositional falsity) without quantifying systemic material harm to third parties. Row value is 1 if any comment meets this, else 0. Presence of one framing is not inferred from absence of the other; the two features are coded separately, and the comparator contrast (harm quantification rather than falsity) is read from the pair of features. Do not use conversation or delta."
+    }
+  ]
+}

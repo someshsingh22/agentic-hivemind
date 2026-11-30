@@ -1,0 +1,35 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original poster",
+      "explicitly requests emotional support or assistance",
+      "in the argument text",
+      "view change"
+    ],
+    "theoretical_construct": "OP explicit support-seeking (help-seeking) in the initial argument",
+    "secondary_constructs": [
+      "emotional support request",
+      "request for assistance"
+    ],
+    "domain": "Reddit r/ChangeMyView original posts",
+    "queries": [
+      "help-seeking emotional support requests and opinion change in online debate",
+      "explicit support request in original post and persuasion success on r/ChangeMyView",
+      "Reddit ChangeMyView original poster support-seeking language view change likelihood",
+      "social support seeking versus argumentative framing attitude change online forums",
+      "support request original post view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_requests_support_or_assistance",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument text explicitly requests emotional support or assistance.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, OC_comments, conversation, or delta). Return 1 if the OP, in their own assertions, explicitly asks for emotional support (e.g., comfort, reassurance, encouragement) or explicitly asks for help/assistance (e.g., asks readers to help them, advise them, or support them). Return 0 otherwise. Mere statement of a view, or the generic CMV invitation to change one's view without a distinct request for support or help, does not count; implicit distress without a request does not count. Ignore quoted text attributed to others and explicitly marked post-discussion edits/updates. Limitation: the argument may include later edits that cannot be reliably dated; title is excluded per the hypothesis's argument-text scope."
+    }
+  ]
+}

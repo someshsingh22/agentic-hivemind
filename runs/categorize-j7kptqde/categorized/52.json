@@ -1,0 +1,48 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments explicitly refuting specific examples or anecdotes from the original poster",
+      "counter-arguments addressing the main premise directly",
+      "view change (delta)"
+    ],
+    "theoretical_construct": "Rebuttal target of counter-arguments: specific examples/anecdotes versus main premise",
+    "secondary_constructs": [
+      "OP-provided examples or anecdotes",
+      "direct engagement with the main premise"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "rebuttal of anecdotal evidence versus core premise persuasion attitude change",
+      "counter-argument targeting examples versus central claim and persuasion success",
+      "ChangeMyView counter-arguments refuting original poster examples view change",
+      "refutation strategies, undermining evidence versus claim, argumentation and opinion change online",
+      "refuting anecdotes versus premise view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "refutes_op_examples",
+      "dtype": "binary",
+      "definition": "Whether any OTHER-user counter-argument explicitly refutes a specific example or anecdote given by the OP.",
+      "source_columns": [
+        "argument",
+        "title",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments into a list. Read the OP's argument (and title for context) to identify specific examples or anecdotes the OP offers as assertions (not attributed quotations; ignore marked post-discussion edits/updates). For each comment, judge whether it explicitly disputes, rebuts, or discredits one of those specific examples/anecdotes (e.g., says the example is wrong, unrepresentative, misinterpreted). Row-level aggregation: 1 if at least one comment does so, else 0. Merely mentioning an example, or agreeing with it, does not count. If the OP gives no specific example or anecdote, value 0. Do not use delta or conversation. List order is not meaningful."
+    },
+    {
+      "name": "addresses_main_premise_directly",
+      "dtype": "binary",
+      "definition": "Whether any OTHER-user counter-argument directly addresses the OP's main premise/central claim.",
+      "source_columns": [
+        "argument",
+        "title",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments into a list. Identify the OP's main premise from title and argument (OP assertions only; ignore marked edits). For each comment, judge whether it directly challenges or engages the central claim itself (its logic, assumptions, or general thesis) rather than a specific example or anecdote. Row-level aggregation: 1 if at least one comment does so, else 0. This is measured independently of refutes_op_examples; a row can have both, and absence of one is not treated as presence of the other. The comparator is addressing the main premise directly. Do not use delta or conversation."
+    }
+  ]
+}

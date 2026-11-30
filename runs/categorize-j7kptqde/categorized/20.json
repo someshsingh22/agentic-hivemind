@@ -1,0 +1,32 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument text",
+      "explicit polite apology phrases",
+      "presence vs absence of such phrases",
+      "view change (delta)"
+    ],
+    "theoretical_construct": "Politeness via explicit apology phrases in the original poster's argument (negative politeness / apologizing)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "apology politeness markers original post persuasion view change",
+      "explicit apologies linguistic politeness effect on persuasion success online debate",
+      "ChangeMyView politeness apology argument opinion change",
+      "politeness theory face-saving apologies hedging deference online argumentation persuasion",
+      "polite apology phrases view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "argument_has_polite_apology",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument body contains an explicit polite apology phrase, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, OC_comments, conversation). Output 1 if the OP's own wording contains an explicit polite apology phrase directed at readers or as a courtesy (e.g., 'sorry for the long post', 'apologies for my English', 'excuse my formatting', 'sorry if this offends', 'pardon me'). Output 0 otherwise. Exclude quoted text attributed to other speakers, and non-apology uses of 'sorry' (e.g., 'I feel sorry for them', 'sorry state of affairs') and sympathy expressions. Exclude explicitly marked post-discussion edits/updates; note that edit markers do not establish when the edit was made, so initial-text scope is uncertain. Absence is simply 0, the comparator."
+    }
+  ]
+}

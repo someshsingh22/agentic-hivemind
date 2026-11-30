@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original post's argument",
+      "explicit acknowledgment of potential counterpoints",
+      "view changing (delta)"
+    ],
+    "theoretical_construct": "Explicit acknowledgment of counterarguments in the OP's argument (two-sided / refutational framing, openness)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "counterargument acknowledgment two-sided argument persuasion attitude change",
+      "anticipating objections in original post and opinion change online debate",
+      "ChangeMyView original post acknowledging opposing views and delta likelihood",
+      "refutational versus one-sided messages, intellectual humility, openness to persuasion online forums",
+      "OP counterpoint acknowledgment view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_acknowledges_counterpoints",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument text explicitly acknowledges potential counterpoints or opposing views to their own position.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, OC_comments, conversation). Return 1 if the OP, in their own voice, explicitly recognizes possible counterpoints, objections, or opposing views to their position (e.g. 'some may argue...', 'I know the counterargument is...', 'I can see the other side that...', anticipating and naming an objection). Return 0 if the argument only presents supporting reasoning without naming any counterpoint. Merely inviting others to change the view ('CMV') or generic statements of openness without naming or referring to a counterpoint do not count. Counterpoints merely quoted from others as rebuttal targets count only if the OP presents them as a possible objection to their own view. Ignore text in explicitly marked post-discussion edits/updates where identifiable; the initial-text scope cannot be fully reconstructed, so note uncertainty. Do not use delta."
+    }
+  ]
+}

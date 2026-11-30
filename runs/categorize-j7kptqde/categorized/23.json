@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "specific, verifiable procedural examples",
+      "reliance solely on abstract theoretical rebuttals",
+      "original poster view change rate"
+    ],
+    "theoretical_construct": "Concreteness and verifiability of counter-argument evidence (procedural examples vs abstract theory)",
+    "secondary_constructs": [
+      "procedural examples",
+      "abstract theoretical rebuttal"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concrete examples versus abstract arguments persuasion attitude change online debate",
+      "specific verifiable evidence in counterarguments and opinion change ChangeMyView",
+      "Reddit ChangeMyView counter-argument concreteness delta view change",
+      "exemplification, procedural knowledge, abstract reasoning and persuasiveness in argumentation",
+      "procedural examples abstract rebuttals view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "procedural_example_counterarg",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment gives a specific, verifiable procedural example in its counter-argument.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of other users' comments). Judge each comment: does it offer a specific, verifiable procedural example (concrete named process, steps, rule, case or documented practice that could be checked, e.g. how a specific procedure actually works)? Row value = 1 if any comment qualifies, else 0. Do not use delta, conversation, or comment order. Limitation: verifiability is judged from text only; no external checking. Quoted material counts only if the commenter uses it as support."
+    },
+    {
+      "name": "solely_abstract_rebuttal",
+      "dtype": "binary",
+      "definition": "1 if all OC_comments rebut only through abstract theoretical reasoning with no specific verifiable procedural examples.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Judge each comment: is its counter-argument purely abstract/theoretical (principles, general logic, theory) with no specific verifiable procedural example? Row value = 1 if every comment is of this kind (and at least one comment exists), else 0. Rows with comments mixing concrete and abstract content are 0 here, and rows with neither type of substantive rebuttal (e.g. empty list or non-argument comments) are 0 rather than counted as abstract. Do not use delta or conversation."
+    }
+  ]
+}

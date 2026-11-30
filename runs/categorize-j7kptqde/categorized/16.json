@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "concrete personal labor-process details",
+      "abstract normative principles only",
+      "view-change rates"
+    ],
+    "theoretical_construct": "Concreteness of counter-argument content (personal experiential detail vs abstract normative reasoning)",
+    "secondary_constructs": [
+      "personal labor-process details",
+      "abstract normative principles"
+    ],
+    "domain": "Online persuasion discussions (Reddit r/ChangeMyView)",
+    "queries": [
+      "concrete personal experience versus abstract normative argument persuasion view change",
+      "personal anecdotal evidence versus principle-based reasoning in counter-arguments attitude change",
+      "r/ChangeMyView counter-arguments workplace labor experience delta",
+      "narrative evidence vs abstract moral principles persuasiveness online debate",
+      "concrete labor details counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "counter_has_personal_labor_detail",
+      "dtype": "binary",
+      "definition": "Whether at least one counter-argument comment introduces concrete, personal labor-process details.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of other users' comments). Judge each comment individually: 1 if the commenter introduces concrete, first-hand/personal details of how work is actually done (e.g., own job tasks, workflow, hours, conditions, procedures, specific work episodes). Generic claims, hypotheticals, or others' experiences do not count; abstract principles alone do not count. Row value = 1 if any comment qualifies, else 0. Comment order/rank is not used. Limitation: no outcome or conversation text is used; OC_comments may not be a complete set of comments."
+    },
+    {
+      "name": "counter_only_abstract_normative",
+      "dtype": "binary",
+      "definition": "Whether the counter-arguments rely solely on abstract normative principles, with no concrete personal labor-process details.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Value 1 if across all comments the counter-arguments rest only on abstract normative/principled reasoning (e.g., fairness, rights, ought-claims, general principles) and no comment contains concrete personal labor-process details; 0 otherwise. Rows with neither (e.g., empirical or other non-normative, non-personal arguments) are 0 here, so this is not simply the inverse of counter_has_personal_labor_detail; absence of one is not treated as presence of the other. Empty or unparseable OC_comments: 0 (comparator not observable)."
+    }
+  ]
+}

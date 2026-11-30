@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "post creation timestamp",
+      "position within the dataset period (later vs earlier)",
+      "view change (delta) likelihood"
+    ],
+    "theoretical_construct": "Temporal position of post creation within the dataset period",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "post timing temporal trend persuasion success r/ChangeMyView view change",
+      "time of posting and likelihood of opinion change in online debate forums",
+      "Reddit ChangeMyView discussions over time delta award likelihood",
+      "temporal drift, cohort effects, and persuasion outcomes in online argumentation communities",
+      "post creation time view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "post_created_time_position",
+      "dtype": "numeric",
+      "definition": "Post creation time as the Unix timestamp, representing position within the dataset period (larger = later).",
+      "source_columns": [
+        "post_created_utc"
+      ],
+      "kind": "code",
+      "spec": "Return post_created_utc as a numeric value for each row (Unix seconds). Larger values mean later within the supplied CSV's dataset period. No transformation, thresholds, or exclusions. The dataset period is only what is observed in the supplied CSV. Rows with missing or unparseable timestamps get a missing value. Do not use delta or any other column. Note: the timestamp is the post's creation time, not comment time."
+    }
+  ]
+}

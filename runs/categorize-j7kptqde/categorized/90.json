@@ -1,0 +1,35 @@
+{
+  "constructs": {
+    "surface_features": [
+      "specific counter-arguments",
+      "citing empirical examples",
+      "discussions lacking such evidence",
+      "original poster view change"
+    ],
+    "theoretical_construct": "Empirical evidence use in counter-arguments (evidential specificity)",
+    "secondary_constructs": [
+      "specificity of counter-arguments",
+      "empirical examples"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "evidence-based counter-arguments persuasion online debate view change",
+      "empirical examples specific rebuttals attitude change ChangeMyView",
+      "Reddit ChangeMyView counter-argument evidence original poster delta",
+      "argument quality, concrete evidence, and persuasion in online deliberation",
+      "specific empirical counter-arguments opinion change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_specific_empirical_counterarg",
+      "dtype": "binary",
+      "definition": "Whether at least one other-user comment in OC_comments is a specific counter-argument that cites an empirical example.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of comments by users other than the OP. For each comment, judge jointly whether it (a) argues against the OP's position and (b) supports that argument with a specific empirical example (a concrete real-world case, data point, study, statistic, historical event, or documented instance), not just a generic assertion, hypothetical, or opinion. Both properties must hold within the same comment. Row value = 1 if any comment satisfies both; 0 otherwise (comparator: no comment with such evidence). Do not use delta, conversation, comment order, or any delta-award language. If the list is empty or unparseable, value 0. Limitation: OC_comments may not include all comments, and it cannot be determined which comment, if any, the OP responded to."
+    }
+  ]
+}

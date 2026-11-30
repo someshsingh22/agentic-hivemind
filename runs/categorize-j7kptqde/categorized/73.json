@@ -1,0 +1,35 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument text",
+      "explicit conditional language (if/then, unless, provided that)",
+      "outcomes linked to specific antecedent conditions",
+      "view change (delta)"
+    ],
+    "theoretical_construct": "Conditional reasoning (explicit conditional outcome-antecedent statements) in the original argument",
+    "secondary_constructs": [
+      "specificity of antecedent conditions",
+      "outcome-condition linkage"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions, original poster's argument",
+    "queries": [
+      "conditional reasoning language in argument and persuasion view change",
+      "if-then conditional statements causal antecedent consequent persuasion online debate",
+      "ChangeMyView original post conditional language opinion change",
+      "hedging conditionality qualified claims attitude change deliberation",
+      "conditional argument language view change likelihood"
+    ]
+  },
+  "features": [
+    {
+      "name": "argument_explicit_conditional_outcome_link",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument contains explicit conditional language linking an outcome to specific antecedent conditions.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, OC_comments, conversation, or delta). Return 1 if the OP's own assertions (not attributed quotations of others, and excluding explicitly marked post-discussion edits/updates) contain at least one explicit conditional construction (e.g., if/then, unless, provided that, only if, when/whenever used conditionally, in case, as long as) that ties a stated outcome or consequence to a specific antecedent condition. Judge meaning, not keywords: a bare 'if' in a rhetorical question, an idiom, or without a stated outcome-condition link does not count; vague non-specific conditions do not count. Return 0 otherwise. Absence is not interpreted as any comparator beyond no such language. Note initial-text scope is uncertain because edits cannot be reliably dated."
+    }
+  ]
+}

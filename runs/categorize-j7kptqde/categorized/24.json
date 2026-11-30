@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument text",
+      "specific counter-question markers",
+      "view change (delta)"
+    ],
+    "theoretical_construct": "Counter-question markers in the OP's argument (rhetorical questioning / question-asking language)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "question asking in persuasive argument and attitude change online",
+      "interrogative markers in original posts and persuasion success on ChangeMyView",
+      "Reddit ChangeMyView original poster questions view change likelihood",
+      "rhetorical questions, counter-questions, and openness to persuasion in online debate",
+      "counter-question markers argument view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "argument_has_counter_question_marker",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument body contains at least one specific counter-question marker, else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, OC_comments, conversation). Exclude quoted text attributed to others and explicitly marked post-discussion edits/updates; note that the initial-text scope cannot be fully reconstructed. Output 1 if the OP's own text contains at least one question that functions as a specific counter-question: a question posed to challenge, probe, or turn back an opposing position or anticipated objection (e.g., 'But what about X?', 'Why would that be the case?', 'How is that different from Y?'), directed at a specific point rather than a generic request like 'CMV' or 'change my view'. Mere presence of a question mark is not sufficient; judge function from meaning. Otherwise 0. Row-level: any such question in the argument yields 1. The hypothesis does not define the marker list further; this rubric is the operationalization."
+    }
+  ]
+}

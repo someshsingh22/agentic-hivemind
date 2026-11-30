@@ -1,0 +1,34 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "analogies",
+      "familiar scenarios",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Analogical reasoning in counter-arguments",
+    "secondary_constructs": [
+      "familiarity of the analogical scenario"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "analogical reasoning persuasion attitude change online debate",
+      "use of analogy in counter-arguments and opinion change",
+      "r/ChangeMyView analogies counter-arguments original poster view change delta",
+      "analogy, metaphor, and illustrative examples in persuasive argumentation success",
+      "analogy counter-arguments persuasion view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "counterarg_familiar_analogy_present",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment uses an analogy to a familiar scenario in its counter-argument, else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of comments by other users. Judge each comment individually: does it argue against the OP's view by drawing an explicit analogy (comparing the issue to a different, ordinary, everyday or widely understood scenario, e.g. 'it's like when...')? Literal examples of the same issue, or unfamiliar/technical comparisons, do not count. Aggregation: row value is 1 if any comment qualifies, else 0. Empty or unparseable list gives 0. Do not use delta, conversation, or comment order. Limitation: familiarity is judged from the text alone; there is no information on what is familiar to the OP."
+    }
+  ]
+}

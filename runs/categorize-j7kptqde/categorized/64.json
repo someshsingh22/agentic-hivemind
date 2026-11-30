@@ -1,0 +1,34 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument",
+      "explicit acknowledgment of alternative perspectives",
+      "argument presented as singularly deterministic",
+      "view change"
+    ],
+    "theoretical_construct": "Explicit acknowledgment of alternative perspectives (two-sidedness / epistemic openness) in the OP's argument",
+    "secondary_constructs": [
+      "singularly deterministic argument framing"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "two-sided argument acknowledgment of alternative viewpoints persuasion attitude change online debate",
+      "epistemic openness versus dogmatic framing in arguments and likelihood of opinion change",
+      "ChangeMyView original poster acknowledging other perspectives and view change delta",
+      "intellectual humility, refutational two-sided messages, and openness to persuasion in online discussion",
+      "acknowledging alternatives argument framing view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_acknowledges_alternative_perspectives",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument explicitly acknowledges that alternative perspectives or views exist.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument body (not title, OC_comments, conversation). Ignore explicitly marked post-discussion edits/updates and text attributed to others unless the OP adopts it. Return 1 if the OP explicitly recognizes that other reasonable viewpoints, counterpositions, or alternative perspectives exist (e.g., 'I know others see this differently', 'some argue X, though I think...', 'I can see the other side'). Return 0 if the argument is presented as singular/deterministic without such acknowledgment, or only a bare question to be challenged without recognizing alternatives. Mere invitations like 'change my view' alone do not count. Limitation: argument text may include edits whose timing is uncertain; the initial snapshot cannot be guaranteed."
+    }
+  ]
+}

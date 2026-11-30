@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "second-person direct address",
+      "third-person analysis",
+      "original poster view-change rate"
+    ],
+    "theoretical_construct": "Second-person direct address versus third-person analytic framing in counter-arguments",
+    "secondary_constructs": [
+      "direct address to the original poster",
+      "third-person analytic argumentation"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "second-person direct address persuasion online counter-arguments view change",
+      "interpersonal address versus impersonal analytic argumentation attitude change",
+      "r/ChangeMyView counter-argument you-address original poster delta",
+      "pronoun person, direct address, and persuasion in online debate",
+      "second-person address counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "second_person_direct_address_comments",
+      "dtype": "binary",
+      "definition": "Whether any OC_comment uses second-person direct address toward the original poster/reader.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of comments by other users. For each comment, judge whether it directly addresses the reader/OP in second person (e.g., 'you', 'your', 'you said', imperative to the OP) as part of its argument, rather than generic 'you' meaning people in general or quoted text from others. Row value is 1 if any comment does so, else 0. Do not use delta, conversation, or comment order. Limitation: comments cannot be tied to individual outcomes, and the row's other comments may differ in style."
+    },
+    {
+      "name": "third_person_analysis_comments",
+      "dtype": "binary",
+      "definition": "Whether any OC_comment argues via third-person analysis without addressing the OP directly.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of comments by other users. For each comment, judge whether its argument is framed as third-person analysis (about the topic, people, groups, or things in the abstract, using 'they', 'it', 'people', named entities) with no second-person direct address to the OP. Generic 'you' meaning 'one' counts as not direct address. Row value is 1 if any comment is such, else 0. This is defined independently of the second-person feature; absence of one is not assumed to equal presence of the other. Do not use delta or conversation. Limitation: a row may contain both styles; the comparison is between the two separately measured features."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "concrete real-world examples",
+      "abstract logic only",
+      "original-poster view change rate"
+    ],
+    "theoretical_construct": "Concreteness of evidence type in counter-arguments (concrete exemplification versus purely abstract reasoning)",
+    "secondary_constructs": [
+      "abstract logical argumentation as comparator"
+    ],
+    "domain": "Online persuasion discussions (Reddit r/ChangeMyView)",
+    "queries": [
+      "concrete examples versus abstract reasoning in counter-arguments and opinion change",
+      "exemplification effect on persuasion in online argumentation",
+      "ChangeMyView counter-argument examples original poster view change delta",
+      "anecdotal evidence, illustrative examples, and abstract argument persuasiveness frameworks",
+      "concrete examples abstract logic persuasion view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_has_concrete_real_world_example",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment contains a concrete real-world example (specific real case, event, named instance, or personal/real-life instance); else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of comments by other users, not the OP). Judge each comment: does it offer a concrete real-world example (specific real event, case, person, place, statistic tied to a real instance, or concrete real-life scenario/anecdote) used to support its counter-argument? Hypothetical purely abstract scenarios do not count. Row value = 1 if ANY comment qualifies, else 0. List position gives no rank or chronology. Do not use conversation or delta. Limitation: per-comment outcome labels unavailable; comments may be only a subset of the discussion."
+    },
+    {
+      "name": "oc_relies_solely_on_abstract_logic",
+      "dtype": "binary",
+      "definition": "1 if all counter-argument comments rely solely on abstract logic with no concrete real-world examples; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (comments by other users). For each comment decide whether it argues only via abstract reasoning, principles, or logic without any concrete real-world example. Row value = 1 only if ALL comments are purely abstract (no comment contains a concrete real-world example); else 0. Rows with an empty or unparseable list are coded 0 (no counter-argument available to judge). This is defined directly and is not merely the complement of the example feature when OC_comments is empty. Do not use conversation or delta."
+    }
+  ]
+}

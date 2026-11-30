@@ -1,0 +1,32 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "specific real-world examples",
+      "number of such counter-arguments per post",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Concrete example use (exemplification) in counter-arguments",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "exemplification in counter-arguments and persuasion online",
+      "concrete real-world examples as evidence in persuasive rebuttals attitude change",
+      "r/ChangeMyView counter-arguments specific examples original poster view change delta",
+      "anecdotal evidence illustrative examples argument quality persuasion online debate",
+      "specific examples counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "n_counterargs_with_real_world_examples",
+      "dtype": "numeric",
+      "definition": "Count of OC_comments (other users' counter-arguments) that contain at least one specific real-world example.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of comments by users other than the OP. Judge each comment individually: it counts (1) if it contains at least one specific, concrete real-world example (a named or identifiable real event, person, organization, place, study, statistic tied to a real case, or a concrete real-life instance/anecdote) used to support or illustrate its counter-argument; generic hypotheticals, abstract claims, and vague references like 'some people' do not count (0). Row value = number of comments scoring 1 (a count, not a proportion). Do not use delta, the conversation field, or comment scores. Limitation: OC_comments may be only the available subset of comments, and the list count is comments, not distinct commenters; real-world status of examples is judged from text, not verified."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "cite specific, localized examples",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Use of concrete, specific examples in counter-arguments (exemplification / evidence specificity)",
+    "secondary_constructs": [
+      "localized (context-specific) examples"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "specific concrete examples in counter-arguments and persuasion attitude change",
+      "exemplification evidence specificity persuasion online debate",
+      "r/ChangeMyView counter-argument examples original poster view change delta",
+      "anecdotal vs statistical evidence illustrative case persuasion online discussion",
+      "specific examples counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_counterarg_specific_local_example",
+      "dtype": "binary",
+      "definition": "Whether at least one counter-argument comment by another user cites a specific, localized example.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of comments by users other than the OP). For each comment, judge whether it cites at least one specific, localized example in support of its counter-argument: a concrete, particular instance tied to a named or identifiable place, person, event, case, time, or situation (e.g., a specific country, law, incident, company, or local case), rather than only general claims, abstract reasoning, or hypothetical generalities. Aggregation: value 1 if any comment meets this, else 0. Do not use delta, conversation, or later replies. If OC_comments is empty or unparseable, value 0. Limitation: no per-comment outcome labels; list order carries no meaning."
+    }
+  ]
+}

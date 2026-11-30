@@ -1,0 +1,37 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "explicit validation of the original poster's emotional experience",
+      "validation occurring before logical rebuttal",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Emotional validation preceding rebuttal in counter-arguments",
+    "secondary_constructs": [
+      "logical rebuttal",
+      "original poster's emotional experience"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "emotional validation before rebuttal persuasion online debate view change",
+      "validation then counter-argument sequencing attitude change ChangeMyView",
+      "Reddit ChangeMyView empathy acknowledgment counter-arguments delta persuasion",
+      "face-saving, empathic acknowledgment, and receptiveness to disagreement in online argumentation",
+      "emotional validation rebuttal view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "validates_op_emotion_before_rebuttal",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment explicitly validates the OP's emotional experience before giving its logical rebuttal, else 0.",
+      "source_columns": [
+        "argument",
+        "title",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (comments by other users, not the OP). Judge each comment separately and jointly for both properties: (a) it explicitly acknowledges or validates the emotional experience or feelings the OP expressed in title/argument (e.g., 'it's understandable you feel hurt'), not just generic politeness or agreement with the claim; and (b) that validation appears earlier in the same comment than its logical rebuttal/counter-argument content. Properties must co-occur in the same comment; separate comments cannot jointly satisfy it. Row value is 1 if any comment meets both, else 0. Use title and argument only as context for what the OP's emotional experience was; exclude marked post-discussion edits. If the OP expressed no emotional experience, value is 0. Do not use delta, conversation, or comment order across the list. Limitation: comment order in the list is not chronology; only within-comment order is used."
+    }
+  ]
+}

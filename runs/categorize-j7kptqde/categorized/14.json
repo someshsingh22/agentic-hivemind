@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "concrete real-world examples",
+      "abstract reasoning",
+      "view change"
+    ],
+    "theoretical_construct": "Concreteness of counter-argument evidence (exemplification vs abstract reasoning)",
+    "secondary_constructs": [
+      "concrete real-world examples",
+      "abstract reasoning"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concrete examples versus abstract reasoning persuasion attitude change",
+      "exemplification effect on persuasiveness of counter-arguments",
+      "online debate counter-arguments real-world examples opinion change ChangeMyView",
+      "anecdotal evidence versus abstract argument persuasion exemplar theory",
+      "concrete examples counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_concrete_example_present",
+      "dtype": "binary",
+      "definition": "Whether any counter-argument comment provides at least one concrete real-world example.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of comments by other users, not OP). Judge each comment: 1 if it supplies a specific, real-world example (named or particular real event, case, person, study, statistic, or personal/observed real instance) used to support its counter-argument; hypothetical or generic illustrations without a specific real instance do not count. Row value = 1 if ANY comment qualifies, else 0. Do not use delta or conversation. List position gives no rank; comments are counts not distinct commenters. If list is empty/unparseable, 0."
+    },
+    {
+      "name": "oc_primarily_abstract_reasoning",
+      "dtype": "binary",
+      "definition": "Whether the counter-arguments as a whole rely primarily on abstract reasoning rather than concrete real-world examples.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (other users' comments). Considering all comments together, 1 if the counter-argument content is predominantly abstract/logical/principle-based reasoning with no or only minor concrete real-world examples; 0 if concrete real-world examples (specific real events, cases, data, or real instances) form a substantial part of the counter-arguments. Judge from comment text only, not delta. Empty/unparseable list: 0 and treated as unavailable. This is a defined comparator, not simply the negation of example presence; mixed cases are 0 when examples are substantial."
+    }
+  ]
+}

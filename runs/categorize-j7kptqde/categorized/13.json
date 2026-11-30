@@ -1,0 +1,46 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments explicitly validate OP's personal dignity or effort",
+      "validation precedes corrective logic",
+      "purely logical refutations as comparator",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Face-affirming (validating) counter-argument style before correction, versus purely logical refutation",
+    "secondary_constructs": [
+      "validation of OP's dignity or effort",
+      "sequencing of validation before corrective logic",
+      "purely logical refutation comparator"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "face-affirming validation before disagreement persuasion view change online debate",
+      "politeness and positive face-work in counter-arguments and attitude change",
+      "ChangeMyView counter-argument validation of OP effort and delta rate",
+      "rapport, acknowledgment, and purely rational refutation in persuasion",
+      "validation before rebuttal opinion change"
+    ]
+  },
+  "features": [
+    {
+      "name": "validates_dignity_effort_before_correction",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment explicitly validates the OP's personal dignity or effort and then introduces corrective logic after it.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of comments by other users). Judge each comment separately and jointly: it counts only if (a) it explicitly validates the OP personally (their dignity, worth, or effort, e.g. praising effort put into the post/thinking, affirming their dignity as a person; generic politeness, greetings or thanks alone do not count) AND (b) it then presents corrective logic (a reasoned counter to the OP's view) positioned after the validation. Separate comments cannot jointly satisfy the conjunction. Row value is 1 if any comment meets this, else 0. Do not use conversation, delta, or later replies. Comment order in the list is not chronology; ordering is judged only within a single comment's text."
+    },
+    {
+      "name": "purely_logical_refutation_only",
+      "dtype": "binary",
+      "definition": "1 if the counter-arguments contain corrective logic and none of them contains explicit validation of the OP's dignity or effort.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Value is 1 if at least one comment offers logical refutation or corrective reasoning against the OP's view AND no comment in the list explicitly validates the OP's personal dignity or effort (same definition of validation as in validates_dignity_effort_before_correction). Value is 0 otherwise, including when validation is present or when no comment contains corrective logic. Do not use conversation or delta. Only comments in the supplied list are considered; unavailable comments cannot be assessed."
+    }
+  ]
+}

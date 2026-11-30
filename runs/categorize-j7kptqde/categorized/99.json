@@ -1,0 +1,44 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments contain specific numerical data or statistics",
+      "general assertions without numerical data",
+      "original-poster view change"
+    ],
+    "theoretical_construct": "Quantitative evidence specificity in counter-arguments (statistical evidence vs. general assertion)",
+    "secondary_constructs": [
+      "specific numerical data or statistics",
+      "general assertions as comparator"
+    ],
+    "domain": "Online persuasion in Reddit r/ChangeMyView discussions",
+    "queries": [
+      "statistical evidence in counter-arguments and persuasion attitude change online debate",
+      "numerical data versus general assertion argument quality persuasion",
+      "ChangeMyView counter-arguments statistics original poster view change delta",
+      "evidence type narrative versus statistical evidence persuasiveness online deliberation",
+      "statistics counter-arguments view change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_comment_has_specific_numbers",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment by another user presents specific numerical data or statistics as support; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of other users' comments). Judge each comment: does it contain specific numerical data or statistics (e.g., percentages, counts, rates, study figures, quantified facts) used to support its argument? Numbers that are incidental (e.g., list numbering, dates, 'one', 'two' idioms, hypothetical illustrative numbers not presented as data) do not count. Row value is 1 if any comment qualifies, else 0. The comparator (0) means comments rely on general assertions without specific numerical data; no further evidence typing. List position gives no rank/chronology. Do not use delta or conversation. Limitation: comments are only those available in the list; the comment that persuaded the OP is not identified."
+    },
+    {
+      "name": "share_comments_with_specific_numbers",
+      "dtype": "numeric",
+      "definition": "Proportion of counter-argument comments in the row that contain specific numerical data or statistics.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. For each comment judge, using the same rubric as any_comment_has_specific_numbers (specific numerical data or statistics used as support; incidental or purely hypothetical numbers excluded), whether it qualifies. Row value = number of qualifying comments divided by total number of comments in the list; if the list is empty, value is missing. Do not use delta or conversation. Limitation: list order and per-comment outcome are unknown."
+    }
+  ]
+}

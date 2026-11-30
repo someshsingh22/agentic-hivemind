@@ -1,0 +1,46 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counterarguments",
+      "measured, logical reasoning",
+      "emotional aggression",
+      "original poster changing their mind",
+      "ChangeMyView"
+    ],
+    "theoretical_construct": "Counterargument style: measured logical reasoning versus emotional aggression",
+    "secondary_constructs": [
+      "logical reasoning",
+      "emotional aggression"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "logical reasoning versus emotional aggression in counterarguments and persuasion change of view",
+      "argument quality and hostility effects on persuasion in online debate",
+      "ChangeMyView counterargument tone, reasoning, and opinion change by original poster",
+      "civility, incivility, rational argumentation and attitude change in online deliberation",
+      "measured reasoning aggression persuasion ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_measured_logical_counter",
+      "dtype": "binary",
+      "definition": "Whether at least one OTHER user's comment in OC_comments contains measured, logical reasoning.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of counter-argument comments by users other than the OP. Judge each comment individually. A comment qualifies if it presents reasoned argument (explicit premises, evidence, or inferences supporting a conclusion) in a calm, measured tone. Return 1 if any comment qualifies, else 0. Do not use delta, conversation, or delta-award language. Absence of aggression is not itself sufficient; reasoning must be present. If the list is empty or unparseable, return 0."
+    },
+    {
+      "name": "has_emotionally_aggressive_counter",
+      "dtype": "binary",
+      "definition": "Whether at least one OTHER user's comment in OC_comments contains emotional aggression.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of counter-argument comments by users other than the OP. Judge each comment individually. A comment qualifies if it shows emotional aggression directed at the OP or their view, such as insults, hostility, contempt, angry or sarcastic attacks, or heated emotional language. Return 1 if any comment qualifies, else 0. Do not use delta, conversation, or delta-award language. Absence of logical reasoning is not itself aggression. If the list is empty or unparseable, return 0."
+    }
+  ]
+}

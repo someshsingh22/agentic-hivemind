@@ -1,0 +1,46 @@
+{
+  "constructs": {
+    "surface_features": [
+      "posts containing specific counterarguments",
+      "posts lacking specific counterarguments",
+      "frequency of explicit agreement markers"
+    ],
+    "theoretical_construct": "Counterargument specificity and explicit agreement signaling",
+    "secondary_constructs": [
+      "specific counterarguments",
+      "explicit agreement markers"
+    ],
+    "domain": "unspecified (online discussion posts)",
+    "queries": [
+      "counterargument specificity explicit agreement markers online discussion",
+      "agreement expressions in rebuttal versus non-rebuttal posts",
+      "explicit agreement markers in discussion posts with specific counterarguments",
+      "disagreement and agreement speech acts, concession, stance-taking in argumentative comments",
+      "specific counterarguments agreement markers frequency"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_specific_counterargument",
+      "dtype": "binary",
+      "definition": "Whether the post (OP's own title/argument text) contains a specific counterargument.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument (the 'post'; OP's own text; ignore explicitly marked post-discussion edits/updates and treat attributed quotations as not the OP's own unless the OP adopts them). Return 1 if the text contains at least one specific counterargument, i.e. a concrete, identifiable objection to a particular claim, position or anticipated opposing view (with a stated reason or point, not mere vague disagreement). Return 0 otherwise. Limitation: 'posts' is interpreted as the OP's post since the dataset's post fields are title/argument; OC_comments are by other users and are not used. Initial-text scope cannot be guaranteed to be pre-edit."
+    },
+    {
+      "name": "explicit_agreement_marker_rate",
+      "dtype": "numeric",
+      "definition": "Frequency of explicit agreement markers per 100 words in the post (title plus argument).",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "code",
+      "spec": "Concatenate title and argument. Lowercase and tokenize into words; word count = number of tokens. Count case-insensitive literal matches (word-boundary) of a fixed list of explicit agreement markers: 'i agree', 'agreed', 'you're right', 'you are right', 'good point', 'fair point', 'fair enough', 'exactly', 'absolutely', 'indeed', 'true', 'i concur', 'i agree with', 'that's true', 'that is true', 'makes sense', 'well said', 'correct', 'right'. Value = matches / word count * 100; if word count is 0 return 0. Limitation: literal matching cannot distinguish agreement from other uses (e.g. 'right' as a noun) and does not exclude quoted text or marked edits."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original post title",
+      "absolute certainty markers",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Expressed epistemic certainty (absolutist language) in the post title",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "epistemic certainty language and persuasion change of view",
+      "absolutist language certainty markers and openness to attitude change",
+      "r/ChangeMyView post title certainty markers and OP view change delta",
+      "dogmatism, linguistic hedging and boosters, and persuasion success in online debate",
+      "title certainty markers view change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "title_absolute_certainty_marker",
+      "dtype": "binary",
+      "definition": "Whether the OP's post title uses absolute certainty markers.",
+      "source_columns": [
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Read only title (not argument, comments, or conversation). Return 1 if the title, in the OP's own assertion, contains absolute certainty markers that express total, unqualified certainty or universality (e.g., 'always', 'never', 'obviously', 'undeniably', 'definitely', 'everyone', 'no one', 'absolutely', 'without a doubt', 'proven fact'), judged by meaning in context. Return 0 if there are none, or if such a word is used non-assertively (e.g., inside a quotation attributed to someone else or a non-certainty sense). Hedged or qualified claims return 0. Do not use delta. Limitation: title is the heading only and may not reflect later edits; judgement is semantic, not a keyword match."
+    }
+  ]
+}

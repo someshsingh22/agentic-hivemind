@@ -1,0 +1,32 @@
+{
+  "constructs": {
+    "surface_features": [
+      "log-transformed length measure",
+      "discussion length",
+      "original poster changes their view",
+      "probability of view change"
+    ],
+    "theoretical_construct": "Discussion length (log-transformed)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "discussion length and persuasion success in online debate",
+      "conversation length association with opinion change probability",
+      "r/ChangeMyView thread length original poster view change delta",
+      "interaction volume engagement depth attitude change online argumentation",
+      "log length persuasion ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "log_length_value",
+      "dtype": "numeric",
+      "definition": "Supplied log-transformed length measure for the discussion row.",
+      "source_columns": [
+        "log_length"
+      ],
+      "kind": "code",
+      "spec": "Read the numeric log_length value directly for each row, with no recomputation, rescaling, or substitution. Limitation: its construction, source text, and log base are undocumented, so it must not be equated with argument word count or any other reconstructed length. Do not use delta."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "constructs": {
+    "surface_features": [
+      "well-reasoned counterargument",
+      "engagement with a counterargument",
+      "logical concession statements",
+      "original poster",
+      "frequency",
+      "discussions"
+    ],
+    "theoretical_construct": "Counterargument quality and OP's logical concession behavior",
+    "secondary_constructs": [
+      "engagement with counterargument",
+      "reasoning quality of counterargument",
+      "concession frequency"
+    ],
+    "domain": "online discussions (Reddit r/ChangeMyView), original poster",
+    "queries": [
+      "counterargument quality and concession in online debate",
+      "argument quality association with opponent concession behavior",
+      "ChangeMyView original poster concession statements counterargument",
+      "persuasion, argument strength, acknowledgment and conceding in online deliberation",
+      "well-reasoned counterargument concession frequency"
+    ]
+  },
+  "features": [
+    {
+      "name": "well_reasoned_counterargument_present",
+      "dtype": "binary",
+      "definition": "Whether at least one OTHER-user counter-argument in OC_comments is well-reasoned (logically coherent, supported by reasons or evidence, directly addressing the OP's claim).",
+      "source_columns": [
+        "OC_comments",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Judge each comment individually on whether it is well-reasoned: it gives explicit reasons or evidence, is logically coherent, and addresses the OP's claim in argument (argument used only as context). Return 1 if any comment qualifies, else 0. List position implies no rank. Limitation: only available comments are seen; no data on whether the OP actually engaged with the comment, so presence of a well-reasoned counterargument is the proxy for engagement. Do not use delta or conversation."
+    },
+    {
+      "name": "op_logical_concession_frequency",
+      "dtype": "numeric",
+      "definition": "Count of logical concession statements by the OP in the OP's own text (title and argument).",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Count statements in the OP's own assertions in title and argument where the OP logically concedes a point, e.g. acknowledging a counter-point, flaw, or exception in their own reasoning as valid. Exclude quoted text attributed to others and explicitly marked post-discussion edits/updates. Return the integer count. Limitation: argument is the initial post, and OP replies during the discussion are not separately supplied; conversation is not used because it mixes outcome announcements, so concessions made in response to counterarguments cannot be directly measured. Do not use delta."
+    }
+  ]
+}

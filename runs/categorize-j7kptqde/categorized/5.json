@@ -1,0 +1,38 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "frequently challenging",
+      "multiple distinct factual premises",
+      "within the OP's argument",
+      "view change"
+    ],
+    "theoretical_construct": "Breadth of factual premise challenges in counter-arguments",
+    "secondary_constructs": [
+      "frequency of such counter-arguments across comments",
+      "distinctness of challenged premises",
+      "factual (versus non-factual) premises"
+    ],
+    "domain": "Reddit r/ChangeMyView counter-arguments to original posts",
+    "queries": [
+      "factual premise challenge counter-argumentation persuasion attitude change",
+      "multi-point rebuttal of argument premises and persuasion success",
+      "ChangeMyView counter-arguments challenging premises and opinion change",
+      "refutation breadth, critical questions, and belief revision in online debate",
+      "multiple factual premise challenges view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "share_comments_challenging_multiple_factual_premises",
+      "dtype": "numeric",
+      "definition": "Proportion of parsed OC_comments that each challenge two or more distinct factual premises of the OP's argument.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of other users' comments. For each comment, judge it against the OP's argument (title not used; argument body only): does it explicitly challenge (dispute, contradict, or question the accuracy of) two or more distinct factual premises/empirical claims stated in the argument? Distinct means different premises, not the same claim restated. Challenges to values, logic, or definitions alone do not count; only factual premises. Judge each comment individually, then return the proportion of comments in the list meeting this criterion (0 to 1). If the list is empty or unparseable, return 0 or missing accordingly. This operationalizes 'frequently' as the share of comments; no threshold is imposed. Do not use conversation or delta. List order carries no meaning. Limitation: OP's argument may contain edits or quotations; treat only OP assertions as premises and ignore marked post-discussion updates."
+    }
+  ]
+}

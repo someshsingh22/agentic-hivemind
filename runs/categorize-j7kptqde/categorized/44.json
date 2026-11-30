@@ -1,0 +1,32 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "second-person direct address",
+      "addressed to the original poster",
+      "view change"
+    ],
+    "theoretical_construct": "Second-person direct address in counter-arguments (interpersonal engagement/addressivity)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "second-person pronoun direct address persuasion view change online debate",
+      "addressivity interpersonal engagement counter-argument attitude change",
+      "r/ChangeMyView counter-arguments direct address to original poster delta",
+      "you-pronoun use, person deixis, and persuasion success in online argumentation",
+      "direct address counter-arguments opinion change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_second_person_address_any",
+      "dtype": "binary",
+      "definition": "Whether at least one counter-argument comment uses second-person direct address to the original poster.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of comments by other users. For each comment, judge whether the commenter directly addresses the original poster using second-person forms (you, your, you're, yours, yourself) referring to the OP (e.g., 'you say', 'your view'), not generic/impersonal 'you' (e.g., 'you can never know'), and not 'you' inside quoted text from others unless used by the commenter to address the OP. Row value is 1 if any comment contains such direct address, else 0. Empty or unparsable list gives 0. Do not use conversation or delta. Limitation: the addressee is inferred from context; list order and commenter identity are unavailable."
+    }
+  ]
+}

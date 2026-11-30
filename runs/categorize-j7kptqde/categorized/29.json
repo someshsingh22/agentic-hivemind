@@ -1,0 +1,33 @@
+{
+  "constructs": {
+    "surface_features": [
+      "posts containing direct counterarguments",
+      "original poster upvoting the reply",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Direct counterargumentation in replies",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "direct counterargument persuasion opinion change online debate",
+      "rebuttal engagement and attitude change in online discussion forums",
+      "r/ChangeMyView counterarguments original poster view change delta",
+      "refutation versus other response types persuasion argumentation mining",
+      "direct counterargument view change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_direct_counterargument",
+      "dtype": "binary",
+      "definition": "Whether any OTHER user's comment in OC_comments directly counters the OP's stated view.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, judge against the OP's title and argument whether it directly argues against the OP's main claim (explicitly disputes, rebuts, or presents reasons the claim is wrong), as opposed to only asking clarifying questions, agreeing, or making tangential remarks. Row value is 1 if at least one comment is a direct counterargument, else 0. Limitations: OC_comments are counter-argument comments by others, so most rows may be 1; no per-comment outcome labels exist, and upvoting by OP is not observed (only delta is available as outcome, which is not used here)."
+    }
+  ]
+}

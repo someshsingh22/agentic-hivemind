@@ -1,0 +1,44 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments containing specific empirical evidence",
+      "counter-arguments containing only logical refutations",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Evidence-based versus purely logical counter-argument type",
+    "secondary_constructs": [
+      "specific empirical evidence",
+      "logical refutation"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "empirical evidence versus logical argument persuasion view change online debate",
+      "evidentiary support in counter-arguments and attitude change in persuasion",
+      "ChangeMyView counter-arguments evidence original poster changed view",
+      "argument quality evidence-based reasoning versus logic-only rebuttal persuasion",
+      "empirical evidence logical refutation view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "counterargs_have_specific_empirical_evidence",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER-user counter-argument comment in OC_comments contains specific empirical evidence; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of other users' comments). Judge each comment: does it present specific empirical evidence as support (e.g., cited studies, statistics, data, documented facts/examples with concrete particulars, named sources)? Vague assertions, general claims, hypotheticals, and pure reasoning do not count. Aggregation: row = 1 if any comment qualifies, else 0. List order carries no meaning. Do not use delta or conversation text. Limitation: comments are not labeled for which one persuaded the OP."
+    },
+    {
+      "name": "counterargs_only_logical_refutation",
+      "dtype": "binary",
+      "definition": "1 if the counter-arguments contain logical refutation but no comment contains specific empirical evidence; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Judge each comment for (a) logical refutation: argues against the OP's view via reasoning, inconsistency, logical flaws, or counterexamples by logic without specific empirical evidence; and (b) specific empirical evidence as defined as: cited studies, statistics, data, or concrete documented facts/sources. Row = 1 only if at least one comment contains logical refutation and no comment contains specific empirical evidence; else 0. Rows with no logical refutation and no evidence (e.g., other types of comments) are 0; absence of evidence is not equated with logical refutation. Do not use delta or conversation. Comment-level attribution to the delta is unavailable."
+    }
+  ]
+}

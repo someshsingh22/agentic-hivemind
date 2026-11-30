@@ -1,0 +1,46 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "named real-world analogies",
+      "specific historical or scientific examples",
+      "abstract logical rebuttals",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Concrete named analogical reasoning versus abstract logical argumentation in counter-arguments",
+    "secondary_constructs": [
+      "named historical or scientific examples",
+      "abstract logical rebuttal"
+    ],
+    "domain": "Reddit r/ChangeMyView counter-arguments",
+    "queries": [
+      "analogical reasoning in persuasion attitude change online debate",
+      "concrete examples versus abstract arguments persuasiveness counter-arguments",
+      "ChangeMyView counter-arguments analogies historical examples view change",
+      "exemplification, analogy, and narrative evidence versus logical appeals in persuasion",
+      "named analogies abstract rebuttals persuasion"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_named_realworld_analogy_comment",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment contains a named, real-world analogy (specific historical or scientific example) used to argue against the OP.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of comments by other users. Judge each comment individually: does it draw an analogy or comparison to a specific, named real-world case (e.g., a named historical event, person, scientific phenomenon, law, or study) to support its counter-argument? Generic hypotheticals, unnamed examples, and purely abstract reasoning do not count. Row value = 1 if any comment meets this, else 0. Limitation: no per-comment outcome labels exist, so the row-level any-comment aggregate is used; list position carries no rank or chronology. Do not use delta or conversation."
+    },
+    {
+      "name": "has_abstract_logical_rebuttal_only",
+      "dtype": "binary",
+      "definition": "1 if the row's counter-arguments are abstract logical rebuttals with no named real-world analogy in any comment (the comparator group).",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. Judge each comment: is it a rebuttal relying on abstract logical reasoning (premises, definitions, inference, consistency, conceptual distinctions) without any named real-world analogy or specific historical/scientific example? Row value = 1 only if at least one comment is an abstract logical rebuttal AND no comment contains a named real-world analogy; otherwise 0. Rows with neither (e.g., purely anecdotal or off-topic comments) get 0. This defines the comparator explicitly rather than treating absence of analogy as abstract logic. Do not use delta or conversation."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "lexical density",
+      "original poster changing their view",
+      "discussions"
+    ],
+    "theoretical_construct": "Lexical density of counter-arguments (content-word proportion)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "lexical density of counter-arguments and persuasion success in online debate",
+      "linguistic complexity of rebuttals and opinion change likelihood",
+      "ChangeMyView counter-argument lexical density original poster view change",
+      "information density, text complexity and persuasiveness in online argumentation",
+      "lexical density counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_mean_lexical_density",
+      "dtype": "numeric",
+      "definition": "Mean lexical density (content-word share of tokens) across the OC_comments counter-argument comments in the row.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "Parse OC_comments as a JSON list of comments by other users. For each comment, lowercase and tokenize into words; lexical density = number of content words (nouns, verbs, adjectives, adverbs, identified by a fixed POS tagger such as spaCy/NLTK, excluding function words like determiners, prepositions, pronouns, auxiliaries, conjunctions, particles) divided by total word tokens. Skip comments with zero tokens. Row value = unweighted mean of per-comment densities across all available comments. If the list is empty or unparsable, value is missing. Does not use delta, title, argument, or conversation. List order is not treated as meaningful; only available comments are covered, which may not be the full discussion."
+    }
+  ]
+}

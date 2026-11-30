@@ -1,0 +1,36 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments acknowledge validity of original post's initial premise",
+      "acknowledgment precedes introduction of divergence",
+      "view change likelihood"
+    ],
+    "theoretical_construct": "Concession-before-disagreement (validating acknowledgment of the OP's premise in counter-arguments)",
+    "secondary_constructs": [
+      "explicit acknowledgment of premise validity",
+      "ordering: acknowledgment before divergence"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions (OP post and other users' counter-arguments)",
+    "queries": [
+      "validating acknowledgment in counter-arguments and persuasion view change ChangeMyView",
+      "concession before disagreement rhetorical structure attitude change online debate",
+      "Reddit ChangeMyView counter-argument acknowledging original poster premise delta",
+      "face-saving, politeness, and agreement-first disagreement strategies in persuasion",
+      "acknowledging premise validity counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "counterarg_acknowledges_premise_then_diverges",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's counter-argument explicitly acknowledges the validity of the OP's initial premise and then introduces divergence afterward within that same comment; else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list) and judge each comment jointly against the OP's initial premise taken from title and argument (the OP's central claim; exclude explicitly marked post-discussion edits/updates, noting that edit markers do not prove timing). For each comment decide whether BOTH hold: (a) it explicitly acknowledges that the OP's initial premise (or a core premise of the OP's view) is valid/reasonable/correct, in explicit wording such as 'you're right that...' or 'I agree that...', not mere politeness or generic praise and not agreement with a side point; (b) after that acknowledgment, the same comment introduces a divergent point (disagreement, counterpoint, or qualification of the OP's conclusion). Order must be acknowledgment before divergence. Comments with only acknowledgment, only divergence, or divergence first then acknowledgment do not qualify. Row-level aggregation: value 1 if ANY comment qualifies, else 0. Limitations: list position does not give chronology; conversation is not used; comments not labeled by delta; do not use delta. Unparseable or empty OC_comments gives 0."
+    }
+  ]
+}

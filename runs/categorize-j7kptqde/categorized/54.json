@@ -1,0 +1,36 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments explicitly quote the original poster's text",
+      "rather than paraphrasing",
+      "probability of view change"
+    ],
+    "theoretical_construct": "Explicit quotation of the OP's text in counter-arguments (direct quoting vs. paraphrase)",
+    "secondary_constructs": [
+      "paraphrasing as comparator",
+      "counter-argument engagement with OP's text"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "explicit quotation of original poster in counter-arguments persuasion view change",
+      "direct quoting versus paraphrasing in argumentative replies and attitude change",
+      "ChangeMyView counter-argument quoting OP text and delta probability",
+      "quotation, uptake, and engagement with prior message in online persuasion",
+      "quote OP text counter-argument view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "any_counter_quotes_op_text",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER user's counter-argument comment explicitly quotes the OP's text (title or argument); else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list. For each comment, judge whether it explicitly quotes the OP's initial text (title or argument), e.g. blockquote lines starting with '>' or quotation marks that reproduce wording found in title/argument, verbatim or near-verbatim. Quotation marks alone do not establish OP wording; check the quoted text matches the OP's title/argument rather than another source or the commenter's own words. Paraphrase without reproduced wording does not count. Row value is 1 if any comment qualifies, else 0. Rows with empty/unparseable OC_comments are 0. Limitation: the comparator 'paraphrasing' is not coded as a separate feature; the contrast is quoting present vs. not present. Do not use conversation or delta."
+    }
+  ]
+}

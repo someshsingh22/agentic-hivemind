@@ -1,0 +1,35 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument",
+      "modest or uncertain epistemic markers",
+      "high-modality assertions",
+      "view change likelihood"
+    ],
+    "theoretical_construct": "Epistemic modality / hedging versus assertiveness in the original argument",
+    "secondary_constructs": [
+      "modest or uncertain epistemic markers",
+      "high-modality assertions"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions (original posters' arguments)",
+    "queries": [
+      "hedging epistemic modality persuasion attitude change online debate",
+      "tentative versus assertive language and likelihood of opinion change",
+      "ChangeMyView original post hedges certainty markers delta",
+      "linguistic certainty, uncertainty markers, boosters and persuasion success",
+      "hedged versus assertive arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "arg_hedged_epistemic_markers",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument predominantly uses modest or uncertain epistemic markers (hedged stance) rather than high-modality assertions.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, OC_comments, conversation). Judge the OP's own assertions; ignore quoted text attributed to others and explicitly marked post-discussion edits/updates (initial-text scope may be uncertain since edit markers do not establish timing). Mark 1 if the argument's overall epistemic stance is modest/uncertain: hedges and low-modality markers (e.g., maybe, perhaps, might, I think, seems, I'm not sure, possibly) characterise how the OP frames the central claims. Mark 0 if the stance is dominated by high-modality/certain assertions (must, definitely, clearly, obviously, always, never, undeniably, absolutely) or plain unhedged assertion. For mixed text, judge the dominant stance for the main claims. Binary: hedged=1 vs high-modality=0; the comparator is high-modality assertion, so do not treat absence of hedging as hedging by default but assign by overall dominant stance."
+    }
+  ]
+}

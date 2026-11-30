@@ -1,0 +1,36 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument text",
+      "explicit self-referential meta-commentary",
+      "reference to platform mechanics (e.g., subreddit rules, deltas, voting, moderation)",
+      "reference to author status (e.g., OP's own account, credentials, karma, new user)",
+      "probability of view change"
+    ],
+    "theoretical_construct": "Self-referential meta-commentary about platform mechanics or author status in the original argument",
+    "secondary_constructs": [
+      "platform mechanics references",
+      "author status references"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "meta-commentary in original post and persuasion success in online debate",
+      "self-referential statements about platform rules and author identity effects on opinion change",
+      "ChangeMyView original poster argument meta-discourse view change",
+      "self-presentation, status claims, and platform awareness in online argumentation persuasion",
+      "meta-commentary platform status view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_platform_or_author_meta_commentary",
+      "dtype": "binary",
+      "definition": "1 if the OP's argument contains explicit self-referential meta-commentary about platform mechanics or the author's own status; else 0.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, OC_comments, conversation). Return 1 if the OP's own text explicitly comments on the platform or on themselves as author, e.g.: subreddit rules, deltas, moderation/removal, voting/karma/score, posting mechanics, how CMV works (platform mechanics); or the OP's own status as author such as being a new/throwaway account, poster identity/credentials/authority, or standing as poster. The comment must be about the platform or the author's status, not merely the topic or personal anecdotes used as evidence. Count only OP's assertions, not quotes attributed to others; ignore explicitly marked post-discussion edits/updates (e.g., 'EDIT:'), noting that initial-text scope is uncertain since edit timing is unknown. Return 0 otherwise. Limitation: judged on semantic meaning, not keywords."
+    }
+  ]
+}

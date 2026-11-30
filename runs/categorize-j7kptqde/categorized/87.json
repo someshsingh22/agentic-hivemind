@@ -1,0 +1,36 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "explicitly quote or reference specific textual elements of the original post",
+      "original poster's view changing"
+    ],
+    "theoretical_construct": "Explicit engagement with the original post's specific text in counter-arguments (quotation/reference of OP content)",
+    "secondary_constructs": [
+      "counter-argument comments from other users",
+      "original post text"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "quoting original post in counter-arguments and persuasion success online debate",
+      "specific textual engagement in rebuttals and opinion change in deliberative discussions",
+      "r/ChangeMyView counter-arguments quoting original poster delta",
+      "responsiveness and argument engagement with interlocutor's claims attitude change",
+      "quote reference counter-argument view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "counter_arg_references_op_text",
+      "dtype": "binary",
+      "definition": "Whether at least one counter-argument comment explicitly quotes or references specific textual elements of the original post.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of other users' comments). For each comment, compare against the OP's title and argument and judge whether that comment explicitly quotes (e.g., block quote, quotation marks reproducing OP wording) or explicitly references a specific passage, sentence, claim, or phrase of the OP's post (e.g., 'you said that...', 'in your second paragraph'). Generic engagement with the topic, or vague reference to 'your view', does not count. Quotation marks alone do not establish quoting of the OP; check the text matches or is attributed to the OP. Row-level aggregation: 1 if any comment in the list meets this criterion, else 0. Limitations: OC_comments are only available comments; do not use conversation, delta, or comment order. If OC_comments is empty or unparseable, value 0."
+    }
+  ]
+}

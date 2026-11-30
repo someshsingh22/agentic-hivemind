@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument",
+      "explicit admissions of uncertainty",
+      "assertions of absolute certainty",
+      "probability of view change"
+    ],
+    "theoretical_construct": "Epistemic certainty vs. expressed uncertainty (hedging) in the original poster's argument",
+    "secondary_constructs": [
+      "admission of uncertainty",
+      "absolute certainty assertion"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "epistemic uncertainty hedging original poster persuasion view change online debate",
+      "expressed uncertainty versus certainty in arguments and attitude change",
+      "ChangeMyView original post uncertainty language and delta award",
+      "intellectual humility, open-mindedness, and dogmatism in argument text and persuasion",
+      "uncertainty admissions certainty view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "argument_explicit_uncertainty_admission",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument contains an explicit admission of uncertainty about the OP's own view or claims.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, OC_comments, or conversation). Return 1 if the OP, in their own voice, explicitly admits uncertainty, doubt, or possibility of being wrong about their view or claims (e.g., 'I'm not sure', 'I might be wrong', 'I'm unsure whether'). Exclude quoted text attributed to others and explicitly marked post-discussion edits/updates. Generic hedges not signalling the OP's uncertainty do not count. Otherwise return 0. Limitation: edit markers do not establish when edits occurred, so initial-text scope is uncertain."
+    },
+    {
+      "name": "argument_asserts_absolute_certainty",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument asserts absolute certainty about their view.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field. Return 1 if the OP, in their own voice, explicitly asserts absolute certainty or incontestability of their view (e.g., 'there is no doubt', 'I am 100% certain', 'undeniably', 'absolutely impossible that I'm wrong'). Exclude quotations attributed to others and explicitly marked post-discussion edits. Return 0 otherwise. This is measured independently; absence of uncertainty admission is not treated as certainty. Rows with neither feature are neither group in the comparison."
+    }
+  ]
+}

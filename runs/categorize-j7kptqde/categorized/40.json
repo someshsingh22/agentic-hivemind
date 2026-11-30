@@ -1,0 +1,56 @@
+{
+  "constructs": {
+    "surface_features": [
+      "post containing a single counterargument",
+      "highly-rated counterargument",
+      "attribution replies from the original poster",
+      "frequency of replies"
+    ],
+    "theoretical_construct": "Counterargument concentration and quality (single highly-rated counterargument) in relation to OP attribution-reply frequency",
+    "secondary_constructs": [
+      "number of counterarguments",
+      "counterargument rating",
+      "OP attribution replies"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "single high-quality counterargument original poster acknowledgment attribution replies online debate",
+      "counterargument quality and persuasion: opinion holder credit attribution to persuasive commenter",
+      "r/ChangeMyView counterargument rating original poster reply behavior",
+      "acknowledgment, credit-giving, and source attribution in online argumentation forums",
+      "single highly-rated counterargument OP attribution replies"
+    ]
+  },
+  "features": [
+    {
+      "name": "single_counterargument_post",
+      "dtype": "binary",
+      "definition": "Whether the row's OC_comments list contains exactly one counter-argument comment.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "Parse OC_comments as a JSON list; value 1 if length is exactly 1, else 0 (including empty or unparseable lists). Counts comments, not distinct commenters. Limitation: OC_comments is the available list and may not be all comments on the post. No thresholds or other rows excluded."
+    },
+    {
+      "name": "highly_rated_counterargument_unavailable",
+      "dtype": "binary",
+      "definition": "Placeholder noting that comment ratings are not supplied; always 0 and not a usable measurement of 'highly-rated'.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "The dataset provides no per-comment score, votes or ranking, and list position does not establish rank. 'Highly-rated' therefore cannot be measured; do not substitute post_score, delta, or text-quality proxies. Output constant 0 and report this limitation; downstream analysis should treat the 'highly-rated' qualifier as untestable, with single_counterargument_post as the only available partial measure."
+    },
+    {
+      "name": "op_attribution_reply_count",
+      "dtype": "numeric",
+      "definition": "Number of OP replies in the conversation that attribute credit, ideas, or points to another user's comment.",
+      "source_columns": [
+        "conversation"
+      ],
+      "kind": "prompt",
+      "spec": "Read the conversation text. Identify turns written by the original poster (OP) only; ignore other users' turns. Count OP replies that explicitly attribute a point, idea, argument, or credit to another commenter (e.g., 'you make a good point', 'as you said', 'thanks to your argument'). Exclude explicit view-change announcements or delta awards and any text announcing the outcome; do not count them as attribution. If OP turns cannot be identified, output 0 and treat as uncertain. Return a nonnegative integer count per row. Limitation: conversation may be a partial record and turn timing is not available; frequency is operationalised as count, as total replies is not separately normalized."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments include direct URLs or external links",
+      "comparator: counter-arguments solely using internal text",
+      "likelihood of view change"
+    ],
+    "theoretical_construct": "External source linking (URL citation) in counter-arguments",
+    "secondary_constructs": [
+      "internal-text-only counter-arguments as comparator"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "external links in counter-arguments and persuasion view change",
+      "evidence citation hyperlinks and attitude change in online debate",
+      "r/ChangeMyView URLs in replies and likelihood of delta",
+      "source citation, hyperlink use, and persuasive success in online argumentation",
+      "URL counter-arguments view change ChangeMyView"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_has_url",
+      "dtype": "binary",
+      "definition": "Whether any counter-argument comment by another user contains a direct URL or external link.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "Parse OC_comments as a JSON list of comment strings. Return 1 if any comment contains a direct URL, matched by regex for http://, https://, or www. patterns, or markdown links [text](url); otherwise 0. Rows with no parseable or empty list get 0 (no links observed), with the limitation that the text may have been stripped of links. Do not use conversation or delta. Comparator (0) is counter-arguments with only internal text, i.e. no URLs."
+    }
+  ]
+}

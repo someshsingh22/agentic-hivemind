@@ -1,0 +1,48 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original post explicitly invites critique",
+      "original post uses tentative language",
+      "original post uses absolute, definitive declarations",
+      "view-change rate"
+    ],
+    "theoretical_construct": "Epistemic stance of the original poster (openness/tentativeness vs. certainty)",
+    "secondary_constructs": [
+      "invitation to critique",
+      "tentative (hedged) language",
+      "absolute/definitive declarations"
+    ],
+    "domain": "Reddit r/ChangeMyView original posts",
+    "queries": [
+      "epistemic stance hedging openness original poster persuasion opinion change online debate",
+      "tentative language versus certainty markers and attitude change in online argumentation",
+      "ChangeMyView original post language invitation to critique view change delta",
+      "intellectual humility, hedging, and persuasion success in online discussion forums",
+      "tentative language invite critique view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_invites_critique_or_tentative",
+      "dtype": "binary",
+      "definition": "1 if the OP's initial post (title and argument) explicitly invites critique/challenge or uses tentative, hedged language about its own claim.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument as the OP's initial text. Exclude quoted text attributed to others and explicitly marked post-discussion edits/updates (edit-marker timing is uncertain; note this limitation). Output 1 if the OP explicitly asks for critique, challenge, counterarguments, or to be convinced/corrected about their view, OR frames their own claims tentatively (e.g., hedges like 'I think', 'maybe', 'might', 'not sure', 'I could be wrong'). Otherwise 0. Judge meaning, not just keywords. Rows can satisfy both this and the absolute feature; they are coded independently."
+    },
+    {
+      "name": "op_absolute_definitive_declarations",
+      "dtype": "binary",
+      "definition": "1 if the OP's initial post frames its own claims as absolute, definitive declarations.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument as the OP's initial text. Exclude quoted text attributed to others and explicitly marked post-discussion edits/updates. Output 1 if the OP states its main claims in absolute, certain terms (e.g., 'always', 'never', 'undeniably', 'obviously', 'there is no way', flat categorical assertions) without hedging or any invitation to critique. Otherwise 0. Absence of tentative language alone does not automatically imply 1; judge presence of definitive framing. The hypothesis comparator is this feature versus the invite/tentative feature; delta is not used."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "constructs": {
+    "surface_features": [
+      "presence of a logged counterargument",
+      "original poster posts viewpoint change or awards a delta",
+      "probability of delta"
+    ],
+    "theoretical_construct": "Availability of counterarguments (exposure to opposing argument) in a discussion",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "counterargument exposure and persuasion in online debate attitude change",
+      "presence of opposing arguments and opinion change in r/ChangeMyView",
+      "Reddit ChangeMyView counterarguments original poster delta award",
+      "counter-attitudinal message exposure, argument engagement and belief updating online forums",
+      "counterargument presence viewpoint change delta"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_logged_counterargument",
+      "dtype": "binary",
+      "definition": "Whether the row has at least one logged counter-argument comment by another user in OC_comments.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "code",
+      "spec": "Parse OC_comments as a JSON list. Value 1 if the parsed list contains at least one non-empty (non-whitespace) comment string; 0 if the list is empty, null, or missing. Counts comments, not distinct commenters. Do not use delta or conversation. Limitation: only the available logged comments are observed; if unparseable, treat as missing."
+    }
+  ]
+}

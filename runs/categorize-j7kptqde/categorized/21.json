@@ -1,0 +1,47 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original posts",
+      "first-person vulnerable admissions",
+      "distant third-person observations",
+      "view-change likelihood"
+    ],
+    "theoretical_construct": "Self-disclosure of vulnerability versus detached third-person framing in the OP's post",
+    "secondary_constructs": [
+      "first-person perspective",
+      "third-person observational distance"
+    ],
+    "domain": "Reddit r/ChangeMyView original posts",
+    "queries": [
+      "self-disclosure vulnerability persuasion attitude change online debate",
+      "first-person personal admission versus third-person detached framing opinion change",
+      "r/ChangeMyView original poster vulnerability self-disclosure view change delta",
+      "openness, humility, and personal narrative in argumentation and persuasion outcomes",
+      "vulnerable self-disclosure third-person observation view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "first_person_vulnerable_admission",
+      "dtype": "binary",
+      "definition": "Whether the OP's initial post (title and argument) contains a first-person vulnerable admission.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument as the OP's initial post. Return 1 if the OP, in their own voice, makes a first-person admission that exposes vulnerability (e.g., admits uncertainty, a personal weakness, mistake, fear, emotional struggle, or doubt about their own view or experience). Exclude attributed quotations of others and explicitly marked post-discussion edits/updates (edit-marker timing is uncertain; note this limitation). Mere use of 'I' for opinions without vulnerability is 0. Return 0 otherwise."
+    },
+    {
+      "name": "distant_third_person_observation",
+      "dtype": "binary",
+      "definition": "Whether the OP's initial post contains distant, third-person observations about others or the world.",
+      "source_columns": [
+        "title",
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read title and argument as the OP's initial post. Return 1 if the OP's content includes detached observations framed in the third person (about people, groups, society, or events) with no personal involvement expressed in that observation. Exclude quotations attributed to others as the OP's own wording and explicitly marked post-discussion edits/updates (edit timing uncertain). Return 0 otherwise. Scored independently of the vulnerable-admission feature; absence of one is not treated as presence of the other, and the comparison is left to analysis."
+    }
+  ]
+}

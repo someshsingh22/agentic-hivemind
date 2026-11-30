@@ -1,0 +1,46 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments explicitly acknowledge the original poster's validity",
+      "followed by a narrower, specific caveat",
+      "versus immediate, blanket contradiction",
+      "view-change rates"
+    ],
+    "theoretical_construct": "Concession-then-qualification (validating acknowledgment followed by specific caveat) versus blanket contradiction in counter-arguments",
+    "secondary_constructs": [
+      "explicit acknowledgment of OP validity",
+      "narrow, specific caveat",
+      "immediate blanket contradiction"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "validation before disagreement counter-argument persuasion view change online debate",
+      "concession and qualified rebuttal versus blanket contradiction attitude change",
+      "ChangeMyView counter-argument acknowledgment of original poster delta",
+      "face-saving politeness, agreement-first disagreement strategies, and persuasion in online discussion",
+      "acknowledging validity then caveat persuasion"
+    ]
+  },
+  "features": [
+    {
+      "name": "validity_then_narrow_caveat",
+      "dtype": "binary",
+      "definition": "Whether at least one OTHER-user counter-argument comment explicitly acknowledges the OP's validity and then introduces a narrower, specific caveat.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of comments by other users). Judge each comment jointly: 1 if the comment (a) explicitly acknowledges that the OP's view/point is valid, reasonable, or partly correct, BEFORE (b) introducing a narrower, specific caveat or exception targeting a particular aspect rather than rejecting the whole view. Both must be in the same comment, with acknowledgment preceding the caveat. Row-level aggregation: 1 if any comment meets this, else 0. Do not use delta or conversation. Limitations: list order is not chronology; comments may not all be the ones the OP saw."
+    },
+    {
+      "name": "immediate_blanket_contradiction",
+      "dtype": "binary",
+      "definition": "Whether at least one OTHER-user counter-argument comment opens with immediate, blanket contradiction of the OP's view without prior acknowledgment of validity.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. For each comment, 1 if it begins by directly contradicting or rejecting the OP's overall view in general/sweeping terms (e.g., flatly wrong, wholesale rejection) with no explicit prior acknowledgment of validity and no narrow specific caveat framing. Row-level aggregation: 1 if any comment meets this, else 0. This is defined directly, not as the absence of the validity-then-caveat feature. Do not use delta or conversation."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "direct quotations from the original post",
+      "frequently embedded",
+      "explicit textual anchoring",
+      "view change"
+    ],
+    "theoretical_construct": "Explicit textual anchoring of counter-arguments via direct quotation of the original post",
+    "secondary_constructs": [
+      "frequency of quoting across counter-arguments",
+      "comparison with counter-arguments lacking explicit textual anchoring"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "quotation of original post in counter-arguments persuasion view change",
+      "explicit textual anchoring and argument engagement in online persuasion",
+      "ChangeMyView counter-argument quoting original poster delta likelihood",
+      "conversational uptake, quote-reply, and attitude change in online debate",
+      "quoting original post counter-arguments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "share_comments_quoting_op",
+      "dtype": "numeric",
+      "definition": "Proportion of available counter-argument comments that directly quote the original post's text.",
+      "source_columns": [
+        "argument",
+        "title",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of other users' comments). For each comment, judge whether it embeds a direct quotation of wording from the original post (argument, with title also allowed as the original post heading), e.g. markdown '>' blockquote or quotation-marked text that reproduces or closely matches OP's wording. Quotation marks alone do not count unless the quoted text is OP's wording; quotes of third parties or other commenters do not count. Verify against the argument/title text. Value = number of comments judged quoting OP / total number of comments in the list. Return 0 if the list is empty (no comments to quote). Does not use delta or conversation. Limitation: the argument may include post-discussion edits; initial-text scope is uncertain, and markdown formatting may be stripped in the data."
+    }
+  ]
+}

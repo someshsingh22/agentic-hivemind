@@ -1,0 +1,45 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments by other users",
+      "concrete, locally verifiable examples",
+      "abstract principles",
+      "view change"
+    ],
+    "theoretical_construct": "Concreteness and verifiability of counter-argument evidence (concrete examples vs abstract principles)",
+    "secondary_constructs": [
+      "concrete example vs abstract principle reasoning",
+      "local verifiability"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "concrete examples versus abstract principles in counter-arguments and persuasion view change",
+      "exemplification and evidence type in argument persuasiveness online debate",
+      "ChangeMyView counter-argument concreteness verifiable examples opinion change",
+      "illustrative case-based versus principle-based reasoning attitude change persuasion",
+      "concrete verifiable examples abstract principles persuasion"
+    ]
+  },
+  "features": [
+    {
+      "name": "oc_has_concrete_verifiable_example",
+      "dtype": "binary",
+      "definition": "1 if at least one counter-argument comment contains a concrete, locally verifiable example; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (JSON list of other users' comments). Judge each comment individually: does it offer a specific, concrete example (named case, particular event, specific instance, figure or situation) that the reader could check locally, e.g. by direct observation, a specific cited fact or source, or personal accessible check, rather than only a general principle? Row value = 1 if ANY comment qualifies, else 0. Do not use conversation or delta. Limitation: 'locally verifiable' is judged from text only; actual verification is not possible, and no absolute thresholds are applied."
+    },
+    {
+      "name": "oc_relies_on_abstract_principles",
+      "dtype": "binary",
+      "definition": "1 if counter-arguments rely on abstract principles without concrete examples; else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments. Judge each comment: is its argument grounded mainly in general or abstract principles, definitions, or theoretical claims, with no concrete specific example? Row value = 1 if ANY comment qualifies as principle-based without concrete example, else 0. This is a separate measurement from the concrete example feature; absence of one is not treated as presence of the other. Do not use conversation or delta. If OC_comments is empty, value is 0."
+    }
+  ]
+}

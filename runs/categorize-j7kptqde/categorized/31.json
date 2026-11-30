@@ -1,0 +1,32 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original argument",
+      "explicit tone-policing requests",
+      "view change",
+      "comparison with arguments lacking such requests"
+    ],
+    "theoretical_construct": "Tone policing in the original poster's argument",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "tone policing and persuasion view change online debate",
+      "explicit requests for civility or calm tone in argument and attitude change",
+      "ChangeMyView original post tone policing delta likelihood",
+      "civility demands, politeness norms, and opinion change in online discussion",
+      "tone policing view change Reddit"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_argument_explicit_tone_policing",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument body contains an explicit tone-policing request (1) or not (0).",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, OC_comments, conversation). Return 1 if the OP, in their own voice, explicitly asks or demands that others (e.g. responders, or those who disagree) change the tone, manner or style of their replies, such as asking them to be calm, polite, civil, less emotional, less aggressive, or not to be rude, rather than addressing substance. Examples: 'please keep replies civil', 'no angry rants'. Return 0 otherwise, including when the OP merely describes their own tone, criticizes tone in quoted material, or states substantive rules like 'please don't just link sources'. Exclude quoted text attributed to others and marked post-discussion edits/updates (EDIT/UPDATE sections) where identifiable; the original snapshot scope is uncertain, disclose this. Implicit tone criticism without an explicit request is 0. Do not use delta."
+    }
+  ]
+}

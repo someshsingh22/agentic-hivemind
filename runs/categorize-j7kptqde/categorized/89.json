@@ -1,0 +1,49 @@
+{
+  "constructs": {
+    "surface_features": [
+      "ChangeMyView posters",
+      "substantive counterarguments",
+      "only supportive comments",
+      "view modification"
+    ],
+    "theoretical_construct": "Type of response received (substantive counterargument vs. supportive-only)",
+    "secondary_constructs": [
+      "substantive counterargument",
+      "supportive comments"
+    ],
+    "domain": "Reddit r/ChangeMyView",
+    "queries": [
+      "counterargument versus supportive feedback attitude change online persuasion",
+      "effect of substantive counter-arguments on opinion change in ChangeMyView",
+      "Reddit ChangeMyView response type view change original poster delta",
+      "disagreement versus agreement exposure belief updating persuasion online forums",
+      "counterarguments supportive comments view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_substantive_counterargument",
+      "dtype": "binary",
+      "definition": "1 if at least one OTHER-user comment in OC_comments is a substantive counterargument to the OP's view.",
+      "source_columns": [
+        "OC_comments",
+        "argument",
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of comments by other users. For each comment, judge whether it is a substantive counterargument: it disagrees with or challenges the OP's view (title/argument for context) and gives reasoning, evidence, or specific points, not just a bare disagreement. Row-level aggregation: any comment qualifies -> 1, else 0. Do not use delta or delta-award language. List order does not indicate rank or chronology. Comments are not per-comment outcome-labeled."
+    },
+    {
+      "name": "only_supportive_comments",
+      "dtype": "binary",
+      "definition": "1 if all comments in OC_comments are supportive of the OP's view and none is a counterargument.",
+      "source_columns": [
+        "OC_comments",
+        "argument",
+        "title"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of other users' comments. Judge each comment as supportive (agrees with, endorses, or reinforces the OP's view) versus not. Row-level: 1 if the list is non-empty and every comment is supportive with no challenging or counterargumentative content; else 0. Empty or unparsable lists -> 0. This is defined separately and not as the absence of substantive counterarguments (rows with neutral or mixed comments are 0). Do not use delta. Note: OC_comments is described as counter-argument comments, so supportive-only rows may be rare or absent; this limitation is recorded rather than worked around."
+    }
+  ]
+}

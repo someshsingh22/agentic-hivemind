@@ -1,0 +1,32 @@
+{
+  "constructs": {
+    "surface_features": [
+      "original poster's argument",
+      "personal anecdotes",
+      "first-person experiential narratives",
+      "likelihood of view change"
+    ],
+    "theoretical_construct": "Personal experiential narrative (anecdotal evidence) in the original poster's argument",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "anecdotal evidence personal narrative persuasion attitude change online debate",
+      "first-person experience storytelling and resistance to persuasion",
+      "ChangeMyView original post personal experience view change delta",
+      "narrative versus statistical evidence persuasiveness online argumentation",
+      "personal anecdotes original poster view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "op_argument_has_personal_anecdote",
+      "dtype": "binary",
+      "definition": "Whether the OP's argument body contains a personal anecdote or first-person experiential narrative.",
+      "source_columns": [
+        "argument"
+      ],
+      "kind": "prompt",
+      "spec": "Read only the argument field (not title, OC_comments, conversation). Return 1 if the OP's own assertions include a personal anecdote or first-person narrative of the OP's own experience or events they lived through (e.g., 'when I worked at...', 'my friend and I experienced...' only if OP participated or directly experienced it). Return 0 otherwise, including purely abstract claims, general hypotheticals, or experiences attributed to others/quoted sources only. Exclude text in quotations attributed to other speakers and explicitly marked post-discussion edits/updates (e.g., 'EDIT:'); initial-text scope is uncertain since edit markers do not establish timing. A bare first-person opinion ('I think') is not an anecdote."
+    }
+  ]
+}

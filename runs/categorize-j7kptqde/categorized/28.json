@@ -1,0 +1,33 @@
+{
+  "constructs": {
+    "surface_features": [
+      "at least three distinct counter-argument comments",
+      "fewer than three counter-argument comments",
+      "original poster changing their view"
+    ],
+    "theoretical_construct": "Number of distinct counter-arguments received (counter-argument volume)",
+    "secondary_constructs": [
+      "threshold of three or more versus fewer counter-argument comments"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "number of counter-arguments and persuasion in online debate",
+      "counterargument exposure and opinion change probability",
+      "ChangeMyView original poster view change counter-argument comments",
+      "multiple opposing arguments attitude change online discussion forum",
+      "three counterarguments original poster view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "has_three_plus_distinct_counterarguments",
+      "dtype": "binary",
+      "definition": "1 if the OC_comments list contains at least three distinct counter-argument comments, else 0.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of comments by other users. Judge each comment for whether it is a counter-argument (challenges or argues against the OP's view) and whether it is distinct from the others (not a duplicate or near-duplicate of another comment). Count distinct counter-argument comments; output 1 if count >= 3, else 0 (including empty list). Limitation: list length counts comments, not necessarily distinct commenters, and commenter identity is unavailable; distinctness is judged by comment content only. Do not use delta, conversation, or comment order."
+    }
+  ]
+}

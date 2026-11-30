@@ -1,0 +1,36 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments",
+      "explicitly engage with specific examples or premises",
+      "examples or premises cited in the original argument text",
+      "view change"
+    ],
+    "theoretical_construct": "Specific engagement of counter-arguments with the original argument's examples or premises",
+    "secondary_constructs": [
+      "original argument's cited examples",
+      "original argument's premises"
+    ],
+    "domain": "unspecified (online discussion data; r/ChangeMyView in supplied dataset)",
+    "queries": [
+      "counter-argument engagement with original argument premises persuasion view change",
+      "responsiveness of rebuttals to specific claims and examples attitude change",
+      "ChangeMyView counter-arguments addressing OP's examples and premises and opinion change",
+      "argument uptake, direct rebuttal, and dialogic engagement in persuasion online",
+      "counter-argument engagement premises examples view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "counter_engages_op_examples_premises",
+      "dtype": "binary",
+      "definition": "Whether at least one other-user counter-argument explicitly engages with a specific example or premise cited in the OP's argument text.",
+      "source_columns": [
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of comments by other users. Read the OP's argument body (argument field only; title not used) and identify the specific examples or premises the OP cites; exclude explicitly marked post-discussion edits where identifiable (initial-text scope may be uncertain). For each comment, judge whether it explicitly addresses (quotes, paraphrases, or directly responds to) a specific example or premise from the argument, rather than only the general topic or making an independent point. Row-level aggregation: 1 if any comment meets this, else 0. Do not use delta or conversation. Limitation: list position gives no chronology or rank; comments are counted without per-comment outcome labels."
+    }
+  ]
+}

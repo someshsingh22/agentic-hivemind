@@ -1,0 +1,32 @@
+{
+  "constructs": {
+    "surface_features": [
+      "cognitive complexity",
+      "counterarguments",
+      "original poster changing stated view",
+      "ChangeMyView discussions"
+    ],
+    "theoretical_construct": "Cognitive complexity of counter-arguments (integrative complexity: differentiation and integration of perspectives)",
+    "secondary_constructs": [],
+    "domain": "Reddit r/ChangeMyView online persuasion discussions",
+    "queries": [
+      "integrative complexity of counterarguments and persuasion success in online debate",
+      "cognitive complexity of replies predicting opinion change",
+      "ChangeMyView counter-argument complexity original poster view change",
+      "cognitive complexity, argument sophistication, and attitude change in online deliberation",
+      "counterargument complexity and view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "counterarg_cognitive_complexity",
+      "dtype": "numeric",
+      "definition": "Average cognitive (integrative) complexity across the counter-argument comments by other users in OC_comments, rated 1-7.",
+      "source_columns": [
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments as a JSON list of comments by users other than the OP. Rate each comment separately on a 1-7 integrative-complexity scale: 1 = single undifferentiated, one-sided view with no acknowledgment of alternatives; 3 = recognizes multiple perspectives or dimensions (differentiation) but does not relate them; 5 = explicitly relates, weighs, or qualifies several perspectives, conditions or trade-offs; 7 = higher-order integration of perspectives into a unifying framework. Judge only the text of the comment itself, not its length, politeness, or evidence quantity. Row-level value = mean of the per-comment ratings across all parseable comments. If the list is empty or unparseable the value is missing. Do not use delta, conversation, or OP text. Limitation: the comments' persuasion-related ordering and which comment the OP responded to are not identifiable, so all available comments are averaged equally."
+    }
+  ]
+}

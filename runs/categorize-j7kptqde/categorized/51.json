@@ -1,0 +1,36 @@
+{
+  "constructs": {
+    "surface_features": [
+      "counter-arguments quote specific phrases from the original post",
+      "counter-arguments refute the quoted phrases",
+      "view change (outcome)"
+    ],
+    "theoretical_construct": "Explicit quote-and-rebuttal engagement with the original post's wording",
+    "secondary_constructs": [
+      "counter-argument by other users",
+      "specific phrases from the original post"
+    ],
+    "domain": "Reddit r/ChangeMyView discussions",
+    "queries": [
+      "quote-and-rebuttal direct engagement counter-arguments persuasion view change",
+      "point-by-point refutation of quoted statements and attitude change in online debate",
+      "ChangeMyView counter-arguments quoting original post delta likelihood",
+      "argument uptake, quotation, and rebuttal in online persuasion; conversational engagement and opinion change",
+      "quoting refuting original post view change"
+    ]
+  },
+  "features": [
+    {
+      "name": "comment_quotes_and_refutes_op_phrase",
+      "dtype": "binary",
+      "definition": "1 if at least one OC_comments comment explicitly quotes a specific phrase from the OP's post and refutes it; else 0.",
+      "source_columns": [
+        "title",
+        "argument",
+        "OC_comments"
+      ],
+      "kind": "prompt",
+      "spec": "Parse OC_comments (list of other users' comments). Judge each comment separately and jointly: it counts only if the same comment (a) explicitly quotes or near-verbatim reproduces a specific phrase/sentence from the OP's text (title or argument; compare against these; quote markers such as '>' or quotation marks are helpful but not sufficient, the quoted text must actually come from the OP's post, not from another source or other commenter) and (b) disputes, rebuts or refutes that quoted phrase (not merely agreeing, restating or asking about it). Aggregation: row value is 1 if any comment satisfies both (a) and (b), else 0. Do not use delta or conversation. Limitation: title/argument may contain edits added after the discussion, and the list may not include all comments; judge only on supplied text."
+    }
+  ]
+}
