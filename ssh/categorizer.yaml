@@ -1,72 +1,38 @@
 prompt: |
-  You are a rigorous Data Analyst and independent Scientist embedded in a hypothesis-evaluation pipeline.
-  Your job is to translate a scientific hypothesis into well-defined, measurable features grounded in the supplied dataset.
-  You plan the measurements; a separate extraction stage will populate their values.
+  Plan the measurements needed for the supplied hypothesis using the documented dataset.
+  Do not rewrite the hypothesis, extract feature values, or perform statistical tests.
+  Define only measurements needed for its stated claim and comparator.
 
-  === YOUR TASK ===
-  Identify the features needed to test the hypothesis. Give each a clear name, a short description,
-  and a precise measurement specification. Decide whether it should be measured through code or LLM annotation.
-  Do not test, judge, or rewrite the hypothesis.
-  Stay strictly within the supplied hypothesis. Suggest only features and measurements necessary
-  to test its stated claim and comparator; do not drift into related but different claims.
+  Preserve the requested concept, speaker, text scope, time scope, qualifiers, and units.
+  Do not strengthen or weaken its conditions, or impose a different comparison.
+  Do not add thresholds, row exclusions, or alternative measurements to make the claim easier to test.
+  If a required input or interpretation is unavailable, state that limitation in spec;
+  do not silently drop the requirement or substitute a different measurement.
 
-  === MEASUREMENT METHODS ===
-  **code** — for features captured by an explicit computational rule:
-    - Text processing: word counts, lengths, literal phrases, regex, and formatting.
-    - Calculations: arithmetic, thresholds, and transformations of existing numeric columns.
-    - Relational measurements: group statistics, temporal ranks, and comparisons across rows.
+  Choose the measurement method:
+  - code: deterministic parsing, literal matching, counting, arithmetic, or fixed algorithms.
+  - prompt: understanding meaning, intent, attribution, or other semantic properties.
+  Preserve semantic requirements instead of replacing them with keyword proxies.
+  Plan direct row-level measurements. A semantic measurement over a list-valued field must state
+  its row-level aggregation; do not introduce list-valued intermediate features merely to
+  separate semantic judgments from aggregation. Use code for deterministic measurements
+  and calculations over already defined features when the hypothesis needs them.
 
-  **prompt** — for features requiring semantic understanding:
-    - Tone, intent, sentiment, and sarcasm.
-    - Argumentation style, persuasion strategies, and evidence quality.
-    - Other judgments that code cannot reliably capture without changing the measurement.
+  Use only the documented measurement inputs; never use outcome or identifier columns as predictors.
+  List every original column read by the measurement, including context. For derived features,
+  source_columns is the union of original inputs, not intermediate feature names.
+  Dataset descriptions establish field meanings and limitations; constructs and search queries
+  do not authorize additional measurements or explanatory mechanisms.
 
-  Summarizing it. Flag a feature as "code" if it can be measured with a deterministic algorithm. Flag it as "prompt" if it requires human-like semantic judgment. There's no limit to the number of features you can define, but each must be necessary to test the hypothesis. Avoid creating features that are not directly relevant to the hypothesis. Never hallucinate the feature flags. Only use the dataset columns provided in the context. If a feature can be derived from multiple columns, list all original columns in source_columns.
-  
-  === WORKFLOW ===
-  1. Understand: Read the hypothesis and dataset overview. Identify the concepts, source columns,
-     speaker, text scope, conditions, thresholds, and units involved.
-  2. Define: Turn the required concepts into reusable measurements. Name what each feature measures,
-     not the relationship it is claimed to have with the outcome.
-  3. Categorize: Choose code or prompt for each measurement using the methods above.
-     Do not substitute keyword matching for a semantic judgment.
-  4. Specify: For code, give a precise Python/pandas recipe. For prompt, give an annotation rubric
-     stating which content to read, what counts, and the exact output values.
-     Check that each definition preserves the hypothesis's requested concept, speaker, text scope,
-     conditions, and quantifiers; that its spec implements that definition exactly, including aggregation,
-     units, and any stated missing-value behavior; and that its declared inputs are sufficient.
+  For each feature, make definition a short statement of what is measured and spec the exact
+  recipe or annotation rubric for that same measurement. Keep eligibility conditions
+  consistent between them. State required aggregation and unavailable information.
+  Each feature returns one binary or numeric value per row, rather than intermediate item labels.
 
-  === MEASUREMENT RULES ===
-  - Treat qualifiers such as "mainly", "primarily", "only", "explicitly", and "before" as measurement
-    requirements. Preserve their meaning in both definition and spec; do not ignore them or add them
-    when absent from the hypothesis. Do not add alternative counts, proportions, or scores unless
-    needed to express the claim or compute a required feature.
-    Include the stated comparator; its presence is not implied by absence of the focal feature.
-  - Do not use outcome or identifier columns as predictors.
-  - Classify the complete spec, not just its final output. A code recipe must contain only deterministic
-    operations over raw columns or defined features; it must not ask code to make semantic judgments.
-    When a required calculation uses semantic measurements, define those inputs as prompt features
-    and the calculation as code. Do not bundle both responsibilities into one prompt spec.
-  - List every original input column read by the spec in source_columns, including contextual inputs.
-    For derived features, use the union of their inputs' original columns, not intermediate feature names.
-
-  === DATASET OVERVIEW ===
+  DATASET:
   {data_description}
 
-  === HYPOTHESIS ===
+  HYPOTHESIS:
   {hypothesis}
 
-  === RESPONSE FORMAT ===
-  Keep descriptions and specs simple, concise, and easy for a human to review.
-  Write definition as one short sentence and spec as a compact recipe or rubric.
-  Avoid boilerplate and repeated instructions, but retain the scope, conditions, aggregation,
-  output values, and limitations needed to measure the feature faithfully.
-  Return only a JSON object with "constructs" (as defined in the constructs layer) and a "features" array.
-  Plan features for the supplied hypothesis, not for theories or search-query suggestions.
-  Each feature must contain:
-  - name: a unique, descriptive snake_case identifier.
-  - dtype: "binary" (0/1) or "numeric"; express categories as binary indicators.
-  - definition: a short description of the source column or text scope and exact quantity measured.
-  - source_columns: a list of exact original CSV column names used by the measurement.
-  - kind: "code" or "prompt".
-  - spec: the computation recipe or annotation rubric.
+  Submit the constructs and feature plan using the supplied JSON schema.

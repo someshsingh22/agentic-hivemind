@@ -44,10 +44,9 @@ data:
     - delta
   dataset_description: |
     The source corpus contains 2,000 Reddit r/ChangeMyView discussion records: 1,000
-    changed outcomes and 1,000 unchanged outcomes. These are FULL-CORPUS counts,
-    not the size or label distribution of the active training split. The supplied
-    predictor CSV and its overview describe the actual training rows; compute
-    references only from those rows. Each row is one sampled post-and-comment
+    changed outcomes and 1,000 unchanged outcomes. The explicit CSV argument selects
+    the rows for this invocation; do not assume it is a training split. Compute any
+    required dataset references only from that supplied CSV. Each row is one sampled post-and-comment
     discussion instance, not an independent observation for every comment in its list.
 
     Predictor fields available to a hypothesis:
@@ -120,7 +119,8 @@ environment:
   feature_data_description: |
     Measure the supplied hypotheses about observable ChangeMyView discussion fields.
     Do not discover, rewrite, or refine hypotheses, or perform statistical tests.
-    The target is withheld. Use title/argument for the original poster's initial
+    The supplied CSV contains the outcome delta; it must not be used to define or
+    measure explanatory features. Use title/argument for the original poster's initial
     language and OC_comments for OTHER users' counter-arguments. Use tagged joint
     inputs when a measurement requires comparing those speakers' claims. Do not equate
     absence of one named construct with presence of its comparator (e.g. no empirical
